@@ -11,6 +11,11 @@ export { Chip, type ChipProps, type ChipVariant } from "./Chip";
 export { EmptyState, type EmptyStateProps } from "./EmptyState";
 export { ExerciseRow, type ExerciseRowProps } from "./ExerciseRow";
 export { MetricStrip, type MetricItem, type MetricStripProps } from "./MetricStrip";
+export {
+  ProgressChart,
+  type ProgressChartPoint,
+  type ProgressChartProps,
+} from "./ProgressChart";
 export { ProgressionStrip, type ProgressionStripProps } from "./ProgressionStrip";
 export { SectionHeader, type SectionHeaderProps } from "./SectionHeader";
 export { SetRow, type SetRowProps } from "./SetRow";

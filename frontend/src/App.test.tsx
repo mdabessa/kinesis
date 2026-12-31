@@ -569,4 +569,41 @@ describe("App shell and Home flow", () => {
       expect(await store.listQueuedSessions()).toHaveLength(0);
     });
   });
+
+  it("navigates from History log to Session Detail and back", async () => {
+    const completed = makeSessionSummary({ id: 10, name: "Upper Pull Day" });
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = input instanceof Request ? input.url : String(input);
+      if (url.includes("/api/v1/health")) {
+        return jsonResponse({ status: "ok", app: "Kinesis", version: "0.1.0", database: "ok" });
+      }
+      if (url.includes("/api/v1/routines")) {
+        return jsonResponse({ items: [], total: 0 });
+      }
+      if (url.includes("/api/v1/exercises")) {
+        return jsonResponse({ items: [], total: 0, limit: 200, offset: 0 });
+      }
+      if (url.includes("/api/v1/sessions/10")) {
+        return jsonResponse({ ...completed, exercises: [] });
+      }
+      if (url.includes("status=active")) {
+        return jsonResponse({ items: [], total: 0, limit: 1, offset: 0 });
+      }
+      return jsonResponse({ items: [completed], total: 1, limit: 30, offset: 0 });
+    });
+
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "History" }));
+
+    const item = await screen.findByText("Upper Pull Day");
+    fireEvent.click(item);
+
+    await waitFor(() => {
+      expect(window.location.pathname).toBe("/history/10");
+      expect(screen.getByRole("heading", { name: "Upper Pull Day" })).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Back to History" }));
+    expect(window.location.pathname).toBe("/history");
+  });
 });

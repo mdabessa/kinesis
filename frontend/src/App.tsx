@@ -18,10 +18,12 @@ import {
   type SessionRead,
   type SessionSummary,
 } from "./api/client";
-import { DatabaseIcon, HistoryIcon } from "./components/Icons";
+import { DatabaseIcon } from "./components/Icons";
 import { AppShell, Button } from "./components/ui";
 import { ExerciseDetailView } from "./features/exercises/ExerciseDetailView";
 import { ExerciseLibraryView } from "./features/exercises/ExerciseLibraryView";
+import { HistoryView } from "./features/history/HistoryView";
+import { SessionDetailView } from "./features/history/SessionDetailView";
 import { HomeView } from "./features/home/HomeView";
 import { SectionPlaceholder } from "./features/placeholders/SectionPlaceholder";
 import { ActiveWorkoutPlayer } from "./features/player/ActiveWorkoutPlayer";
@@ -113,11 +115,13 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
     route,
     exerciseId,
     routineId,
+    sessionId,
     activeTab,
     navigate,
     navigateToExercise,
     navigateToNewRoutine,
     navigateToRoutine,
+    navigateToSession,
     minimizePlayer,
   } = useAppRoute();
   const isOnline = useOnlineStatus();
@@ -126,6 +130,9 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
   const [routines, setRoutines] = useState<RoutineSummary[]>([]);
   const [includeArchivedRoutines, setIncludeArchivedRoutines] = useState(false);
   const [completedSessions, setCompletedSessions] = useState<SessionSummary[]>([]);
+  const [completedSessionsTotal, setCompletedSessionsTotal] = useState(0);
+  const [loadingMoreSessions, setLoadingMoreSessions] = useState(false);
+  const [progressExerciseId, setProgressExerciseId] = useState<number | null>(null);
   const [activeSession, setActiveSession] = useState<SessionSummary | null>(null);
   const [activeSessionDetail, setActiveSessionDetail] = useState<SessionRead | null>(null);
   const [activeDraftMeta, setActiveDraftMeta] = useState<Omit<ActiveSessionDraft, "session"> | null>(
@@ -182,6 +189,7 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
         setHealth(healthRes);
         setRoutines(routinesRes.items);
         setCompletedSessions(completedRes.items);
+        setCompletedSessionsTotal(completedRes.total);
 
         const currentMeta = activeDraftMetaRef.current;
         const hasLocalOrDirtyDraft =
@@ -246,6 +254,7 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
         );
         if (completedRes) {
           setCompletedSessions(completedRes.items);
+          setCompletedSessionsTotal(completedRes.total);
         }
       }
     } finally {
@@ -298,7 +307,8 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
       (route === "exercises" ||
         route === "routine_new" ||
         route === "routine_detail" ||
-        route === "player") &&
+        route === "player" ||
+        route === "history") &&
       !exercisesLoaded &&
       !exercisesLoading
     ) {
@@ -505,6 +515,44 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
       return sortExercises(prev.map((item) => (item.id === summary.id ? summary : item)));
     });
   }, []);
+
+  const handleLoadMoreSessions = useCallback(async () => {
+    setLoadingMoreSessions(true);
+    try {
+      const res = await fetchSessions({
+        status: "completed",
+        limit: 30,
+        offset: completedSessions.length,
+      });
+      setCompletedSessions((prev) => {
+        const seen = new Set(prev.map((s) => s.id));
+        const extra = res.items.filter((s) => !seen.has(s.id));
+        return [...prev, ...extra];
+      });
+      setCompletedSessionsTotal(res.total);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to load more sessions");
+    } finally {
+      setLoadingMoreSessions(false);
+    }
+  }, [completedSessions.length]);
+
+  const handleOpenExerciseHistory = useCallback(
+    (id: number) => {
+      setProgressExerciseId(id);
+      navigate("history");
+    },
+    [navigate],
+  );
+
+  const handleSessionDeletedFromHistory = useCallback(
+    (deletedId: number) => {
+      setCompletedSessions((prev) => prev.filter((s) => s.id !== deletedId));
+      setCompletedSessionsTotal((prev) => Math.max(0, prev - 1));
+      navigate("history");
+    },
+    [navigate],
+  );
 
   const handleExerciseDeleted = useCallback(
     (deletedId: number) => {
@@ -725,23 +773,31 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
           exerciseId={exerciseId}
           onBack={() => navigate("exercises")}
           onSelectExercise={navigateToExercise}
-          onOpenHistory={() => navigate("history")}
+          onOpenHistory={() => handleOpenExerciseHistory(exerciseId)}
           onExerciseUpdated={handleExerciseUpdated}
           onExerciseDeleted={handleExerciseDeleted}
         />
       ) : route === "history" ? (
-        <SectionPlaceholder
-          title="History"
-          subtitle="Session log & progress trends"
-          taskId="T-019"
-          description="Review completed sessions, PR badges, and per-exercise reps, hold, and weight progression charts."
-          icon={<HistoryIcon className="h-5 w-5" />}
-          headerAction={
-            <Button variant="secondary" size="md" onClick={() => navigate("data")}>
-              <DatabaseIcon className="h-4 w-4" />
-              Data / Import
-            </Button>
-          }
+        <HistoryView
+          sessions={completedSessions}
+          totalSessions={completedSessionsTotal}
+          loading={loading}
+          loadingMore={loadingMoreSessions}
+          error={error}
+          exercises={exercises}
+          selectedExerciseId={progressExerciseId}
+          onSelectExerciseId={setProgressExerciseId}
+          onOpenSession={navigateToSession}
+          onOpenDataImport={() => navigate("data")}
+          onLoadMore={() => void handleLoadMoreSessions()}
+          onRetry={() => void loadDashboard(includeArchivedRoutines)}
+        />
+      ) : route === "session_detail" && sessionId !== null ? (
+        <SessionDetailView
+          sessionId={sessionId}
+          onBack={() => navigate("history")}
+          onViewExerciseProgress={handleOpenExerciseHistory}
+          onDeleted={handleSessionDeletedFromHistory}
         />
       ) : route === "data" ? (
         <SectionPlaceholder

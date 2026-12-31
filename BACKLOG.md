@@ -54,7 +54,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
   - *Acceptance:* Uses `Date.now()` timestamps so timers stay accurate after tab backgrounding or phone screen lock (covered by unit tests with mocked clock).
 - [x] **T-018** Add `IndexedDB` active-session draft persistence & offline completed-session sync queue.
   - *Acceptance:* Reloading mid-workout restores draft intact; completing a session offline queues and syncs idempotently when back online.
-- [ ] **T-019** Build Workout History & Per-Exercise Progress Charts (session log, PR badges, reps/hold/weight/volume trends).
+- [x] **T-019** Build Workout History & Per-Exercise Progress Charts (session log, PR badges, reps/hold/weight/volume trends).
   - *Acceptance:* Handles both rep-based and time-based exercises plus unilateral sets accurately.
 - [ ] **T-020** Build Data Management screen (Calistree JSON import UI with dry-run & unmapped review + Kinesis JSON backup export/restore).
   - *Acceptance:* Clear preview summary before commit; one-click backup download.

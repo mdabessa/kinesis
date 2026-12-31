@@ -6,6 +6,7 @@ export type AppRoute =
   | "exercise_detail"
   | "routine_new"
   | "routine_detail"
+  | "session_detail"
   | "data"
   | "player";
 
@@ -13,10 +14,11 @@ interface ParsedLocation {
   route: AppRoute;
   exerciseId: number | null;
   routineId: number | null;
+  sessionId: number | null;
 }
 
 const ROUTE_PATHS: Record<
-  Exclude<AppRoute, "exercise_detail" | "routine_new" | "routine_detail">,
+  Exclude<AppRoute, "exercise_detail" | "routine_new" | "routine_detail" | "session_detail">,
   string
 > = {
   home: "/",
@@ -35,10 +37,11 @@ function parseLocation(pathname: string): ParsedLocation {
       route: "exercise_detail",
       exerciseId: Number(exerciseMatch[1]),
       routineId: null,
+      sessionId: null,
     };
   }
   if (normalized === "/routines/new") {
-    return { route: "routine_new", exerciseId: null, routineId: null };
+    return { route: "routine_new", exerciseId: null, routineId: null, sessionId: null };
   }
   const routineMatch = /^\/routines\/(\d+)$/.exec(normalized);
   if (routineMatch && routineMatch[1]) {
@@ -46,26 +49,36 @@ function parseLocation(pathname: string): ParsedLocation {
       route: "routine_detail",
       exerciseId: null,
       routineId: Number(routineMatch[1]),
+      sessionId: null,
+    };
+  }
+  const sessionMatch = /^\/history\/(\d+)$/.exec(normalized);
+  if (sessionMatch && sessionMatch[1]) {
+    return {
+      route: "session_detail",
+      exerciseId: null,
+      routineId: null,
+      sessionId: Number(sessionMatch[1]),
     };
   }
   switch (normalized) {
     case "/routines":
-      return { route: "routines", exerciseId: null, routineId: null };
+      return { route: "routines", exerciseId: null, routineId: null, sessionId: null };
     case "/exercises":
-      return { route: "exercises", exerciseId: null, routineId: null };
+      return { route: "exercises", exerciseId: null, routineId: null, sessionId: null };
     case "/history":
-      return { route: "history", exerciseId: null, routineId: null };
+      return { route: "history", exerciseId: null, routineId: null, sessionId: null };
     case "/data":
-      return { route: "data", exerciseId: null, routineId: null };
+      return { route: "data", exerciseId: null, routineId: null, sessionId: null };
     case "/session":
-      return { route: "player", exerciseId: null, routineId: null };
+      return { route: "player", exerciseId: null, routineId: null, sessionId: null };
     default:
-      return { route: "home", exerciseId: null, routineId: null };
+      return { route: "home", exerciseId: null, routineId: null, sessionId: null };
   }
 }
 
 export function routeToTab(route: AppRoute): TopLevelTab {
-  if (route === "data") return "history";
+  if (route === "data" || route === "session_detail") return "history";
   if (route === "exercise_detail") return "exercises";
   if (route === "routine_new" || route === "routine_detail") return "routines";
   if (route === "player") return "home";
@@ -76,13 +89,18 @@ export function useAppRoute() {
   const [location, setLocation] = useState<ParsedLocation>(() =>
     typeof window !== "undefined"
       ? parseLocation(window.location.pathname)
-      : { route: "home", exerciseId: null, routineId: null },
+      : { route: "home", exerciseId: null, routineId: null, sessionId: null },
   );
   const [lastTab, setLastTab] = useState<TopLevelTab>(() => {
     const initial =
       typeof window !== "undefined"
         ? parseLocation(window.location.pathname)
-        : { route: "home" as AppRoute, exerciseId: null, routineId: null };
+        : {
+            route: "home" as AppRoute,
+            exerciseId: null,
+            routineId: null,
+            sessionId: null,
+          };
     return routeToTab(initial.route);
   });
 
@@ -99,8 +117,13 @@ export function useAppRoute() {
   }, []);
 
   const navigate = useCallback(
-    (next: Exclude<AppRoute, "exercise_detail" | "routine_new" | "routine_detail">) => {
-      setLocation({ route: next, exerciseId: null, routineId: null });
+    (
+      next: Exclude<
+        AppRoute,
+        "exercise_detail" | "routine_new" | "routine_detail" | "session_detail"
+      >,
+    ) => {
+      setLocation({ route: next, exerciseId: null, routineId: null, sessionId: null });
       if (next !== "player") {
         setLastTab(routeToTab(next));
       }
@@ -113,7 +136,7 @@ export function useAppRoute() {
   );
 
   const navigateToExercise = useCallback((exerciseId: number) => {
-    setLocation({ route: "exercise_detail", exerciseId, routineId: null });
+    setLocation({ route: "exercise_detail", exerciseId, routineId: null, sessionId: null });
     setLastTab("exercises");
     const targetPath = `/exercises/${exerciseId}`;
     if (typeof window !== "undefined" && window.location.pathname !== targetPath) {
@@ -122,7 +145,7 @@ export function useAppRoute() {
   }, []);
 
   const navigateToNewRoutine = useCallback(() => {
-    setLocation({ route: "routine_new", exerciseId: null, routineId: null });
+    setLocation({ route: "routine_new", exerciseId: null, routineId: null, sessionId: null });
     setLastTab("routines");
     if (typeof window !== "undefined" && window.location.pathname !== "/routines/new") {
       window.history.pushState({}, "", "/routines/new");
@@ -130,7 +153,7 @@ export function useAppRoute() {
   }, []);
 
   const navigateToRoutine = useCallback((routineId: number) => {
-    setLocation({ route: "routine_detail", exerciseId: null, routineId });
+    setLocation({ route: "routine_detail", exerciseId: null, routineId, sessionId: null });
     setLastTab("routines");
     const targetPath = `/routines/${routineId}`;
     if (typeof window !== "undefined" && window.location.pathname !== targetPath) {
@@ -138,8 +161,17 @@ export function useAppRoute() {
     }
   }, []);
 
+  const navigateToSession = useCallback((sessionId: number) => {
+    setLocation({ route: "session_detail", exerciseId: null, routineId: null, sessionId });
+    setLastTab("history");
+    const targetPath = `/history/${sessionId}`;
+    if (typeof window !== "undefined" && window.location.pathname !== targetPath) {
+      window.history.pushState({}, "", targetPath);
+    }
+  }, []);
+
   const minimizePlayer = useCallback(() => {
-    setLocation({ route: lastTab, exerciseId: null, routineId: null });
+    setLocation({ route: lastTab, exerciseId: null, routineId: null, sessionId: null });
     const targetPath = ROUTE_PATHS[lastTab];
     if (typeof window !== "undefined" && window.location.pathname !== targetPath) {
       window.history.pushState({}, "", targetPath);
@@ -150,11 +182,13 @@ export function useAppRoute() {
     route: location.route,
     exerciseId: location.exerciseId,
     routineId: location.routineId,
+    sessionId: location.sessionId,
     activeTab: location.route === "player" ? lastTab : routeToTab(location.route),
     navigate,
     navigateToExercise,
     navigateToNewRoutine,
     navigateToRoutine,
+    navigateToSession,
     minimizePlayer,
   };
 }

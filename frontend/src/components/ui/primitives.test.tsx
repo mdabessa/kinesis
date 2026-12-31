@@ -9,6 +9,7 @@ import {
   Chip,
   ExerciseRow,
   MetricStrip,
+  ProgressChart,
   ProgressionStrip,
   SetRow,
   Stepper,
@@ -372,5 +373,39 @@ describe("UI primitives", () => {
     expect(logBtn).toHaveClass("min-h-12");
     fireEvent.click(logBtn);
     expect(onLogHold).toHaveBeenCalledWith(12);
+  });
+
+  it("renders ProgressChart for empty, single-point, and multi-point PR series", () => {
+    const { rerender } = render(
+      <ProgressChart
+        ariaLabel="Empty chart"
+        points={[]}
+        formatValue={(v) => `${v}s`}
+      />,
+    );
+    expect(screen.getByText("No trend data yet.")).toBeInTheDocument();
+
+    rerender(
+      <ProgressChart
+        ariaLabel="Single chart"
+        points={[{ label: "Dec 1", value: 15, isPr: true }]}
+        formatValue={(v) => `${v}s`}
+      />,
+    );
+    expect(screen.getByRole("img", { name: "Single chart" })).toBeInTheDocument();
+
+    rerender(
+      <ProgressChart
+        ariaLabel="Multi chart"
+        points={[
+          { label: "Dec 1", value: 10 },
+          { label: "Dec 8", value: 15, isPr: true },
+        ]}
+        formatValue={(v) => `${v} reps`}
+      />,
+    );
+    const svg = screen.getByRole("img", { name: "Multi chart" });
+    expect(svg.querySelectorAll("circle")).toHaveLength(2);
+    expect(svg.querySelector('circle[fill="#FBBF24"]')).toBeInTheDocument();
   });
 });
