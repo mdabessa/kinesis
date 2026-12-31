@@ -432,10 +432,200 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/imports/calistree": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Import Calistree Endpoint
+         * @description Preview (dry_run=true) or execute an idempotent Calistree JSON import.
+         */
+        post: operations["import_calistree_endpoint_api_v1_imports_calistree_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * CalistreeExerciseItemInput
+         * @description Raw exercise entry inside a Calistree session.
+         */
+        CalistreeExerciseItemInput: {
+            /** Exercisename */
+            exerciseName: string;
+            /** Notes */
+            notes?: string | null;
+            /** Recordedsets */
+            recordedSets?: components["schemas"]["CalistreeSetInput"][];
+        };
+        /**
+         * CalistreeExportPayload
+         * @description Top-level Calistree JSON export payload.
+         */
+        CalistreeExportPayload: {
+            /** Exportdate */
+            exportDate?: number | null;
+            /** Timestampsformat */
+            timeStampsFormat?: string | null;
+            /** Sessions */
+            sessions?: components["schemas"]["CalistreeSessionInput"][];
+        };
+        /**
+         * CalistreeImportReport
+         * @description Summary returned from a Calistree dry-run or committed import.
+         */
+        CalistreeImportReport: {
+            /** Dry Run */
+            dry_run: boolean;
+            /** Sessions Total */
+            sessions_total: number;
+            /** Sessions Imported */
+            sessions_imported: number;
+            /** Sessions Skipped Duplicate */
+            sessions_skipped_duplicate: number;
+            /** Sessions Skipped Empty */
+            sessions_skipped_empty: number;
+            /** Exercises Mapped */
+            exercises_mapped: number;
+            /** Placeholders Created */
+            placeholders_created: number;
+            /** Sets Imported */
+            sets_imported: number;
+            /** Empty Exercise Items Skipped */
+            empty_exercise_items_skipped: number;
+            /** Mapped Exercises */
+            mapped_exercises: components["schemas"]["CalistreeMappedExercise"][];
+            /** Unmapped Exercises */
+            unmapped_exercises: components["schemas"]["CalistreeUnmappedExercise"][];
+            /** Warnings */
+            warnings: string[];
+        };
+        /**
+         * CalistreeImportRequest
+         * @description API request payload for previewing or executing a Calistree import.
+         */
+        CalistreeImportRequest: {
+            payload: components["schemas"]["CalistreeExportPayload"];
+            /**
+             * Dry Run
+             * @default true
+             */
+            dry_run: boolean;
+            /**
+             * Skip Empty Exercises
+             * @default true
+             */
+            skip_empty_exercises: boolean;
+            /**
+             * Skip Empty Sessions
+             * @default true
+             */
+            skip_empty_sessions: boolean;
+            /** Exercise Mapping */
+            exercise_mapping?: {
+                [key: string]: string;
+            };
+        };
+        /**
+         * CalistreeMappedExercise
+         * @description Exercise successfully matched to an existing catalog or custom exercise.
+         */
+        CalistreeMappedExercise: {
+            /** Source Name */
+            source_name: string;
+            /** Target Slug */
+            target_slug: string;
+            /** Target Name */
+            target_name: string;
+            /** Match Reason */
+            match_reason: string;
+        };
+        /**
+         * CalistreeSessionInput
+         * @description Raw session object inside a Calistree export.
+         */
+        CalistreeSessionInput: {
+            /**
+             * Name
+             * @default
+             */
+            name: string | null;
+            /**
+             * Notes
+             * @default
+             */
+            notes: string | null;
+            /** Startingtime */
+            startingTime: number;
+            /** Endingtime */
+            endingTime?: number | null;
+            /**
+             * Pausedduration
+             * @default 0
+             */
+            pausedDuration: number | null;
+            /** Sessioncontent */
+            sessionContent?: components["schemas"]["CalistreeExerciseItemInput"][];
+        };
+        /**
+         * CalistreeSetInput
+         * @description Raw set object inside a Calistree sessionContent entry.
+         */
+        CalistreeSetInput: {
+            /** Id */
+            id?: string | null;
+            /** Reps */
+            reps?: number | null;
+            /** Repsos */
+            repsOS?: number | null;
+            /** Time */
+            time?: number | null;
+            /** Timeos */
+            timeOS?: number | null;
+            /** Weight */
+            weight?: number | null;
+            /** Weightos */
+            weightOS?: number | null;
+            /** Length */
+            length?: number | null;
+            /**
+             * Iseccentric
+             * @default false
+             */
+            isEccentric: boolean;
+            /**
+             * Isskipped
+             * @default false
+             */
+            isSkipped: boolean;
+            /** Isactive */
+            isActive?: boolean | null;
+            /** Activeupdatetime */
+            activeUpdateTime?: number | null;
+            /** Skippedupdatetime */
+            skippedUpdateTime?: number | null;
+        };
+        /**
+         * CalistreeUnmappedExercise
+         * @description Exercise not found in catalog (becomes imported_placeholder on apply).
+         */
+        CalistreeUnmappedExercise: {
+            /** Source Name */
+            source_name: string;
+            inferred_measurement_type: components["schemas"]["MeasurementType"];
+            /** Session Count */
+            session_count: number;
+        };
         /**
          * ExerciseCreate
          * @description Payload to create a user-custom exercise.
@@ -2303,6 +2493,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LastPerformedResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    import_calistree_endpoint_api_v1_imports_calistree_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CalistreeImportRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalistreeImportReport"];
                 };
             };
             /** @description Validation Error */

@@ -29,7 +29,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
   - *Acceptance:* Tests cover ordering, section updates, validation, and non-destructive editing relative to past sessions.
 - [x] **T-010** Implement Sessions & History API (start from routine or ad-hoc, log/update/delete sets & extra exercises, pause duration, complete session, history listing, per-exercise history & last-performed lookup).
   - *Acceptance:* Supports unilateral L/R, holds, duration, weight, length, band assistance, tempo, RPE, eccentric, and skipped sets; modifying a session never mutates its routine template.
-- [ ] **T-011** Implement Calistree JSON Importer (CLI + API endpoint).
+- [x] **T-011** Implement Calistree JSON Importer (CLI + API endpoint).
   - *Acceptance:* Dry-run preview with unmapped warnings; skips empty `recordedSets: []` by default; maps `repsOS`/`timeOS`/`weightOS`, `length`, `isEccentric`, `isSkipped`; alias/normalization map (e.g., `Weighted pullup` → `Pullup` keeping weight); creates `imported_placeholder` for unmapped UTF-8 names; idempotent on `(user_id, external_source, external_id)`; tested with small synthetic fixtures only.
 - [ ] **T-012** Implement schema-versioned full JSON Export & Import backup endpoints.
   - *Acceptance:* Round-trip export → fresh DB import preserves routines, custom/placeholder exercises, relations, sessions, and sets without duplication.

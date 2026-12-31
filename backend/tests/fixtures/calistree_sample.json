@@ -1,0 +1,191 @@
+{
+  "exportDate": 1767139200000,
+  "timeStampsFormat": "Milliseconds since Unix Epoch (January 1, 1970)",
+  "sessions": [
+    {
+      "name": "",
+      "notes": "Synthetic sample 1",
+      "startingTime": 1767000000000,
+      "endingTime": 1767003600000,
+      "pausedDuration": 180,
+      "sessionContent": [
+        {
+          "exerciseName": "Wall pushup",
+          "notes": null,
+          "recordedSets": [
+            {
+              "id": "s-1",
+              "reps": 30,
+              "isEccentric": false,
+              "isActive": true,
+              "activeUpdateTime": 1767000100000,
+              "isSkipped": false
+            }
+          ]
+        },
+        {
+          "exerciseName": "Weighted chinup",
+          "notes": "Belt 6kg",
+          "recordedSets": [
+            {
+              "id": "s-2",
+              "reps": 10,
+              "weight": 6.0,
+              "isEccentric": false,
+              "isActive": true,
+              "activeUpdateTime": 1767000500000,
+              "isSkipped": false
+            }
+          ]
+        },
+        {
+          "exerciseName": "Archer pushup",
+          "notes": null,
+          "recordedSets": [
+            {
+              "id": "s-3",
+              "reps": 11,
+              "repsOS": 11,
+              "isEccentric": false,
+              "isActive": true,
+              "activeUpdateTime": 1767000900000,
+              "isSkipped": false
+            }
+          ]
+        },
+        {
+          "exerciseName": "Standing triceps stretch",
+          "notes": null,
+          "recordedSets": [
+            {
+              "id": "s-4",
+              "time": 40.0,
+              "timeOS": 40.0,
+              "isEccentric": false,
+              "isActive": true,
+              "activeUpdateTime": 1767001200000,
+              "isSkipped": false
+            }
+          ]
+        },
+        {
+          "exerciseName": "Decline diamond pushup",
+          "notes": null,
+          "recordedSets": [
+            {
+              "id": "s-5",
+              "reps": 15,
+              "length": 0.47,
+              "isEccentric": false,
+              "isActive": true,
+              "activeUpdateTime": 1767001600000,
+              "isSkipped": false
+            }
+          ]
+        },
+        {
+          "exerciseName": "Pullup",
+          "notes": null,
+          "recordedSets": [
+            {
+              "id": "s-6",
+              "reps": 5,
+              "isEccentric": true,
+              "isActive": true,
+              "activeUpdateTime": 1767002000000,
+              "isSkipped": false
+            },
+            {
+              "id": "s-7",
+              "reps": 5,
+              "isEccentric": false,
+              "isActive": false,
+              "skippedUpdateTime": 1767002100000,
+              "isSkipped": true
+            }
+          ]
+        },
+        {
+          "exerciseName": "Unused Routine Exercise",
+          "notes": null,
+          "recordedSets": []
+        },
+        {
+          "exerciseName": "Flexão Custom Paralelas",
+          "notes": "Custom move",
+          "recordedSets": [
+            {
+              "id": "s-8",
+              "reps": 12,
+              "weight": 12.0,
+              "isEccentric": false,
+              "isActive": true,
+              "activeUpdateTime": 1767002600000,
+              "isSkipped": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Duplicate Inside Same File",
+      "notes": "",
+      "startingTime": 1767000000000,
+      "endingTime": 1767001000000,
+      "pausedDuration": 0,
+      "sessionContent": [
+        {
+          "exerciseName": "Wall pushup",
+          "recordedSets": [{"reps": 10}]
+        }
+      ]
+    },
+    {
+      "name": "Empty Session",
+      "notes": "",
+      "startingTime": 1767050000000,
+      "endingTime": 1767050500000,
+      "pausedDuration": 0,
+      "sessionContent": [
+        {
+          "exerciseName": "Wall pushup",
+          "recordedSets": []
+        }
+      ]
+    },
+    {
+      "name": "Session Four",
+      "notes": "",
+      "startingTime": 1767100000000,
+      "endingTime": 1767102400000,
+      "pausedDuration": 0,
+      "sessionContent": [
+        {
+          "exerciseName": "Flexão Custom Paralelas",
+          "recordedSets": [
+            {
+              "id": "s-9",
+              "reps": 14,
+              "weight": 12.0,
+              "isActive": true,
+              "activeUpdateTime": 1767100500000,
+              "isSkipped": false
+            }
+          ]
+        },
+        {
+          "exerciseName": "Custom Mapped Move",
+          "recordedSets": [
+            {
+              "id": "s-10",
+              "time": 25.0,
+              "isActive": true,
+              "activeUpdateTime": 1767100900000,
+              "isSkipped": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
