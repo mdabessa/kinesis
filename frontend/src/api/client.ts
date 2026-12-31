@@ -14,6 +14,16 @@ export type SessionListResponse = components["schemas"]["SessionListResponse"];
 export type SessionSummary = components["schemas"]["SessionSummary"];
 export type SessionRead = components["schemas"]["SessionRead"];
 export type SessionCreate = components["schemas"]["SessionCreate"];
+export type SessionUpdate = components["schemas"]["SessionUpdate"];
+export type SessionCompleteRequest = components["schemas"]["SessionCompleteRequest"];
+export type SessionExerciseRead = components["schemas"]["SessionExerciseRead"];
+export type SessionExerciseCreate = components["schemas"]["SessionExerciseCreate"];
+export type SessionExerciseUpdate = components["schemas"]["SessionExerciseUpdate"];
+export type SessionSetRead = components["schemas"]["SessionSetRead"];
+export type SessionSetCreate = components["schemas"]["SessionSetCreate"];
+export type SessionSetUpdate = components["schemas"]["SessionSetUpdate"];
+export type LastPerformedResponse = components["schemas"]["LastPerformedResponse"];
+export type ExerciseHistoryEntry = components["schemas"]["ExerciseHistoryEntry"];
 export type ExerciseSummary = components["schemas"]["ExerciseSummary"];
 export type ExerciseRead = components["schemas"]["ExerciseRead"];
 export type ExerciseListResponse = components["schemas"]["ExerciseListResponse"];
@@ -181,6 +191,218 @@ export async function createSession(
   }
   const errPayload: unknown = result.error;
   throw new Error(`Failed to start session: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function fetchSession(
+  sessionId: number,
+  client: Client<paths> = createApiClient(),
+): Promise<SessionRead> {
+  const result = await client.GET("/api/v1/sessions/{session_id}", {
+    params: { path: { session_id: sessionId } },
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(`Failed to load session: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function updateSession(
+  sessionId: number,
+  body: SessionUpdate,
+  client: Client<paths> = createApiClient(),
+): Promise<SessionRead> {
+  const result = await client.PATCH("/api/v1/sessions/{session_id}", {
+    params: { path: { session_id: sessionId } },
+    body,
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(`Failed to update session: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function completeSession(
+  sessionId: number,
+  body?: SessionCompleteRequest | null,
+  client: Client<paths> = createApiClient(),
+): Promise<SessionRead> {
+  const result = await client.POST("/api/v1/sessions/{session_id}/complete", {
+    params: { path: { session_id: sessionId } },
+    body: body ?? null,
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(
+    `Failed to complete session: ${formatError(errPayload, result.response.status)}`,
+  );
+}
+
+export async function deleteSession(
+  sessionId: number,
+  client: Client<paths> = createApiClient(),
+): Promise<void> {
+  const result = await client.DELETE("/api/v1/sessions/{session_id}", {
+    params: { path: { session_id: sessionId } },
+  });
+  if (result.response.ok) {
+    return;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(`Failed to delete session: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function addSessionExercise(
+  sessionId: number,
+  body: SessionExerciseCreate,
+  client: Client<paths> = createApiClient(),
+): Promise<SessionExerciseRead> {
+  const result = await client.POST("/api/v1/sessions/{session_id}/exercises", {
+    params: { path: { session_id: sessionId } },
+    body,
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(`Failed to add exercise: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function updateSessionExercise(
+  sessionId: number,
+  sessionExerciseId: number,
+  body: SessionExerciseUpdate,
+  client: Client<paths> = createApiClient(),
+): Promise<SessionExerciseRead> {
+  const result = await client.PATCH(
+    "/api/v1/sessions/{session_id}/exercises/{session_exercise_id}",
+    {
+      params: { path: { session_id: sessionId, session_exercise_id: sessionExerciseId } },
+      body,
+    },
+  );
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(`Failed to swap exercise: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function deleteSessionExercise(
+  sessionId: number,
+  sessionExerciseId: number,
+  client: Client<paths> = createApiClient(),
+): Promise<void> {
+  const result = await client.DELETE(
+    "/api/v1/sessions/{session_id}/exercises/{session_exercise_id}",
+    {
+      params: { path: { session_id: sessionId, session_exercise_id: sessionExerciseId } },
+    },
+  );
+  if (result.response.ok) {
+    return;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(`Failed to remove exercise: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function addSessionSet(
+  sessionId: number,
+  sessionExerciseId: number,
+  body: Partial<SessionSetCreate>,
+  client: Client<paths> = createApiClient(),
+): Promise<SessionSetRead> {
+  const result = await client.POST(
+    "/api/v1/sessions/{session_id}/exercises/{session_exercise_id}/sets",
+    {
+      params: { path: { session_id: sessionId, session_exercise_id: sessionExerciseId } },
+      body: {
+        is_eccentric: false,
+        is_skipped: false,
+        ...body,
+      },
+    },
+  );
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(`Failed to add set: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function updateSessionSet(
+  sessionId: number,
+  sessionExerciseId: number,
+  setId: number,
+  body: SessionSetUpdate,
+  client: Client<paths> = createApiClient(),
+): Promise<SessionSetRead> {
+  const result = await client.PATCH(
+    "/api/v1/sessions/{session_id}/exercises/{session_exercise_id}/sets/{set_id}",
+    {
+      params: {
+        path: {
+          session_id: sessionId,
+          session_exercise_id: sessionExerciseId,
+          set_id: setId,
+        },
+      },
+      body,
+    },
+  );
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(`Failed to update set: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function deleteSessionSet(
+  sessionId: number,
+  sessionExerciseId: number,
+  setId: number,
+  client: Client<paths> = createApiClient(),
+): Promise<void> {
+  const result = await client.DELETE(
+    "/api/v1/sessions/{session_id}/exercises/{session_exercise_id}/sets/{set_id}",
+    {
+      params: {
+        path: {
+          session_id: sessionId,
+          session_exercise_id: sessionExerciseId,
+          set_id: setId,
+        },
+      },
+    },
+  );
+  if (result.response.ok) {
+    return;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(`Failed to delete set: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function fetchLastPerformed(
+  exerciseId: number,
+  excludeSessionId?: number | null,
+  client: Client<paths> = createApiClient(),
+): Promise<LastPerformedResponse> {
+  const result = await client.GET("/api/v1/exercises/{exercise_id}/last-performed", {
+    params: {
+      path: { exercise_id: exerciseId },
+      query: excludeSessionId ? { exclude_session_id: excludeSessionId } : {},
+    },
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(
+    `Failed to load last performed: ${formatError(errPayload, result.response.status)}`,
+  );
 }
 
 export async function fetchExercises(

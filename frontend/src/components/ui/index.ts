@@ -13,4 +13,5 @@ export { ExerciseRow, type ExerciseRowProps } from "./ExerciseRow";
 export { MetricStrip, type MetricItem, type MetricStripProps } from "./MetricStrip";
 export { ProgressionStrip, type ProgressionStripProps } from "./ProgressionStrip";
 export { SectionHeader, type SectionHeaderProps } from "./SectionHeader";
+export { SetRow, type SetRowProps } from "./SetRow";
 export { Stepper, type StepperPreset, type StepperProps } from "./Stepper";

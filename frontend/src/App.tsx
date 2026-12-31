@@ -5,6 +5,7 @@ import {
   fetchAllExercises,
   fetchHealth,
   fetchRoutines,
+  fetchSession,
   fetchSessions,
   updateRoutine,
   type ExerciseRead,
@@ -21,7 +22,7 @@ import { ExerciseDetailView } from "./features/exercises/ExerciseDetailView";
 import { ExerciseLibraryView } from "./features/exercises/ExerciseLibraryView";
 import { HomeView } from "./features/home/HomeView";
 import { SectionPlaceholder } from "./features/placeholders/SectionPlaceholder";
-import { ActiveWorkoutShell } from "./features/player/ActiveWorkoutShell";
+import { ActiveWorkoutPlayer } from "./features/player/ActiveWorkoutPlayer";
 import { RoutineEditorView } from "./features/routines/RoutineEditorView";
 import { RoutinesListView } from "./features/routines/RoutinesListView";
 import { useAppRoute } from "./hooks/useAppRoute";
@@ -175,13 +176,34 @@ export function App() {
 
   useEffect(() => {
     if (
-      (route === "exercises" || route === "routine_new" || route === "routine_detail") &&
+      (route === "exercises" ||
+        route === "routine_new" ||
+        route === "routine_detail" ||
+        route === "player") &&
       !exercisesLoaded &&
       !exercisesLoading
     ) {
       void loadExercises();
     }
   }, [route, exercisesLoaded, exercisesLoading, loadExercises]);
+
+  useEffect(() => {
+    if (!activeSession) return;
+    if (activeSessionDetail?.id === activeSession.id) return;
+    let cancelled = false;
+    fetchSession(activeSession.id)
+      .then((detail) => {
+        if (!cancelled) {
+          setActiveSessionDetail(detail);
+        }
+      })
+      .catch(() => {
+        // Keep summary intact; user can retry or stay offline
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeSession, activeSessionDetail?.id]);
 
   useEffect(() => {
     if (!activeSession) return;
@@ -310,14 +332,39 @@ export function App() {
       )
     : 0;
 
+  const handleSessionChange = useCallback((updated: SessionRead) => {
+    setActiveSessionDetail(updated);
+    setActiveSession(toSessionSummary(updated));
+  }, []);
+
+  const handleSessionCompleted = useCallback(
+    (completed: SessionRead) => {
+      setActiveSession(null);
+      setActiveSessionDetail(null);
+      setCompletedSessions((prev) => [toSessionSummary(completed), ...prev]);
+      navigate("home");
+    },
+    [navigate],
+  );
+
+  const handleSessionDiscarded = useCallback(() => {
+    setActiveSession(null);
+    setActiveSessionDetail(null);
+    navigate("home");
+  }, [navigate]);
+
   if (route === "player" && activeSession) {
     return (
-      <ActiveWorkoutShell
+      <ActiveWorkoutPlayer
         session={activeSession}
         sessionDetail={activeSessionDetail}
+        exercises={exercises}
         elapsedSeconds={elapsedSeconds}
         isOnline={isOnline}
         onMinimize={minimizePlayer}
+        onSessionChange={handleSessionChange}
+        onSessionCompleted={handleSessionCompleted}
+        onSessionDiscarded={handleSessionDiscarded}
       />
     );
   }

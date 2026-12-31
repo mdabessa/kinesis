@@ -10,6 +10,7 @@ import {
   ExerciseRow,
   MetricStrip,
   ProgressionStrip,
+  SetRow,
   Stepper,
 } from "./index";
 
@@ -249,5 +250,50 @@ describe("UI primitives", () => {
     expect(onDec).toHaveBeenCalledTimes(1);
     expect(onInc).toHaveBeenCalledTimes(1);
     expect(onPreset).toHaveBeenCalledTimes(1);
+  });
+
+  it("renders SetRow with unilateral L/R pills, modifier chips, and 48px completion toggle", () => {
+    const onToggle = vi.fn();
+    const onEdit = vi.fn();
+    render(
+      <SetRow
+        measurementType="reps_unilateral"
+        set={{
+          id: 1,
+          set_order: 2,
+          reps: 11,
+          reps_other_side: 10,
+          duration_seconds: null,
+          duration_other_side: null,
+          weight_kg: 6,
+          weight_other_side: null,
+          length_m: null,
+          band_assistance: null,
+          tempo: null,
+          rpe: 8,
+          is_eccentric: true,
+          is_skipped: false,
+          completed_at: null,
+        }}
+        onToggleComplete={onToggle}
+        onEdit={onEdit}
+      />,
+    );
+
+    const editBtn = screen.getByRole("button", { name: "Edit set 2" });
+    expect(editBtn).toHaveTextContent("11 L");
+    expect(editBtn).toHaveTextContent("10 R");
+    expect(editBtn).toHaveTextContent("+6 kg");
+    expect(editBtn).toHaveTextContent("Ecc");
+    expect(editBtn).toHaveTextContent("RPE 8");
+
+    const toggleBtn = screen.getByRole("button", { name: "Complete set 2" });
+    expect(toggleBtn).toHaveClass("min-h-12", "min-w-12");
+    expect(toggleBtn).toHaveAttribute("aria-pressed", "false");
+
+    fireEvent.click(editBtn);
+    fireEvent.click(toggleBtn);
+    expect(onEdit).toHaveBeenCalledTimes(1);
+    expect(onToggle).toHaveBeenCalledTimes(1);
   });
 });

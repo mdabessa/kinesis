@@ -92,6 +92,21 @@ function mockDashboardFetch(options: {
         offset: 0,
       });
     }
+    if (/\/api\/v1\/sessions\/\d+/.test(url) && method === "GET") {
+      const firstActive = (options.active?.[0] as Record<string, unknown> | undefined) ?? {};
+      return jsonResponse({
+        ...makeSessionSummary({
+          ended_at: null,
+          active_duration_seconds: null,
+          is_completed: false,
+        }),
+        ...firstActive,
+        exercises: [],
+      });
+    }
+    if (url.includes("/api/v1/exercises")) {
+      return jsonResponse({ items: [], total: 0, limit: 200, offset: 0 });
+    }
     if (url.includes("/api/v1/sessions")) {
       return jsonResponse({
         items: options.completed ?? [],
@@ -279,6 +294,18 @@ describe("App shell and Home flow", () => {
           offset: 0,
         });
       }
+      if (/\/api\/v1\/sessions\/55/.test(url)) {
+        return jsonResponse({
+          ...makeSessionSummary({
+            id: 55,
+            name: "Push Day",
+            ended_at: null,
+            active_duration_seconds: null,
+            is_completed: false,
+          }),
+          exercises: [],
+        });
+      }
       if (url.includes("/api/v1/sessions")) {
         return jsonResponse({ items: [], total: 0, limit: 30, offset: 0 });
       }
@@ -371,6 +398,18 @@ describe("App shell and Home flow", () => {
           total: 1,
           limit: 1,
           offset: 0,
+        });
+      }
+      if (/\/api\/v1\/sessions\/56/.test(url)) {
+        return jsonResponse({
+          ...makeSessionSummary({
+            id: 56,
+            name: "Core Flow",
+            ended_at: null,
+            active_duration_seconds: null,
+            is_completed: false,
+          }),
+          exercises: [],
         });
       }
       return jsonResponse({ items: [], total: 0, limit: 30, offset: 0 });

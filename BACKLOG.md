@@ -42,7 +42,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
   - *Acceptance:* Fast filtering; displays UTF-8 names/aliases and `imported_placeholder` badge when applicable.
 - [x] **T-015** Build Routines list & Routine Builder/Editor (sections, targets for reps/hold seconds/cardio minutes/weight/rest, weekday tags, reorder controls).
   - *Acceptance:* Create, edit, archive, and duplicate routines with zero keyboard friction for numeric adjustments.
-- [ ] **T-016** Build Active Workout Player (start from routine or ad-hoc, 1-tap set logging, "last session" reference, unilateral L/R inputs, weight/modifier edits, quick progression swap, add extra exercise).
+- [x] **T-016** Build Active Workout Player (start from routine or ad-hoc, 1-tap set logging, "last session" reference, unilateral L/R inputs, weight/modifier edits, quick progression swap, add extra exercise).
   - *Acceptance:* All tap targets `>= 48px`; minimal typing; swapping an exercise or adding sets never mutates the routine template.
 - [ ] **T-017** Build wall-clock Rest & Hold Timers (countdown + stopwatch, audio/vibration alert, Web Wake Lock where supported).
   - *Acceptance:* Uses `Date.now()` timestamps so timers stay accurate after tab backgrounding or phone screen lock (covered by unit tests with mocked clock).
