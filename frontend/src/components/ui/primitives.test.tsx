@@ -166,6 +166,26 @@ describe("UI primitives", () => {
     expect(screen.getByRole("button", { name: "Resume Upper Pull" })).toBeInTheDocument();
   });
 
+  it("shows pending sync queue pill when online and triggers onSyncNow", () => {
+    const onSyncNow = vi.fn();
+    render(
+      <AppShell
+        activeTab="home"
+        onSelectTab={vi.fn()}
+        isOnline
+        pendingSyncCount={2}
+        onSyncNow={onSyncNow}
+      >
+        <p>Content</p>
+      </AppShell>,
+    );
+
+    const syncPill = screen.getByRole("status");
+    expect(syncPill).toHaveTextContent("Queued: 2 · Sync now");
+    fireEvent.click(syncPill);
+    expect(onSyncNow).toHaveBeenCalledTimes(1);
+  });
+
   it("renders ExerciseRow with UTF-8 alias subtitle and imported_placeholder badge", () => {
     const onClick = vi.fn();
     render(

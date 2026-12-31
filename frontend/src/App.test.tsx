@@ -1,6 +1,10 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
+import {
+  createMemoryOfflineStore,
+  resetDefaultOfflineStoreForTests,
+} from "./storage/offlineDb";
 import { toBackendWeekday } from "./utils/format";
 
 function jsonResponse(payload: unknown, status = 200): Response {
@@ -121,10 +125,13 @@ function mockDashboardFetch(options: {
 
 beforeEach(() => {
   window.history.replaceState({}, "", "/");
+  resetDefaultOfflineStoreForTests();
+  Object.defineProperty(navigator, "onLine", { configurable: true, value: true });
 });
 
 afterEach(() => {
   vi.restoreAllMocks();
+  Object.defineProperty(navigator, "onLine", { configurable: true, value: true });
 });
 
 describe("App shell and Home flow", () => {
@@ -433,5 +440,133 @@ describe("App shell and Home flow", () => {
     fireEvent.click(screen.getByRole("button", { name: "Back to Routines" }));
     expect(window.location.pathname).toBe("/routines");
     expect(screen.getByRole("heading", { name: "Routines" })).toBeInTheDocument();
+  });
+
+  it("restores saved active-session draft offline, queues completion, and auto-syncs on reconnect", async () => {
+    const store = createMemoryOfflineStore();
+    await store.saveActiveDraft({
+      clientId: "offline-client-9",
+      serverSessionId: null,
+      focusedIndex: 0,
+      dirtyOffline: true,
+      updatedAt: "2026-12-30T10:00:00Z",
+      session: {
+        id: -999,
+        routine_id: null,
+        name: "Offline Park Session",
+        started_at: "2026-12-30T09:30:00Z",
+        ended_at: null,
+        paused_duration_seconds: 0,
+        active_duration_seconds: null,
+        notes: "",
+        exercise_count: 1,
+        total_sets: 1,
+        completed_sets: 0,
+        is_completed: false,
+        exercises: [
+          {
+            id: -1000,
+            exercise_id: 1,
+            exercise: {
+              id: 1,
+              slug: "pushup",
+              name: "Pushup",
+              aliases: [],
+              movement_family: "push",
+              measurement_type: "reps",
+              default_equipment: ["floor"],
+              difficulty: 2,
+              origin: "system",
+              owner_user_id: null,
+            },
+            routine_exercise_id: null,
+            section: "main",
+            sort_order: 0,
+            notes: "",
+            sets: [
+              {
+                id: -1001,
+                set_order: 1,
+                reps: 15,
+                reps_other_side: null,
+                duration_seconds: null,
+                duration_other_side: null,
+                weight_kg: null,
+                weight_other_side: null,
+                length_m: null,
+                band_assistance: null,
+                tempo: null,
+                rpe: null,
+                is_eccentric: false,
+                is_skipped: false,
+                completed_at: null,
+              },
+            ],
+          },
+        ],
+      },
+    });
+
+    Object.defineProperty(navigator, "onLine", { configurable: true, value: false });
+    let syncedPayload: Record<string, unknown> | null = null;
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = input instanceof Request ? input.url : String(input);
+      const method = input instanceof Request ? input.method : "GET";
+      if (!navigator.onLine) {
+        throw new Error("Offline");
+      }
+      if (url.includes("/api/v1/sessions") && method === "POST" && input instanceof Request) {
+        syncedPayload = (await input.json()) as Record<string, unknown>;
+        return jsonResponse(
+          {
+            ...makeSessionSummary({ id: 500, name: "Offline Park Session", is_completed: true }),
+            exercises: [],
+          },
+          201,
+        );
+      }
+      if (url.includes("/api/v1/health")) {
+        return jsonResponse({ status: "ok", app: "Kinesis", version: "0.1.0", database: "ok" });
+      }
+      if (url.includes("/api/v1/routines")) {
+        return jsonResponse({ items: [], total: 0 });
+      }
+      return jsonResponse({ items: [], total: 0, limit: 30, offset: 0 });
+    });
+
+    render(<App offlineStore={store} />);
+
+    // Restores draft mini-bar intact even while offline
+    const miniBar = await screen.findByRole("button", { name: "Resume Offline Park Session" });
+    fireEvent.click(miniBar);
+
+    expect(await screen.findByRole("heading", { name: "Pushup" })).toBeInTheDocument();
+    expect(screen.getByText("15 reps")).toBeInTheDocument();
+
+    // Complete set offline & finish -> queued locally
+    fireEvent.click(screen.getByRole("button", { name: "Complete set 1" }));
+    fireEvent.click(screen.getByRole("button", { name: "Finish" }));
+    const finishDialog = screen.getByRole("dialog", { name: "Finish Workout" });
+    fireEvent.click(within(finishDialog).getByRole("button", { name: "Complete Session" }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("status")).toHaveTextContent("Queued: 1");
+    });
+    expect(await store.loadActiveDraft()).toBeNull();
+    expect(await store.listQueuedSessions()).toHaveLength(1);
+
+    // Reconnect -> auto-syncs idempotently and clears queue
+    Object.defineProperty(navigator, "onLine", { configurable: true, value: true });
+    window.dispatchEvent(new Event("online"));
+
+    await waitFor(() => {
+      expect(syncedPayload).not.toBeNull();
+    });
+    expect(syncedPayload!["external_source"]).toBe("pwa_offline");
+    expect(syncedPayload!["external_id"]).toBe("offline-client-9");
+
+    await waitFor(async () => {
+      expect(await store.listQueuedSessions()).toHaveLength(0);
+    });
   });
 });

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   addSessionExercise,
   addSessionSet,
+  ApiError,
   completeSession,
   deleteSession,
   deleteSessionSet,
@@ -57,14 +58,26 @@ export interface ActiveWorkoutPlayerProps {
   exercises: readonly ExerciseSummary[];
   elapsedSeconds: number;
   isOnline: boolean;
+  isOfflineDraft?: boolean;
+  initialFocusedIndex?: number;
+  onFocusedIndexChange?: (index: number) => void;
   restTimer?: RestTimerController;
   soundEnabled?: boolean;
   onToggleSound?: () => void;
   wakeLockActive?: boolean;
   onMinimize: () => void;
-  onSessionChange: (updated: SessionRead) => void;
+  onSessionChange: (updated: SessionRead, options?: { dirtyOffline?: boolean }) => void;
   onSessionCompleted: (completed: SessionRead) => void;
   onSessionDiscarded: () => void;
+  onQueueOfflineComplete?: (options: {
+    endedAt: string;
+    pausedDurationSeconds: number;
+    notes: string;
+  }) => Promise<void>;
+}
+
+function isNetworkFailure(err: unknown): boolean {
+  return !(err instanceof ApiError);
 }
 
 function recomputeSessionCounts(detail: SessionRead): SessionRead {
@@ -87,6 +100,9 @@ export function ActiveWorkoutPlayer({
   exercises,
   elapsedSeconds,
   isOnline,
+  isOfflineDraft = false,
+  initialFocusedIndex = 0,
+  onFocusedIndexChange,
   restTimer: externalRestTimer,
   soundEnabled: externalSoundEnabled,
   onToggleSound: externalOnToggleSound,
@@ -95,7 +111,16 @@ export function ActiveWorkoutPlayer({
   onSessionChange,
   onSessionCompleted,
   onSessionDiscarded,
+  onQueueOfflineComplete,
 }: ActiveWorkoutPlayerProps) {
+  const isOfflineMode = !isOnline || session.id < 0 || isOfflineDraft;
+  const nextLocalIdRef = useRef(-Math.max(1000, Date.now()));
+  const allocateLocalId = () => {
+    const id = nextLocalIdRef.current;
+    nextLocalIdRef.current -= 1;
+    return id;
+  };
+
   const [internalSoundEnabled, setInternalSoundEnabled] = useState(true);
   const soundEnabled = externalSoundEnabled ?? internalSoundEnabled;
   const soundRef = useRef(soundEnabled);
@@ -111,7 +136,14 @@ export function ActiveWorkoutPlayer({
   const restTimer = externalRestTimer ?? internalRestTimer;
   const stopwatch = useWallClockStopwatch();
 
-  const [focusedIndex, setFocusedIndex] = useState(0);
+  const [focusedIndex, setFocusedIndexState] = useState(initialFocusedIndex);
+  const setFocusedIndex = (updater: number | ((prev: number) => number)) => {
+    setFocusedIndexState((prev) => {
+      const next = typeof updater === "function" ? updater(prev) : updater;
+      onFocusedIndexChange?.(next);
+      return next;
+    });
+  };
   const [editingSet, setEditingSet] = useState<SessionSetRead | null>(null);
   const [swapOpen, setSwapOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -159,6 +191,7 @@ export function ActiveWorkoutPlayer({
   const mutateExerciseSets = (
     sessionExerciseId: number,
     updater: (sets: SessionSetRead[]) => SessionSetRead[],
+    options?: { dirtyOffline?: boolean },
   ) => {
     if (!sessionDetail) return;
     const updated: SessionRead = {
@@ -167,7 +200,30 @@ export function ActiveWorkoutPlayer({
         item.id === sessionExerciseId ? { ...item, sets: updater(item.sets) } : item,
       ),
     };
-    onSessionChange(recomputeSessionCounts(updated));
+    onSessionChange(recomputeSessionCounts(updated), options);
+  };
+
+  const applyLocalSetPatch = (
+    seId: number,
+    setId: number,
+    patch: SessionSetUpdate,
+  ) => {
+    mutateExerciseSets(
+      seId,
+      (sets) =>
+        sets.map((s) =>
+          s.id === setId
+            ? {
+                ...s,
+                ...patch,
+                set_order: patch.set_order ?? s.set_order,
+                is_eccentric: patch.is_eccentric ?? s.is_eccentric,
+                is_skipped: patch.is_skipped ?? s.is_skipped,
+              }
+            : s,
+        ),
+      { dirtyOffline: true },
+    );
   };
 
   const handleToggleSetComplete = async (
@@ -175,6 +231,19 @@ export function ActiveWorkoutPlayer({
     targetSet: SessionSetRead,
   ) => {
     const nextCompletedAt = targetSet.completed_at ? null : new Date().toISOString();
+    const startRestIfDone = () => {
+      if (nextCompletedAt !== null) {
+        const defaultRest = isRepMeasurement(se.exercise.measurement_type) ? 90 : 60;
+        restTimer.start(defaultRest);
+      }
+    };
+
+    if (isOfflineMode || targetSet.id < 0) {
+      applyLocalSetPatch(se.id, targetSet.id, { completed_at: nextCompletedAt });
+      startRestIfDone();
+      return;
+    }
+
     setMutating(true);
     setError(null);
     try {
@@ -184,12 +253,14 @@ export function ActiveWorkoutPlayer({
       mutateExerciseSets(se.id, (sets) =>
         sets.map((s) => (s.id === updatedSet.id ? updatedSet : s)),
       );
-      if (nextCompletedAt !== null) {
-        const defaultRest = isRepMeasurement(se.exercise.measurement_type) ? 90 : 60;
-        restTimer.start(defaultRest);
-      }
+      startRestIfDone();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to update set.");
+      if (isNetworkFailure(err)) {
+        applyLocalSetPatch(se.id, targetSet.id, { completed_at: nextCompletedAt });
+        startRestIfDone();
+      } else {
+        setError(err instanceof Error ? err.message : "Failed to update set.");
+      }
     } finally {
       setMutating(false);
     }
@@ -201,22 +272,41 @@ export function ActiveWorkoutPlayer({
       focusedExercise.sets.find((s) => s.completed_at === null && !s.is_skipped) ??
       focusedExercise.sets[focusedExercise.sets.length - 1]!;
     const unilateral = isUnilateralMeasurement(focusedExercise.exercise.measurement_type);
+    const patch: SessionSetUpdate = {
+      duration_seconds: seconds,
+      ...(unilateral ? { duration_other_side: seconds } : {}),
+      completed_at: new Date().toISOString(),
+    };
+
+    if (isOfflineMode || targetSet.id < 0) {
+      applyLocalSetPatch(focusedExercise.id, targetSet.id, patch);
+      stopwatch.reset();
+      restTimer.start(60);
+      return;
+    }
 
     setMutating(true);
     setError(null);
     try {
-      const updatedSet = await updateSessionSet(session.id, focusedExercise.id, targetSet.id, {
-        duration_seconds: seconds,
-        ...(unilateral ? { duration_other_side: seconds } : {}),
-        completed_at: new Date().toISOString(),
-      });
+      const updatedSet = await updateSessionSet(
+        session.id,
+        focusedExercise.id,
+        targetSet.id,
+        patch,
+      );
       mutateExerciseSets(focusedExercise.id, (sets) =>
         sets.map((s) => (s.id === updatedSet.id ? updatedSet : s)),
       );
       stopwatch.reset();
       restTimer.start(60);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to log hold time.");
+      if (isNetworkFailure(err)) {
+        applyLocalSetPatch(focusedExercise.id, targetSet.id, patch);
+        stopwatch.reset();
+        restTimer.start(60);
+      } else {
+        setError(err instanceof Error ? err.message : "Failed to log hold time.");
+      }
     } finally {
       setMutating(false);
     }
@@ -224,28 +314,92 @@ export function ActiveWorkoutPlayer({
 
   const handleSaveSet = async (setId: number, patch: SessionSetUpdate) => {
     if (!focusedExercise) return;
-    const updatedSet = await updateSessionSet(session.id, focusedExercise.id, setId, patch);
-    mutateExerciseSets(focusedExercise.id, (sets) =>
-      sets.map((s) => (s.id === updatedSet.id ? updatedSet : s)),
-    );
+    if (isOfflineMode || setId < 0) {
+      applyLocalSetPatch(focusedExercise.id, setId, patch);
+      return;
+    }
+    try {
+      const updatedSet = await updateSessionSet(session.id, focusedExercise.id, setId, patch);
+      mutateExerciseSets(focusedExercise.id, (sets) =>
+        sets.map((s) => (s.id === updatedSet.id ? updatedSet : s)),
+      );
+    } catch (err) {
+      if (isNetworkFailure(err)) {
+        applyLocalSetPatch(focusedExercise.id, setId, patch);
+      } else {
+        throw err;
+      }
+    }
   };
 
   const handleDeleteSet = async (setId: number) => {
     if (!focusedExercise) return;
-    await deleteSessionSet(session.id, focusedExercise.id, setId);
-    mutateExerciseSets(focusedExercise.id, (sets) => sets.filter((s) => s.id !== setId));
+    if (isOfflineMode || setId < 0) {
+      mutateExerciseSets(
+        focusedExercise.id,
+        (sets) => sets.filter((s) => s.id !== setId),
+        { dirtyOffline: true },
+      );
+      return;
+    }
+    try {
+      await deleteSessionSet(session.id, focusedExercise.id, setId);
+      mutateExerciseSets(focusedExercise.id, (sets) => sets.filter((s) => s.id !== setId));
+    } catch (err) {
+      if (isNetworkFailure(err)) {
+        mutateExerciseSets(
+          focusedExercise.id,
+          (sets) => sets.filter((s) => s.id !== setId),
+          { dirtyOffline: true },
+        );
+      } else {
+        throw err;
+      }
+    }
   };
 
   const handleAddSet = async () => {
     if (!focusedExercise) return;
+    const payload = buildNextSetPayload(focusedExercise.sets, focusedExercise.exercise);
+    const addLocal = () => {
+      const localSet: SessionSetRead = {
+        id: allocateLocalId(),
+        set_order: payload.set_order ?? focusedExercise.sets.length + 1,
+        reps: payload.reps ?? null,
+        reps_other_side: payload.reps_other_side ?? null,
+        duration_seconds: payload.duration_seconds ?? null,
+        duration_other_side: payload.duration_other_side ?? null,
+        weight_kg: payload.weight_kg ?? null,
+        weight_other_side: payload.weight_other_side ?? null,
+        length_m: payload.length_m ?? null,
+        band_assistance: payload.band_assistance ?? null,
+        tempo: payload.tempo ?? null,
+        rpe: payload.rpe ?? null,
+        is_eccentric: payload.is_eccentric ?? false,
+        is_skipped: payload.is_skipped ?? false,
+        completed_at: payload.completed_at ?? null,
+      };
+      mutateExerciseSets(focusedExercise.id, (sets) => [...sets, localSet], {
+        dirtyOffline: true,
+      });
+    };
+
+    if (isOfflineMode || focusedExercise.id < 0) {
+      addLocal();
+      return;
+    }
+
     setMutating(true);
     setError(null);
     try {
-      const payload = buildNextSetPayload(focusedExercise.sets, focusedExercise.exercise);
       const created = await addSessionSet(session.id, focusedExercise.id, payload);
       mutateExerciseSets(focusedExercise.id, (sets) => [...sets, created]);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to add set.");
+      if (isNetworkFailure(err)) {
+        addLocal();
+      } else {
+        setError(err instanceof Error ? err.message : "Failed to add set.");
+      }
     } finally {
       setMutating(false);
     }
@@ -253,21 +407,89 @@ export function ActiveWorkoutPlayer({
 
   const handleSwapExercise = async (target: ExerciseSummary) => {
     if (!focusedExercise || !sessionDetail) return;
-    setError(null);
-    const updatedSe = await updateSessionExercise(session.id, focusedExercise.id, {
-      exercise_id: target.id,
-    });
-    const updated: SessionRead = {
-      ...sessionDetail,
-      exercises: sessionDetail.exercises.map((item) =>
-        item.id === updatedSe.id ? updatedSe : item,
-      ),
+    const swapLocal = () => {
+      const updated: SessionRead = {
+        ...sessionDetail,
+        exercises: sessionDetail.exercises.map((item) =>
+          item.id === focusedExercise.id
+            ? { ...item, exercise_id: target.id, exercise: target }
+            : item,
+        ),
+      };
+      onSessionChange(recomputeSessionCounts(updated), { dirtyOffline: true });
     };
-    onSessionChange(recomputeSessionCounts(updated));
+
+    if (isOfflineMode || focusedExercise.id < 0) {
+      swapLocal();
+      return;
+    }
+
+    setError(null);
+    try {
+      const updatedSe = await updateSessionExercise(session.id, focusedExercise.id, {
+        exercise_id: target.id,
+      });
+      const updated: SessionRead = {
+        ...sessionDetail,
+        exercises: sessionDetail.exercises.map((item) =>
+          item.id === updatedSe.id ? updatedSe : item,
+        ),
+      };
+      onSessionChange(recomputeSessionCounts(updated));
+    } catch (err) {
+      if (isNetworkFailure(err)) {
+        swapLocal();
+      } else {
+        throw err;
+      }
+    }
   };
 
   const handleAddExtraExercise = async (target: ExerciseSummary) => {
     if (!sessionDetail) return;
+    const defaultSets = buildDefaultSetsForExtraExercise(target);
+    const addLocal = () => {
+      const seId = allocateLocalId();
+      const created: SessionExerciseRead = {
+        id: seId,
+        exercise_id: target.id,
+        exercise: target,
+        routine_exercise_id: null,
+        section: "main",
+        sort_order: sessionDetail.exercises.length,
+        notes: "",
+        sets: defaultSets.map((s, idx) => ({
+          id: allocateLocalId(),
+          set_order: idx + 1,
+          reps: s.reps ?? null,
+          reps_other_side: s.reps_other_side ?? null,
+          duration_seconds: s.duration_seconds ?? null,
+          duration_other_side: s.duration_other_side ?? null,
+          weight_kg: s.weight_kg ?? null,
+          weight_other_side: s.weight_other_side ?? null,
+          length_m: s.length_m ?? null,
+          band_assistance: s.band_assistance ?? null,
+          tempo: s.tempo ?? null,
+          rpe: s.rpe ?? null,
+          is_eccentric: s.is_eccentric ?? false,
+          is_skipped: s.is_skipped ?? false,
+          completed_at: s.completed_at ?? null,
+        })),
+      };
+      const updated: SessionRead = {
+        ...sessionDetail,
+        exercises: [...sessionDetail.exercises, created],
+      };
+      const withCounts = recomputeSessionCounts(updated);
+      onSessionChange(withCounts, { dirtyOffline: true });
+      setFocusedIndex(withCounts.exercises.length - 1);
+    };
+
+    if (isOfflineMode) {
+      addLocal();
+      return;
+    }
+
     setMutating(true);
     setError(null);
     try {
@@ -275,7 +497,7 @@ export function ActiveWorkoutPlayer({
         exercise_id: target.id,
         section: "main",
         notes: "",
-        sets: buildDefaultSetsForExtraExercise(target),
+        sets: defaultSets,
       });
       const updated: SessionRead = {
         ...sessionDetail,
@@ -285,7 +507,11 @@ export function ActiveWorkoutPlayer({
       onSessionChange(withCounts);
       setFocusedIndex(withCounts.exercises.length - 1);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to add extra exercise.");
+      if (isNetworkFailure(err)) {
+        addLocal();
+      } else {
+        setError(err instanceof Error ? err.message : "Failed to add extra exercise.");
+      }
     } finally {
       setMutating(false);
     }
@@ -307,29 +533,58 @@ export function ActiveWorkoutPlayer({
       return;
     }
     const nextPaused = await flushPausedDuration();
+    if (isOfflineMode && sessionDetail) {
+      onSessionChange({ ...sessionDetail, paused_duration_seconds: nextPaused }, { dirtyOffline: true });
+      return;
+    }
     try {
       const updated = await updateSession(session.id, {
         paused_duration_seconds: nextPaused,
       });
       onSessionChange(updated);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to save pause duration.");
+      if (isNetworkFailure(err) && sessionDetail) {
+        onSessionChange(
+          { ...sessionDetail, paused_duration_seconds: nextPaused },
+          { dirtyOffline: true },
+        );
+      } else {
+        setError(err instanceof Error ? err.message : "Failed to save pause duration.");
+      }
     }
   };
 
   const handleCompleteSession = async () => {
     setMutating(true);
     setError(null);
+    const nextPaused = await flushPausedDuration();
+    const notes = finishNotes.trim();
+    const endedAt = new Date().toISOString();
+
+    if (isOfflineMode && onQueueOfflineComplete) {
+      try {
+        await onQueueOfflineComplete({ endedAt, pausedDurationSeconds: nextPaused, notes });
+        setFinishOpen(false);
+      } finally {
+        setMutating(false);
+      }
+      return;
+    }
+
     try {
-      const nextPaused = await flushPausedDuration();
       const completed = await completeSession(session.id, {
         paused_duration_seconds: nextPaused,
-        notes: finishNotes.trim(),
+        notes,
       });
       setFinishOpen(false);
       onSessionCompleted(completed);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to complete session.");
+      if (isNetworkFailure(err) && onQueueOfflineComplete) {
+        await onQueueOfflineComplete({ endedAt, pausedDurationSeconds: nextPaused, notes });
+        setFinishOpen(false);
+      } else {
+        setError(err instanceof Error ? err.message : "Failed to complete session.");
+      }
     } finally {
       setMutating(false);
     }
@@ -338,12 +593,23 @@ export function ActiveWorkoutPlayer({
   const handleDiscardSession = async () => {
     setMutating(true);
     setError(null);
+    if (session.id < 0 || !isOnline) {
+      setFinishOpen(false);
+      setMutating(false);
+      onSessionDiscarded();
+      return;
+    }
     try {
       await deleteSession(session.id);
       setFinishOpen(false);
       onSessionDiscarded();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to discard session.");
+      if (isNetworkFailure(err)) {
+        setFinishOpen(false);
+        onSessionDiscarded();
+      } else {
+        setError(err instanceof Error ? err.message : "Failed to discard session.");
+      }
     } finally {
       setMutating(false);
     }

@@ -4,6 +4,12 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
 
 ---
 
+## MX — Live Tasks
+- [ ] In the AGENTS.md, add a new behavior for creating migration scripts for schema changes. Alembic migrations should be generated whenever a schema change is made to the SQLAlchemy models. 
+
+
+---
+
 ## M0 — Governance, UX Design System & Repo Bootstrap
 
 - [x] **T-001** Initialize repository with `PLAN.md`, `BACKLOG.md`, `AGENTS.md`, `README.md`, and `.gitignore`.
@@ -46,7 +52,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
   - *Acceptance:* All tap targets `>= 48px`; minimal typing; swapping an exercise or adding sets never mutates the routine template.
 - [x] **T-017** Build wall-clock Rest & Hold Timers (countdown + stopwatch, audio/vibration alert, Web Wake Lock where supported).
   - *Acceptance:* Uses `Date.now()` timestamps so timers stay accurate after tab backgrounding or phone screen lock (covered by unit tests with mocked clock).
-- [ ] **T-018** Add `IndexedDB` active-session draft persistence & offline completed-session sync queue.
+- [x] **T-018** Add `IndexedDB` active-session draft persistence & offline completed-session sync queue.
   - *Acceptance:* Reloading mid-workout restores draft intact; completing a session offline queues and syncs idempotently when back online.
 - [ ] **T-019** Build Workout History & Per-Exercise Progress Charts (session log, PR badges, reps/hold/weight/volume trends).
   - *Acceptance:* Handles both rep-based and time-based exercises plus unilateral sets accurately.

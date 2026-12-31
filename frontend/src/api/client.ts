@@ -38,6 +38,16 @@ export type MeasurementType = components["schemas"]["MeasurementType"];
 export type ExerciseOrigin = components["schemas"]["ExerciseOrigin"];
 export type MediaType = components["schemas"]["MediaType"];
 
+export class ApiError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+  }
+}
+
 export function createApiClient(
   baseUrl: string = typeof window !== "undefined" ? window.location.origin : "",
 ): Client<paths> {
@@ -62,7 +72,10 @@ export async function fetchHealth(
     return result.data;
   }
   const errPayload: unknown = result.error;
-  throw new Error(`Health check failed: ${formatError(errPayload, result.response.status)}`);
+  throw new ApiError(
+    `Health check failed: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
 }
 
 export async function fetchRoutines(
@@ -171,7 +184,10 @@ export async function fetchSessions(
     return result.data;
   }
   const errPayload: unknown = result.error;
-  throw new Error(`Failed to load sessions: ${formatError(errPayload, result.response.status)}`);
+  throw new ApiError(
+    `Failed to load sessions: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
 }
 
 export async function createSession(
@@ -190,7 +206,10 @@ export async function createSession(
     return result.data;
   }
   const errPayload: unknown = result.error;
-  throw new Error(`Failed to start session: ${formatError(errPayload, result.response.status)}`);
+  throw new ApiError(
+    `Failed to start session: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
 }
 
 export async function fetchSession(
@@ -204,7 +223,10 @@ export async function fetchSession(
     return result.data;
   }
   const errPayload: unknown = result.error;
-  throw new Error(`Failed to load session: ${formatError(errPayload, result.response.status)}`);
+  throw new ApiError(
+    `Failed to load session: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
 }
 
 export async function updateSession(
@@ -220,7 +242,10 @@ export async function updateSession(
     return result.data;
   }
   const errPayload: unknown = result.error;
-  throw new Error(`Failed to update session: ${formatError(errPayload, result.response.status)}`);
+  throw new ApiError(
+    `Failed to update session: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
 }
 
 export async function completeSession(
@@ -236,8 +261,9 @@ export async function completeSession(
     return result.data;
   }
   const errPayload: unknown = result.error;
-  throw new Error(
+  throw new ApiError(
     `Failed to complete session: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
   );
 }
 
@@ -252,7 +278,10 @@ export async function deleteSession(
     return;
   }
   const errPayload: unknown = result.error;
-  throw new Error(`Failed to delete session: ${formatError(errPayload, result.response.status)}`);
+  throw new ApiError(
+    `Failed to delete session: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
 }
 
 export async function addSessionExercise(
@@ -268,7 +297,10 @@ export async function addSessionExercise(
     return result.data;
   }
   const errPayload: unknown = result.error;
-  throw new Error(`Failed to add exercise: ${formatError(errPayload, result.response.status)}`);
+  throw new ApiError(
+    `Failed to add exercise: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
 }
 
 export async function updateSessionExercise(
@@ -288,7 +320,10 @@ export async function updateSessionExercise(
     return result.data;
   }
   const errPayload: unknown = result.error;
-  throw new Error(`Failed to swap exercise: ${formatError(errPayload, result.response.status)}`);
+  throw new ApiError(
+    `Failed to swap exercise: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
 }
 
 export async function deleteSessionExercise(
@@ -306,7 +341,10 @@ export async function deleteSessionExercise(
     return;
   }
   const errPayload: unknown = result.error;
-  throw new Error(`Failed to remove exercise: ${formatError(errPayload, result.response.status)}`);
+  throw new ApiError(
+    `Failed to remove exercise: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
 }
 
 export async function addSessionSet(
@@ -330,7 +368,10 @@ export async function addSessionSet(
     return result.data;
   }
   const errPayload: unknown = result.error;
-  throw new Error(`Failed to add set: ${formatError(errPayload, result.response.status)}`);
+  throw new ApiError(
+    `Failed to add set: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
 }
 
 export async function updateSessionSet(
@@ -357,7 +398,10 @@ export async function updateSessionSet(
     return result.data;
   }
   const errPayload: unknown = result.error;
-  throw new Error(`Failed to update set: ${formatError(errPayload, result.response.status)}`);
+  throw new ApiError(
+    `Failed to update set: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
 }
 
 export async function deleteSessionSet(
@@ -382,7 +426,10 @@ export async function deleteSessionSet(
     return;
   }
   const errPayload: unknown = result.error;
-  throw new Error(`Failed to delete set: ${formatError(errPayload, result.response.status)}`);
+  throw new ApiError(
+    `Failed to delete set: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
 }
 
 export async function fetchLastPerformed(

@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  ApiError,
   createSession,
   duplicateRoutine,
   fetchAllExercises,
   fetchHealth,
+  fetchRoutine,
   fetchRoutines,
   fetchSession,
   fetchSessions,
@@ -29,6 +31,19 @@ import { useAppRoute } from "./hooks/useAppRoute";
 import { useOnlineStatus } from "./hooks/useOnlineStatus";
 import { useWakeLock } from "./hooks/useWakeLock";
 import { useWallClockCountdown } from "./hooks/useWallClockTimers";
+import {
+  generateClientId,
+  getDefaultOfflineStore,
+  type ActiveSessionDraft,
+  type OfflineStore,
+  type QueuedCompletedSession,
+} from "./storage/offlineDb";
+import {
+  buildCompletedSummaryFromDraft,
+  buildOfflineSessionCreatePayload,
+  buildOfflineSessionFromRoutineOrAdHoc,
+  syncQueuedSessions,
+} from "./storage/offlineSync";
 import { computeSessionElapsedSeconds } from "./utils/format";
 import { triggerTimerAlert } from "./utils/timerAlerts";
 
@@ -88,7 +103,12 @@ function upsertRoutine(list: RoutineSummary[], summary: RoutineSummary): Routine
   return next.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-export function App() {
+export interface AppProps {
+  offlineStore?: OfflineStore;
+}
+
+export function App({ offlineStore: injectedStore }: AppProps = {}) {
+  const offlineStore = injectedStore ?? getDefaultOfflineStore();
   const {
     route,
     exerciseId,
@@ -108,6 +128,14 @@ export function App() {
   const [completedSessions, setCompletedSessions] = useState<SessionSummary[]>([]);
   const [activeSession, setActiveSession] = useState<SessionSummary | null>(null);
   const [activeSessionDetail, setActiveSessionDetail] = useState<SessionRead | null>(null);
+  const [activeDraftMeta, setActiveDraftMeta] = useState<Omit<ActiveSessionDraft, "session"> | null>(
+    null,
+  );
+  const activeDraftMetaRef = useRef<Omit<ActiveSessionDraft, "session"> | null>(null);
+  const [queuedSessions, setQueuedSessions] = useState<QueuedCompletedSession[]>([]);
+  const [syncing, setSyncing] = useState(false);
+  const syncingRef = useRef(false);
+  const [draftHydrated, setDraftHydrated] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [startingSession, setStartingSession] = useState(false);
@@ -129,6 +157,17 @@ export function App() {
   const [exercisesLoading, setExercisesLoading] = useState(false);
   const [exercisesError, setExercisesError] = useState<string | null>(null);
 
+  const persistDraft = useCallback(
+    async (draft: ActiveSessionDraft) => {
+      const { session: _s, ...meta } = draft;
+      void _s;
+      activeDraftMetaRef.current = meta;
+      setActiveDraftMeta(meta);
+      await offlineStore.saveActiveDraft(draft).catch(() => {});
+    },
+    [offlineStore],
+  );
+
   const loadDashboard = useCallback(
     async (withArchived: boolean = includeArchivedRoutines) => {
       setLoading(true);
@@ -143,10 +182,21 @@ export function App() {
         setHealth(healthRes);
         setRoutines(routinesRes.items);
         setCompletedSessions(completedRes.items);
-        const live = activeRes.items[0] ?? null;
-        setActiveSession(live);
-        if (!live) {
-          setActiveSessionDetail(null);
+
+        const currentMeta = activeDraftMetaRef.current;
+        const hasLocalOrDirtyDraft =
+          currentMeta !== null &&
+          (currentMeta.dirtyOffline || currentMeta.serverSessionId === null);
+
+        if (!hasLocalOrDirtyDraft) {
+          const live = activeRes.items[0] ?? null;
+          setActiveSession(live);
+          if (!live) {
+            setActiveSessionDetail(null);
+            activeDraftMetaRef.current = null;
+            setActiveDraftMeta(null);
+            await offlineStore.clearActiveDraft().catch(() => {});
+          }
         }
         setNowMs(Date.now());
       } catch (err) {
@@ -155,7 +205,7 @@ export function App() {
         setLoading(false);
       }
     },
-    [includeArchivedRoutines],
+    [includeArchivedRoutines, offlineStore],
   );
 
   const loadRoutinesOnly = useCallback(async (withArchived: boolean) => {
@@ -182,10 +232,66 @@ export function App() {
     }
   }, []);
 
+  const flushSyncQueue = useCallback(async () => {
+    if (syncingRef.current) return;
+    syncingRef.current = true;
+    setSyncing(true);
+    try {
+      const result = await syncQueuedSessions(offlineStore);
+      const remaining = await offlineStore.listQueuedSessions();
+      setQueuedSessions(remaining);
+      if (result.synced.length > 0 || result.deduplicated > 0) {
+        const completedRes = await fetchSessions({ status: "completed", limit: 30 }).catch(
+          () => null,
+        );
+        if (completedRes) {
+          setCompletedSessions(completedRes.items);
+        }
+      }
+    } finally {
+      syncingRef.current = false;
+      setSyncing(false);
+    }
+  }, [offlineStore]);
+
   useEffect(() => {
+    let cancelled = false;
+    Promise.all([
+      offlineStore.loadActiveDraft().catch(() => null),
+      offlineStore.listQueuedSessions().catch(() => []),
+    ])
+      .then(([savedDraft, savedQueue]) => {
+        if (cancelled) return;
+        setQueuedSessions(savedQueue);
+        if (savedDraft) {
+          const { session: savedSession, ...meta } = savedDraft;
+          activeDraftMetaRef.current = meta;
+          setActiveDraftMeta(meta);
+          setActiveSession(toSessionSummary(savedSession));
+          setActiveSessionDetail(savedSession);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setDraftHydrated(true);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [offlineStore]);
+
+  useEffect(() => {
+    if (!draftHydrated) return;
     void loadDashboard(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [draftHydrated]);
+
+  useEffect(() => {
+    if (draftHydrated && isOnline && queuedSessions.length > 0) {
+      void flushSyncQueue();
+    }
+  }, [draftHydrated, isOnline, queuedSessions.length, flushSyncQueue]);
 
   useEffect(() => {
     if (
@@ -201,14 +307,22 @@ export function App() {
   }, [route, exercisesLoaded, exercisesLoading, loadExercises]);
 
   useEffect(() => {
-    if (!activeSession) return;
+    if (!activeSession || activeSession.id < 0) return;
+    if (activeDraftMetaRef.current?.dirtyOffline) return;
     if (activeSessionDetail?.id === activeSession.id) return;
     let cancelled = false;
     fetchSession(activeSession.id)
       .then((detail) => {
-        if (!cancelled) {
-          setActiveSessionDetail(detail);
-        }
+        if (cancelled) return;
+        setActiveSessionDetail(detail);
+        void persistDraft({
+          clientId: activeDraftMetaRef.current?.clientId ?? generateClientId(),
+          serverSessionId: detail.id,
+          session: detail,
+          focusedIndex: activeDraftMetaRef.current?.focusedIndex ?? 0,
+          dirtyOffline: false,
+          updatedAt: new Date().toISOString(),
+        });
       })
       .catch(() => {
         // Keep summary intact; user can retry or stay offline
@@ -216,7 +330,7 @@ export function App() {
     return () => {
       cancelled = true;
     };
-  }, [activeSession, activeSessionDetail?.id]);
+  }, [activeSession, activeSessionDetail?.id, persistDraft]);
 
   useEffect(() => {
     if (!activeSession) return;
@@ -242,44 +356,107 @@ export function App() {
       setStartingSession(true);
       setStartingRoutineId(routine.id);
       setError(null);
+
+      const startOffline = async () => {
+        const cachedRoutine = await fetchRoutine(routine.id).catch(() => null);
+        const draft = buildOfflineSessionFromRoutineOrAdHoc({
+          name: routine.name,
+          routine: cachedRoutine,
+          routineId: routine.id,
+        });
+        await persistDraft(draft);
+        setActiveSessionDetail(draft.session);
+        setActiveSession(toSessionSummary(draft.session));
+        setNowMs(Date.now());
+        navigate("player");
+      };
+
       try {
+        if (!isOnline) {
+          await startOffline();
+          return;
+        }
         const created = await createSession({
           routine_id: routine.id,
           name: routine.name,
           prefill_sets: true,
         });
+        const draft: ActiveSessionDraft = {
+          clientId: generateClientId(),
+          serverSessionId: created.id,
+          session: created,
+          focusedIndex: 0,
+          dirtyOffline: false,
+          updatedAt: new Date().toISOString(),
+        };
+        await persistDraft(draft);
         setActiveSessionDetail(created);
         setActiveSession(toSessionSummary(created));
         setNowMs(Date.now());
         navigate("player");
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to start session");
+        if (!(err instanceof ApiError)) {
+          await startOffline();
+        } else {
+          setError(err.message);
+        }
       } finally {
         setStartingSession(false);
         setStartingRoutineId(null);
       }
     },
-    [navigate],
+    [isOnline, navigate, persistDraft],
   );
 
   const handleStartAdHoc = useCallback(async () => {
     setStartingSession(true);
     setError(null);
+
+    const startOffline = async () => {
+      const draft = buildOfflineSessionFromRoutineOrAdHoc({
+        name: "Ad-hoc Session",
+        routine: null,
+        routineId: null,
+      });
+      await persistDraft(draft);
+      setActiveSessionDetail(draft.session);
+      setActiveSession(toSessionSummary(draft.session));
+      setNowMs(Date.now());
+      navigate("player");
+    };
+
     try {
+      if (!isOnline) {
+        await startOffline();
+        return;
+      }
       const created = await createSession({
         name: "Ad-hoc Session",
         prefill_sets: false,
       });
+      const draft: ActiveSessionDraft = {
+        clientId: generateClientId(),
+        serverSessionId: created.id,
+        session: created,
+        focusedIndex: 0,
+        dirtyOffline: false,
+        updatedAt: new Date().toISOString(),
+      };
+      await persistDraft(draft);
       setActiveSessionDetail(created);
       setActiveSession(toSessionSummary(created));
       setNowMs(Date.now());
       navigate("player");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to start session");
+      if (!(err instanceof ApiError)) {
+        await startOffline();
+      } else {
+        setError(err.message);
+      }
     } finally {
       setStartingSession(false);
     }
-  }, [navigate]);
+  }, [isOnline, navigate, persistDraft]);
 
   const handleDuplicateRoutine = useCallback(async (routine: RoutineSummary) => {
     const copy = await duplicateRoutine(routine.id);
@@ -345,28 +522,103 @@ export function App() {
       )
     : 0;
 
-  const handleSessionChange = useCallback((updated: SessionRead) => {
-    setActiveSessionDetail(updated);
-    setActiveSession(toSessionSummary(updated));
-  }, []);
+  const handleSessionChange = useCallback(
+    (updated: SessionRead, options?: { dirtyOffline?: boolean }) => {
+      setActiveSessionDetail(updated);
+      setActiveSession(toSessionSummary(updated));
+      const prev = activeDraftMetaRef.current;
+      void persistDraft({
+        clientId: prev?.clientId ?? generateClientId(),
+        serverSessionId:
+          prev?.serverSessionId ?? (updated.id > 0 ? updated.id : null),
+        session: updated,
+        focusedIndex: prev?.focusedIndex ?? 0,
+        dirtyOffline: Boolean(prev?.dirtyOffline || options?.dirtyOffline),
+        updatedAt: new Date().toISOString(),
+      });
+    },
+    [persistDraft],
+  );
+
+  const handleFocusedIndexChange = useCallback(
+    (index: number) => {
+      if (!activeSessionDetail) return;
+      const prev = activeDraftMetaRef.current;
+      void persistDraft({
+        clientId: prev?.clientId ?? generateClientId(),
+        serverSessionId:
+          prev?.serverSessionId ??
+          (activeSessionDetail.id > 0 ? activeSessionDetail.id : null),
+        session: activeSessionDetail,
+        focusedIndex: index,
+        dirtyOffline: Boolean(prev?.dirtyOffline),
+        updatedAt: new Date().toISOString(),
+      });
+    },
+    [activeSessionDetail, persistDraft],
+  );
 
   const handleSessionCompleted = useCallback(
     (completed: SessionRead) => {
       restTimer.skip();
       setActiveSession(null);
       setActiveSessionDetail(null);
+      activeDraftMetaRef.current = null;
+      setActiveDraftMeta(null);
+      void offlineStore.clearActiveDraft().catch(() => {});
       setCompletedSessions((prev) => [toSessionSummary(completed), ...prev]);
       navigate("home");
     },
-    [navigate, restTimer],
+    [navigate, offlineStore, restTimer],
   );
 
   const handleSessionDiscarded = useCallback(() => {
     restTimer.skip();
     setActiveSession(null);
     setActiveSessionDetail(null);
+    activeDraftMetaRef.current = null;
+    setActiveDraftMeta(null);
+    void offlineStore.clearActiveDraft().catch(() => {});
     navigate("home");
-  }, [navigate, restTimer]);
+  }, [navigate, offlineStore, restTimer]);
+
+  const handleQueueOfflineComplete = useCallback(
+    async (options: { endedAt: string; pausedDurationSeconds: number; notes: string }) => {
+      if (!activeSessionDetail) return;
+      const prev = activeDraftMetaRef.current;
+      const draft: ActiveSessionDraft = {
+        clientId: prev?.clientId ?? generateClientId(),
+        serverSessionId:
+          prev?.serverSessionId ??
+          (activeSessionDetail.id > 0 ? activeSessionDetail.id : null),
+        session: activeSessionDetail,
+        focusedIndex: prev?.focusedIndex ?? 0,
+        dirtyOffline: true,
+        updatedAt: options.endedAt,
+      };
+      const entry: QueuedCompletedSession = {
+        clientId: draft.clientId,
+        serverSessionId: draft.serverSessionId,
+        payload: buildOfflineSessionCreatePayload(draft, options),
+        summary: buildCompletedSummaryFromDraft(draft, options),
+        queuedAt: options.endedAt,
+        attempts: 0,
+        lastError: null,
+      };
+      await offlineStore.enqueueCompletedSession(entry);
+      await offlineStore.clearActiveDraft();
+      const nextQueue = await offlineStore.listQueuedSessions();
+      setQueuedSessions(nextQueue);
+      setCompletedSessions((prevList) => [entry.summary, ...prevList]);
+      restTimer.skip();
+      setActiveSession(null);
+      setActiveSessionDetail(null);
+      activeDraftMetaRef.current = null;
+      setActiveDraftMeta(null);
+      navigate("home");
+    },
+    [activeSessionDetail, navigate, offlineStore, restTimer],
+  );
 
   if (route === "player" && activeSession) {
     return (
@@ -376,6 +628,9 @@ export function App() {
         exercises={exercises}
         elapsedSeconds={elapsedSeconds}
         isOnline={isOnline}
+        isOfflineDraft={Boolean(activeDraftMeta?.dirtyOffline || activeSession.id < 0)}
+        initialFocusedIndex={activeDraftMeta?.focusedIndex ?? 0}
+        onFocusedIndexChange={handleFocusedIndexChange}
         restTimer={restTimer}
         soundEnabled={soundEnabled}
         onToggleSound={() => setSoundEnabled((prev) => !prev)}
@@ -384,6 +639,7 @@ export function App() {
         onSessionChange={handleSessionChange}
         onSessionCompleted={handleSessionCompleted}
         onSessionDiscarded={handleSessionDiscarded}
+        onQueueOfflineComplete={handleQueueOfflineComplete}
       />
     );
   }
@@ -415,6 +671,9 @@ export function App() {
       activeTab={activeTab}
       onSelectTab={(tab) => navigate(tab)}
       isOnline={isOnline}
+      pendingSyncCount={queuedSessions.length}
+      syncing={syncing}
+      onSyncNow={() => void flushSyncQueue()}
       activeSession={miniBarProps}
     >
       {route === "routines" ? (
