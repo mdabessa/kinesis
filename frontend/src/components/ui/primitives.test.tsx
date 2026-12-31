@@ -12,6 +12,7 @@ import {
   ProgressionStrip,
   SetRow,
   Stepper,
+  TimerBar,
 } from "./index";
 
 describe("UI primitives", () => {
@@ -295,5 +296,61 @@ describe("UI primitives", () => {
     fireEvent.click(toggleBtn);
     expect(onEdit).toHaveBeenCalledTimes(1);
     expect(onToggle).toHaveBeenCalledTimes(1);
+  });
+
+  it("renders TimerBar with Rest/Hold modes, 48px controls, and Log hold action", () => {
+    const restTimer = {
+      status: "running" as const,
+      remainingMs: 75_000,
+      remainingSeconds: 75,
+      totalDurationSeconds: 90,
+      start: vi.fn(),
+      addSeconds: vi.fn(),
+      pause: vi.fn(),
+      resume: vi.fn(),
+      skip: vi.fn(),
+    };
+    const stopwatch = {
+      status: "paused" as const,
+      elapsedMs: 12_400,
+      elapsedSeconds: 12,
+      start: vi.fn(),
+      pause: vi.fn(),
+      reset: vi.fn(),
+    };
+    const onLogHold = vi.fn();
+    const onToggleSound = vi.fn();
+
+    render(
+      <TimerBar
+        restTimer={restTimer}
+        stopwatch={stopwatch}
+        soundEnabled
+        onToggleSound={onToggleSound}
+        wakeLockActive
+        onLogHoldSeconds={onLogHold}
+      />,
+    );
+
+    expect(screen.getByText("01:15")).toBeInTheDocument();
+    expect(screen.getByText("Awake")).toBeInTheDocument();
+
+    const addBtn = screen.getByRole("button", { name: "+15s" });
+    expect(addBtn).toHaveClass("min-h-12");
+    fireEvent.click(addBtn);
+    expect(restTimer.addSeconds).toHaveBeenCalledWith(15);
+
+    fireEvent.click(screen.getByRole("button", { name: "Skip" }));
+    expect(restTimer.skip).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole("button", { name: "Mute timer alert" }));
+    expect(onToggleSound).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole("button", { name: "Hold" }));
+    expect(screen.getByText("00:12.4")).toBeInTheDocument();
+    const logBtn = screen.getByRole("button", { name: "Log 12s" });
+    expect(logBtn).toHaveClass("min-h-12");
+    fireEvent.click(logBtn);
+    expect(onLogHold).toHaveBeenCalledWith(12);
   });
 });

@@ -15,3 +15,4 @@ export { ProgressionStrip, type ProgressionStripProps } from "./ProgressionStrip
 export { SectionHeader, type SectionHeaderProps } from "./SectionHeader";
 export { SetRow, type SetRowProps } from "./SetRow";
 export { Stepper, type StepperPreset, type StepperProps } from "./Stepper";
+export { TimerBar, type TimerBarProps } from "./TimerBar";

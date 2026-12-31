@@ -207,11 +207,12 @@ describe("ActiveWorkoutPlayer", () => {
     expect(screen.getByRole("button", { name: "Finish" })).toHaveClass("min-h-12");
     expect(screen.getByRole("button", { name: "Minimize workout player" })).toHaveClass("min-h-12");
 
-    // 1-tap complete
+    // 1-tap complete also auto-starts the rest countdown
     fireEvent.click(completeBtn);
     await waitFor(() => {
       const patchCall = calls.find((c) => c.url.includes("/sets/301") && c.method === "PATCH");
       expect(patchCall?.body?.["completed_at"]).toBeTruthy();
+      expect(screen.getByText("01:30")).toBeInTheDocument();
     });
 
     // Open modifier sheet for L/R + modifiers

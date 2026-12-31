@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   createSession,
   duplicateRoutine,
@@ -27,7 +27,10 @@ import { RoutineEditorView } from "./features/routines/RoutineEditorView";
 import { RoutinesListView } from "./features/routines/RoutinesListView";
 import { useAppRoute } from "./hooks/useAppRoute";
 import { useOnlineStatus } from "./hooks/useOnlineStatus";
+import { useWakeLock } from "./hooks/useWakeLock";
+import { useWallClockCountdown } from "./hooks/useWallClockTimers";
 import { computeSessionElapsedSeconds } from "./utils/format";
+import { triggerTimerAlert } from "./utils/timerAlerts";
 
 function toSessionSummary(detail: SessionRead): SessionSummary {
   return {
@@ -110,6 +113,16 @@ export function App() {
   const [startingSession, setStartingSession] = useState(false);
   const [startingRoutineId, setStartingRoutineId] = useState<number | null>(null);
   const [nowMs, setNowMs] = useState(() => Date.now());
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const soundEnabledRef = useRef(soundEnabled);
+  useEffect(() => {
+    soundEnabledRef.current = soundEnabled;
+  }, [soundEnabled]);
+
+  const restTimer = useWallClockCountdown({
+    onComplete: () => triggerTimerAlert({ sound: soundEnabledRef.current, vibrate: true }),
+  });
+  const wakeLock = useWakeLock(Boolean(activeSession) || restTimer.status === "running");
 
   const [exercises, setExercises] = useState<ExerciseSummary[]>([]);
   const [exercisesLoaded, setExercisesLoaded] = useState(false);
@@ -339,19 +352,21 @@ export function App() {
 
   const handleSessionCompleted = useCallback(
     (completed: SessionRead) => {
+      restTimer.skip();
       setActiveSession(null);
       setActiveSessionDetail(null);
       setCompletedSessions((prev) => [toSessionSummary(completed), ...prev]);
       navigate("home");
     },
-    [navigate],
+    [navigate, restTimer],
   );
 
   const handleSessionDiscarded = useCallback(() => {
+    restTimer.skip();
     setActiveSession(null);
     setActiveSessionDetail(null);
     navigate("home");
-  }, [navigate]);
+  }, [navigate, restTimer]);
 
   if (route === "player" && activeSession) {
     return (
@@ -361,6 +376,10 @@ export function App() {
         exercises={exercises}
         elapsedSeconds={elapsedSeconds}
         isOnline={isOnline}
+        restTimer={restTimer}
+        soundEnabled={soundEnabled}
+        onToggleSound={() => setSoundEnabled((prev) => !prev)}
+        wakeLockActive={wakeLock.locked}
         onMinimize={minimizePlayer}
         onSessionChange={handleSessionChange}
         onSessionCompleted={handleSessionCompleted}
@@ -381,6 +400,10 @@ export function App() {
         sessionTitle: activeSession.name,
         currentExercise: currentExerciseName,
         elapsedSeconds,
+        restRemainingSeconds:
+          restTimer.status === "running" || restTimer.status === "paused"
+            ? restTimer.remainingSeconds
+            : null,
         onExpand: () => navigate("player"),
       }
     : null;

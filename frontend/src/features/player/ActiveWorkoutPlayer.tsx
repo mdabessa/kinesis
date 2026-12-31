@@ -24,13 +24,29 @@ import {
   SwapIcon,
   WifiOffIcon,
 } from "../../components/Icons";
-import { BottomSheet, Button, Card, Chip, EmptyState, SetRow } from "../../components/ui";
+import {
+  BottomSheet,
+  Button,
+  Card,
+  Chip,
+  EmptyState,
+  SetRow,
+  TimerBar,
+} from "../../components/ui";
+import {
+  useWallClockCountdown,
+  useWallClockStopwatch,
+  type RestTimerController,
+} from "../../hooks/useWallClockTimers";
 import { formatElapsed } from "../../utils/format";
 import {
   buildDefaultSetsForExtraExercise,
   buildNextSetPayload,
   formatLastPerformedSummary,
+  isRepMeasurement,
+  isUnilateralMeasurement,
 } from "../../utils/sessionFormat";
+import { triggerTimerAlert } from "../../utils/timerAlerts";
 import { ExercisePickerSheet } from "../routines/ExercisePickerSheet";
 import { ProgressionSwapSheet } from "./ProgressionSwapSheet";
 import { SetModifierSheet } from "./SetModifierSheet";
@@ -41,6 +57,10 @@ export interface ActiveWorkoutPlayerProps {
   exercises: readonly ExerciseSummary[];
   elapsedSeconds: number;
   isOnline: boolean;
+  restTimer?: RestTimerController;
+  soundEnabled?: boolean;
+  onToggleSound?: () => void;
+  wakeLockActive?: boolean;
   onMinimize: () => void;
   onSessionChange: (updated: SessionRead) => void;
   onSessionCompleted: (completed: SessionRead) => void;
@@ -67,11 +87,30 @@ export function ActiveWorkoutPlayer({
   exercises,
   elapsedSeconds,
   isOnline,
+  restTimer: externalRestTimer,
+  soundEnabled: externalSoundEnabled,
+  onToggleSound: externalOnToggleSound,
+  wakeLockActive = false,
   onMinimize,
   onSessionChange,
   onSessionCompleted,
   onSessionDiscarded,
 }: ActiveWorkoutPlayerProps) {
+  const [internalSoundEnabled, setInternalSoundEnabled] = useState(true);
+  const soundEnabled = externalSoundEnabled ?? internalSoundEnabled;
+  const soundRef = useRef(soundEnabled);
+  useEffect(() => {
+    soundRef.current = soundEnabled;
+  }, [soundEnabled]);
+  const handleToggleSound =
+    externalOnToggleSound ?? (() => setInternalSoundEnabled((prev) => !prev));
+
+  const internalRestTimer = useWallClockCountdown({
+    onComplete: () => triggerTimerAlert({ sound: soundRef.current, vibrate: true }),
+  });
+  const restTimer = externalRestTimer ?? internalRestTimer;
+  const stopwatch = useWallClockStopwatch();
+
   const [focusedIndex, setFocusedIndex] = useState(0);
   const [editingSet, setEditingSet] = useState<SessionSetRead | null>(null);
   const [swapOpen, setSwapOpen] = useState(false);
@@ -145,8 +184,39 @@ export function ActiveWorkoutPlayer({
       mutateExerciseSets(se.id, (sets) =>
         sets.map((s) => (s.id === updatedSet.id ? updatedSet : s)),
       );
+      if (nextCompletedAt !== null) {
+        const defaultRest = isRepMeasurement(se.exercise.measurement_type) ? 90 : 60;
+        restTimer.start(defaultRest);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to update set.");
+    } finally {
+      setMutating(false);
+    }
+  };
+
+  const handleLogHoldSeconds = async (seconds: number) => {
+    if (!focusedExercise || focusedExercise.sets.length === 0) return;
+    const targetSet =
+      focusedExercise.sets.find((s) => s.completed_at === null && !s.is_skipped) ??
+      focusedExercise.sets[focusedExercise.sets.length - 1]!;
+    const unilateral = isUnilateralMeasurement(focusedExercise.exercise.measurement_type);
+
+    setMutating(true);
+    setError(null);
+    try {
+      const updatedSet = await updateSessionSet(session.id, focusedExercise.id, targetSet.id, {
+        duration_seconds: seconds,
+        ...(unilateral ? { duration_other_side: seconds } : {}),
+        completed_at: new Date().toISOString(),
+      });
+      mutateExerciseSets(focusedExercise.id, (sets) =>
+        sets.map((s) => (s.id === updatedSet.id ? updatedSet : s)),
+      );
+      stopwatch.reset();
+      restTimer.start(60);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to log hold time.");
     } finally {
       setMutating(false);
     }
@@ -499,6 +569,24 @@ export function ActiveWorkoutPlayer({
               )}
             </>
           )}
+
+          <TimerBar
+            restTimer={restTimer}
+            stopwatch={stopwatch}
+            defaultMode={
+              focusedExercise && !isRepMeasurement(focusedExercise.exercise.measurement_type)
+                ? "hold"
+                : "rest"
+            }
+            soundEnabled={soundEnabled}
+            onToggleSound={handleToggleSound}
+            wakeLockActive={wakeLockActive}
+            onLogHoldSeconds={
+              focusedExercise && !isRepMeasurement(focusedExercise.exercise.measurement_type)
+                ? (secs) => void handleLogHoldSeconds(secs)
+                : undefined
+            }
+          />
 
           <div className="mt-auto pt-gutter-sm">
             <Button

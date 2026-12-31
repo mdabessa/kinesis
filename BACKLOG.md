@@ -44,7 +44,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
   - *Acceptance:* Create, edit, archive, and duplicate routines with zero keyboard friction for numeric adjustments.
 - [x] **T-016** Build Active Workout Player (start from routine or ad-hoc, 1-tap set logging, "last session" reference, unilateral L/R inputs, weight/modifier edits, quick progression swap, add extra exercise).
   - *Acceptance:* All tap targets `>= 48px`; minimal typing; swapping an exercise or adding sets never mutates the routine template.
-- [ ] **T-017** Build wall-clock Rest & Hold Timers (countdown + stopwatch, audio/vibration alert, Web Wake Lock where supported).
+- [x] **T-017** Build wall-clock Rest & Hold Timers (countdown + stopwatch, audio/vibration alert, Web Wake Lock where supported).
   - *Acceptance:* Uses `Date.now()` timestamps so timers stay accurate after tab backgrounding or phone screen lock (covered by unit tests with mocked clock).
 - [ ] **T-018** Add `IndexedDB` active-session draft persistence & offline completed-session sync queue.
   - *Acceptance:* Reloading mid-workout restores draft intact; completing a session offline queues and syncs idempotently when back online.
