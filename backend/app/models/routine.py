@@ -7,6 +7,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 from app.models.enums import WorkoutSection
+from app.models.exercise import Exercise
 
 
 def _utcnow() -> datetime:
@@ -65,3 +66,4 @@ class RoutineExercise(Base):
     notes: Mapped[str] = mapped_column(Text, default="", nullable=False)
 
     routine: Mapped[Routine] = relationship(back_populates="exercises")
+    exercise: Mapped[Exercise] = relationship()

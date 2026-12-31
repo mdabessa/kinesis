@@ -160,6 +160,78 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/routines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Routines Endpoint
+         * @description List workout routines owned by the current user.
+         */
+        get: operations["list_routines_endpoint_api_v1_routines_get"];
+        put?: never;
+        /**
+         * Create Routine Endpoint
+         * @description Create a new routine template.
+         */
+        post: operations["create_routine_endpoint_api_v1_routines_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/routines/{routine_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Routine Endpoint
+         * @description Retrieve a routine template with ordered section exercises.
+         */
+        get: operations["get_routine_endpoint_api_v1_routines__routine_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete Routine Endpoint
+         * @description Delete a routine template without deleting past workout sessions.
+         */
+        delete: operations["delete_routine_endpoint_api_v1_routines__routine_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Update Routine Endpoint
+         * @description Partially update a routine template.
+         */
+        patch: operations["update_routine_endpoint_api_v1_routines__routine_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/routines/{routine_id}/duplicate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Duplicate Routine Endpoint
+         * @description Duplicate an existing routine template as an active copy.
+         */
+        post: operations["duplicate_routine_endpoint_api_v1_routines__routine_id__duplicate_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -469,6 +541,183 @@ export interface components {
          * @enum {string}
          */
         RelationType: "progression" | "regression" | "variation" | "prerequisite";
+        /**
+         * RoutineCreate
+         * @description Payload to create a new routine template.
+         */
+        RoutineCreate: {
+            /** Name */
+            name: string;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /** Scheduled Weekdays */
+            scheduled_weekdays?: number[];
+            /** Exercises */
+            exercises?: components["schemas"]["RoutineExerciseInput"][];
+        };
+        /**
+         * RoutineDuplicateRequest
+         * @description Optional override payload when duplicating a routine.
+         */
+        RoutineDuplicateRequest: {
+            /** Name */
+            name?: string | null;
+        };
+        /**
+         * RoutineExerciseInput
+         * @description Planned exercise prescription entry within a routine create/update payload.
+         */
+        RoutineExerciseInput: {
+            /** Exercise Id */
+            exercise_id: number;
+            /** @default main */
+            section: components["schemas"]["WorkoutSection"];
+            /** Sort Order */
+            sort_order?: number | null;
+            /**
+             * Target Sets
+             * @default 3
+             */
+            target_sets: number;
+            /** Target Reps */
+            target_reps?: number | null;
+            /** Target Duration Seconds */
+            target_duration_seconds?: number | null;
+            /** Target Weight Kg */
+            target_weight_kg?: number | null;
+            /** Target Rest Seconds */
+            target_rest_seconds?: number | null;
+            /** Equipment Override */
+            equipment_override?: string | null;
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+        };
+        /**
+         * RoutineExerciseRead
+         * @description Serialized planned exercise item inside a routine.
+         */
+        RoutineExerciseRead: {
+            /** Id */
+            id: number;
+            /** Exercise Id */
+            exercise_id: number;
+            exercise: components["schemas"]["ExerciseSummary"];
+            section: components["schemas"]["WorkoutSection"];
+            /** Sort Order */
+            sort_order: number;
+            /** Target Sets */
+            target_sets: number;
+            /** Target Reps */
+            target_reps: number | null;
+            /** Target Duration Seconds */
+            target_duration_seconds: number | null;
+            /** Target Weight Kg */
+            target_weight_kg: number | null;
+            /** Target Rest Seconds */
+            target_rest_seconds: number | null;
+            /** Equipment Override */
+            equipment_override: string | null;
+            /** Notes */
+            notes: string;
+        };
+        /**
+         * RoutineListResponse
+         * @description List wrapper for routines.
+         */
+        RoutineListResponse: {
+            /** Items */
+            items: components["schemas"]["RoutineSummary"][];
+            /** Total */
+            total: number;
+        };
+        /**
+         * RoutineRead
+         * @description Full routine template with ordered exercises.
+         */
+        RoutineRead: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string;
+            /** Scheduled Weekdays */
+            scheduled_weekdays: number[];
+            /** Is Archived */
+            is_archived: boolean;
+            /** Exercise Count */
+            exercise_count: number;
+            /** Section Counts */
+            section_counts: {
+                [key: string]: number;
+            };
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Exercises */
+            exercises: components["schemas"]["RoutineExerciseRead"][];
+        };
+        /**
+         * RoutineSummary
+         * @description Compact routine summary for list screens.
+         */
+        RoutineSummary: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string;
+            /** Scheduled Weekdays */
+            scheduled_weekdays: number[];
+            /** Is Archived */
+            is_archived: boolean;
+            /** Exercise Count */
+            exercise_count: number;
+            /** Section Counts */
+            section_counts: {
+                [key: string]: number;
+            };
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /**
+         * RoutineUpdate
+         * @description Partial update payload for an existing routine template.
+         */
+        RoutineUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Scheduled Weekdays */
+            scheduled_weekdays?: number[] | null;
+            /** Is Archived */
+            is_archived?: boolean | null;
+            /** Exercises */
+            exercises?: components["schemas"]["RoutineExerciseInput"][] | null;
+        };
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -478,6 +727,12 @@ export interface components {
             /** Error Type */
             type: string;
         };
+        /**
+         * WorkoutSection
+         * @description Logical section within a routine or workout session.
+         * @enum {string}
+         */
+        WorkoutSection: "warmup" | "main" | "cooldown";
     };
     responses: never;
     parameters: never;
@@ -823,6 +1078,201 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_routines_endpoint_api_v1_routines_get: {
+        parameters: {
+            query?: {
+                include_archived?: boolean;
+                weekday?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RoutineListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_routine_endpoint_api_v1_routines_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoutineCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RoutineRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_routine_endpoint_api_v1_routines__routine_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                routine_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RoutineRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_routine_endpoint_api_v1_routines__routine_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                routine_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_routine_endpoint_api_v1_routines__routine_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                routine_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoutineUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RoutineRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    duplicate_routine_endpoint_api_v1_routines__routine_id__duplicate_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                routine_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RoutineDuplicateRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RoutineRead"];
+                };
             };
             /** @description Validation Error */
             422: {

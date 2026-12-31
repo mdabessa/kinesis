@@ -25,7 +25,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
   - *Acceptance:* Re-running seed script creates zero duplicates; original/public-domain cues; UTF-8 safe; progression/regression edges validated (no broken refs or self-loops).
 - [x] **T-008** Implement Exercises & Progression Relations API (CRUD, search, filter by movement family / equipment / origin, custom user exercises, media rows).
   - *Acceptance:* Full CRUD + filter tests pass (`>= 85%` coverage); relations endpoint returns ordered regressions/progressions/variations.
-- [ ] **T-009** Implement Routines API (CRUD, archive, ordered sections `warmup`/`main`/`cooldown`, weekday schedule, targets for reps/seconds/minutes/weight/rest).
+- [x] **T-009** Implement Routines API (CRUD, archive, ordered sections `warmup`/`main`/`cooldown`, weekday schedule, targets for reps/seconds/minutes/weight/rest).
   - *Acceptance:* Tests cover ordering, section updates, validation, and non-destructive editing relative to past sessions.
 - [ ] **T-010** Implement Sessions & History API (start from routine or ad-hoc, log/update/delete sets & extra exercises, pause duration, complete session, history listing, per-exercise history & last-performed lookup).
   - *Acceptance:* Supports unilateral L/R, holds, duration, weight, length, band assistance, tempo, RPE, eccentric, and skipped sets; modifying a session never mutates its routine template.
