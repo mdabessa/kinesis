@@ -19,6 +19,7 @@ from app.schemas.exercise import (
     ExerciseUpdate,
     exercise_to_summary,
 )
+from app.services import equipment as equipment_service
 
 
 class ExerciseNotFoundError(LookupError):
@@ -65,6 +66,7 @@ def list_exercises(
     q: str | None = None,
     movement_family: str | None = None,
     equipment: str | None = None,
+    equipment_profile_id: int | None = None,
     origin: ExerciseOrigin | None = None,
     measurement_type: MeasurementType | None = None,
     min_difficulty: int | None = None,
@@ -104,6 +106,15 @@ def list_exercises(
             ex
             for ex in rows
             if any(item.casefold() == eq_target for item in ex.default_equipment_json)
+        ]
+
+    if equipment_profile_id is not None:
+        profile = equipment_service.get_equipment_profile(db, user, equipment_profile_id)
+        available = equipment_service.normalize_equipment_set(profile.equipment_json)
+        rows = [
+            ex
+            for ex in rows
+            if equipment_service.exercise_matches_equipment(ex.default_equipment_json, available)
         ]
 
     rows.sort(

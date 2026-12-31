@@ -55,6 +55,7 @@ function toRoutineSummary(detail: RoutineRead): RoutineSummary {
     is_archived: detail.is_archived,
     exercise_count: detail.exercise_count,
     section_counts: detail.section_counts,
+    required_equipment: detail.required_equipment ?? [],
     created_at: detail.created_at,
     updated_at: detail.updated_at,
   };

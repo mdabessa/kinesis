@@ -40,3 +40,12 @@ Every LLM agent and contributor working in this repository MUST follow these rul
 - Never build Docker images or run `npm run build` on the Oracle Cloud VPS — builds run locally or in CI.
 - Respect the **Variants vs. Modifiers** rule in `PLAN.md` §4 (biomechanical variations = separate `exercises`; weight/bands/tempo/RPE/equipment overrides = set/routine modifiers).
 - Tag all exercise media with `license`, `attribution`, and `publishable`.
+
+## 6. Database Migrations (Alembic)
+- Whenever any SQLAlchemy ORM model under `backend/app/models/` is added, modified, or removed (columns, constraints, indexes, or tables), generate an Alembic migration script under `backend/alembic/versions/`:
+  - `cd backend && .venv/bin/alembic revision --autogenerate -m "<short_description>"`
+- Always inspect the generated migration before committing:
+  - Confirm SQLite batch compatibility (`render_as_batch=True` / `op.batch_alter_table`).
+  - Confirm both `upgrade()` and `downgrade()` are complete and reversible.
+  - Ensure no unintended schema drift is included.
+- Verify the migration cleanly on a fresh SQLite database (`alembic upgrade head`, `alembic downgrade -1`, `alembic upgrade head`) before committing, and ensure `scripts/docker-entrypoint.sh` applies migrations on startup cleanly.

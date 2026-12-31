@@ -2,10 +2,11 @@
 
 from fastapi import APIRouter
 
-from app.api.v1 import backup, exercises, health, imports, routines, sessions
+from app.api.v1 import backup, equipment, exercises, health, imports, routines, sessions
 
 api_router = APIRouter()
 api_router.include_router(health.router)
+api_router.include_router(equipment.router)
 api_router.include_router(exercises.router)
 api_router.include_router(routines.router)
 api_router.include_router(sessions.router)

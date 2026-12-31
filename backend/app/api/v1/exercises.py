@@ -23,6 +23,7 @@ from app.schemas.exercise import (
     exercise_to_summary,
     media_to_read,
 )
+from app.services import equipment as equipment_service
 from app.services import exercises as exercise_service
 
 router = APIRouter(prefix="/exercises", tags=["exercises"])
@@ -38,6 +39,7 @@ def list_exercises_endpoint(
     q: str | None = None,
     movement_family: str | None = None,
     equipment: str | None = None,
+    equipment_profile_id: int | None = None,
     origin: ExerciseOrigin | None = None,
     measurement_type: MeasurementType | None = None,
     min_difficulty: int | None = Query(default=None, ge=1, le=10),
@@ -46,19 +48,23 @@ def list_exercises_endpoint(
     offset: int = Query(default=0, ge=0),
 ) -> ExerciseListResponse:
     """List and filter exercises visible to the current user."""
-    items, total = exercise_service.list_exercises(
-        db,
-        user,
-        q=q,
-        movement_family=movement_family,
-        equipment=equipment,
-        origin=origin,
-        measurement_type=measurement_type,
-        min_difficulty=min_difficulty,
-        max_difficulty=max_difficulty,
-        limit=limit,
-        offset=offset,
-    )
+    try:
+        items, total = exercise_service.list_exercises(
+            db,
+            user,
+            q=q,
+            movement_family=movement_family,
+            equipment=equipment,
+            equipment_profile_id=equipment_profile_id,
+            origin=origin,
+            measurement_type=measurement_type,
+            min_difficulty=min_difficulty,
+            max_difficulty=max_difficulty,
+            limit=limit,
+            offset=offset,
+        )
+    except equipment_service.EquipmentProfileNotFoundError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     return ExerciseListResponse(
         items=[exercise_to_summary(ex) for ex in items],
         total=total,

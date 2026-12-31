@@ -24,6 +24,7 @@ function makeRoutine(overrides: Partial<Record<string, unknown>> = {}) {
     is_archived: false,
     exercise_count: 5,
     section_counts: { warmup: 1, main: 3, cooldown: 1 },
+    required_equipment: ["floor", "pullup_bar"],
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
     exercises: [],
@@ -70,6 +71,9 @@ function mockDashboardFetch(options: {
         version: "0.1.0",
         database: "ok",
       });
+    }
+    if (url.includes("/api/v1/equipment-profiles")) {
+      return jsonResponse({ items: [], total: 0 });
     }
     if (url.includes("/api/v1/routines")) {
       return jsonResponse({ items: options.routines ?? [], total: (options.routines ?? []).length });
@@ -234,7 +238,10 @@ describe("App shell and Home flow", () => {
         if (fail) throw new Error("Network down");
         return jsonResponse({ status: "ok", app: "Kinesis", version: "0.1.0", database: "ok" });
       }
-      if (url.includes("/api/v1/routines")) {
+      if (url.includes("/api/v1/equipment-profiles")) {
+      return jsonResponse({ items: [], total: 0 });
+    }
+    if (url.includes("/api/v1/routines")) {
         return jsonResponse({ items: [], total: 0 });
       }
       return jsonResponse({ items: [], total: 0, limit: 30, offset: 0 });
@@ -282,7 +289,10 @@ describe("App shell and Home flow", () => {
       if (url.includes("/api/v1/health")) {
         return jsonResponse({ status: "ok", app: "Kinesis", version: "0.1.0", database: "ok" });
       }
-      if (url.includes("/api/v1/routines")) {
+      if (url.includes("/api/v1/equipment-profiles")) {
+      return jsonResponse({ items: [], total: 0 });
+    }
+    if (url.includes("/api/v1/routines")) {
         return jsonResponse({ items: [], total: 0 });
       }
       if (url.includes("/api/v1/sessions") && url.includes("status=active")) {
@@ -385,7 +395,10 @@ describe("App shell and Home flow", () => {
       if (url.includes("/api/v1/health")) {
         return jsonResponse({ status: "ok", app: "Kinesis", version: "0.1.0", database: "ok" });
       }
-      if (url.includes("/api/v1/routines")) {
+      if (url.includes("/api/v1/equipment-profiles")) {
+      return jsonResponse({ items: [], total: 0 });
+    }
+    if (url.includes("/api/v1/routines")) {
         return jsonResponse({ items: [makeRoutine()], total: 1 });
       }
       if (url.includes("/api/v1/exercises")) {
@@ -528,7 +541,10 @@ describe("App shell and Home flow", () => {
       if (url.includes("/api/v1/health")) {
         return jsonResponse({ status: "ok", app: "Kinesis", version: "0.1.0", database: "ok" });
       }
-      if (url.includes("/api/v1/routines")) {
+      if (url.includes("/api/v1/equipment-profiles")) {
+      return jsonResponse({ items: [], total: 0 });
+    }
+    if (url.includes("/api/v1/routines")) {
         return jsonResponse({ items: [], total: 0 });
       }
       return jsonResponse({ items: [], total: 0, limit: 30, offset: 0 });
@@ -577,7 +593,10 @@ describe("App shell and Home flow", () => {
       if (url.includes("/api/v1/health")) {
         return jsonResponse({ status: "ok", app: "Kinesis", version: "0.1.0", database: "ok" });
       }
-      if (url.includes("/api/v1/routines")) {
+      if (url.includes("/api/v1/equipment-profiles")) {
+      return jsonResponse({ items: [], total: 0 });
+    }
+    if (url.includes("/api/v1/routines")) {
         return jsonResponse({ items: [], total: 0 });
       }
       if (url.includes("/api/v1/exercises")) {
