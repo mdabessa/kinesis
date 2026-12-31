@@ -1,28 +1,29 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   createSession,
+  duplicateRoutine,
   fetchAllExercises,
   fetchHealth,
   fetchRoutines,
   fetchSessions,
+  updateRoutine,
   type ExerciseRead,
   type ExerciseSummary,
   type HealthResponse,
+  type RoutineRead,
   type RoutineSummary,
   type SessionRead,
   type SessionSummary,
 } from "./api/client";
-import {
-  DatabaseIcon,
-  HistoryIcon,
-  RoutinesIcon,
-} from "./components/Icons";
+import { DatabaseIcon, HistoryIcon } from "./components/Icons";
 import { AppShell, Button } from "./components/ui";
 import { ExerciseDetailView } from "./features/exercises/ExerciseDetailView";
 import { ExerciseLibraryView } from "./features/exercises/ExerciseLibraryView";
 import { HomeView } from "./features/home/HomeView";
 import { SectionPlaceholder } from "./features/placeholders/SectionPlaceholder";
 import { ActiveWorkoutShell } from "./features/player/ActiveWorkoutShell";
+import { RoutineEditorView } from "./features/routines/RoutineEditorView";
+import { RoutinesListView } from "./features/routines/RoutinesListView";
 import { useAppRoute } from "./hooks/useAppRoute";
 import { useOnlineStatus } from "./hooks/useOnlineStatus";
 import { computeSessionElapsedSeconds } from "./utils/format";
@@ -59,23 +60,54 @@ function toExerciseSummary(detail: ExerciseRead): ExerciseSummary {
   };
 }
 
+function toRoutineSummary(detail: RoutineRead): RoutineSummary {
+  return {
+    id: detail.id,
+    name: detail.name,
+    description: detail.description,
+    scheduled_weekdays: detail.scheduled_weekdays,
+    is_archived: detail.is_archived,
+    exercise_count: detail.exercise_count,
+    section_counts: detail.section_counts,
+    created_at: detail.created_at,
+    updated_at: detail.updated_at,
+  };
+}
+
 function sortExercises(items: ExerciseSummary[]): ExerciseSummary[] {
   return [...items].sort((a, b) => a.name.localeCompare(b.name));
 }
 
+function upsertRoutine(list: RoutineSummary[], summary: RoutineSummary): RoutineSummary[] {
+  const exists = list.some((r) => r.id === summary.id);
+  const next = exists ? list.map((r) => (r.id === summary.id ? summary : r)) : [...list, summary];
+  return next.sort((a, b) => a.name.localeCompare(b.name));
+}
+
 export function App() {
-  const { route, exerciseId, activeTab, navigate, navigateToExercise, minimizePlayer } =
-    useAppRoute();
+  const {
+    route,
+    exerciseId,
+    routineId,
+    activeTab,
+    navigate,
+    navigateToExercise,
+    navigateToNewRoutine,
+    navigateToRoutine,
+    minimizePlayer,
+  } = useAppRoute();
   const isOnline = useOnlineStatus();
 
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [routines, setRoutines] = useState<RoutineSummary[]>([]);
+  const [includeArchivedRoutines, setIncludeArchivedRoutines] = useState(false);
   const [completedSessions, setCompletedSessions] = useState<SessionSummary[]>([]);
   const [activeSession, setActiveSession] = useState<SessionSummary | null>(null);
   const [activeSessionDetail, setActiveSessionDetail] = useState<SessionRead | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [startingSession, setStartingSession] = useState(false);
+  const [startingRoutineId, setStartingRoutineId] = useState<number | null>(null);
   const [nowMs, setNowMs] = useState(() => Date.now());
 
   const [exercises, setExercises] = useState<ExerciseSummary[]>([]);
@@ -83,29 +115,42 @@ export function App() {
   const [exercisesLoading, setExercisesLoading] = useState(false);
   const [exercisesError, setExercisesError] = useState<string | null>(null);
 
-  const loadDashboard = useCallback(async () => {
-    setLoading(true);
+  const loadDashboard = useCallback(
+    async (withArchived: boolean = includeArchivedRoutines) => {
+      setLoading(true);
+      setError(null);
+      try {
+        const [healthRes, routinesRes, completedRes, activeRes] = await Promise.all([
+          fetchHealth(),
+          fetchRoutines({ include_archived: withArchived }),
+          fetchSessions({ status: "completed", limit: 30 }),
+          fetchSessions({ status: "active", limit: 1 }),
+        ]);
+        setHealth(healthRes);
+        setRoutines(routinesRes.items);
+        setCompletedSessions(completedRes.items);
+        const live = activeRes.items[0] ?? null;
+        setActiveSession(live);
+        if (!live) {
+          setActiveSessionDetail(null);
+        }
+        setNowMs(Date.now());
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Unable to reach API");
+      } finally {
+        setLoading(false);
+      }
+    },
+    [includeArchivedRoutines],
+  );
+
+  const loadRoutinesOnly = useCallback(async (withArchived: boolean) => {
     setError(null);
     try {
-      const [healthRes, routinesRes, completedRes, activeRes] = await Promise.all([
-        fetchHealth(),
-        fetchRoutines({ include_archived: false }),
-        fetchSessions({ status: "completed", limit: 30 }),
-        fetchSessions({ status: "active", limit: 1 }),
-      ]);
-      setHealth(healthRes);
+      const routinesRes = await fetchRoutines({ include_archived: withArchived });
       setRoutines(routinesRes.items);
-      setCompletedSessions(completedRes.items);
-      const live = activeRes.items[0] ?? null;
-      setActiveSession(live);
-      if (!live) {
-        setActiveSessionDetail(null);
-      }
-      setNowMs(Date.now());
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to reach API");
-    } finally {
-      setLoading(false);
+      setError(err instanceof Error ? err.message : "Unable to load routines");
     }
   }, []);
 
@@ -124,11 +169,16 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    void loadDashboard();
-  }, [loadDashboard]);
+    void loadDashboard(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
-    if (route === "exercises" && !exercisesLoaded && !exercisesLoading) {
+    if (
+      (route === "exercises" || route === "routine_new" || route === "routine_detail") &&
+      !exercisesLoaded &&
+      !exercisesLoading
+    ) {
       void loadExercises();
     }
   }, [route, exercisesLoaded, exercisesLoading, loadExercises]);
@@ -142,9 +192,20 @@ export function App() {
     return () => window.clearInterval(timerId);
   }, [activeSession]);
 
+  const handleToggleIncludeArchived = useCallback(
+    (next: boolean) => {
+      setIncludeArchivedRoutines(next);
+      if (next) {
+        void loadRoutinesOnly(true);
+      }
+    },
+    [loadRoutinesOnly],
+  );
+
   const handleStartRoutine = useCallback(
     async (routine: RoutineSummary) => {
       setStartingSession(true);
+      setStartingRoutineId(routine.id);
       setError(null);
       try {
         const created = await createSession({
@@ -160,6 +221,7 @@ export function App() {
         setError(err instanceof Error ? err.message : "Failed to start session");
       } finally {
         setStartingSession(false);
+        setStartingRoutineId(null);
       }
     },
     [navigate],
@@ -183,6 +245,40 @@ export function App() {
       setStartingSession(false);
     }
   }, [navigate]);
+
+  const handleDuplicateRoutine = useCallback(async (routine: RoutineSummary) => {
+    const copy = await duplicateRoutine(routine.id);
+    setRoutines((prev) => upsertRoutine(prev, toRoutineSummary(copy)));
+  }, []);
+
+  const handleToggleArchiveRoutine = useCallback(async (routine: RoutineSummary) => {
+    const updated = await updateRoutine(routine.id, { is_archived: !routine.is_archived });
+    setRoutines((prev) => upsertRoutine(prev, toRoutineSummary(updated)));
+  }, []);
+
+  const handleRoutineSaved = useCallback(
+    (saved: RoutineRead) => {
+      setRoutines((prev) => upsertRoutine(prev, toRoutineSummary(saved)));
+      navigate("routines");
+    },
+    [navigate],
+  );
+
+  const handleRoutineDuplicated = useCallback(
+    (copy: RoutineRead) => {
+      setRoutines((prev) => upsertRoutine(prev, toRoutineSummary(copy)));
+      navigateToRoutine(copy.id);
+    },
+    [navigateToRoutine],
+  );
+
+  const handleRoutineDeleted = useCallback(
+    (deletedId: number) => {
+      setRoutines((prev) => prev.filter((r) => r.id !== deletedId));
+      navigate("routines");
+    },
+    [navigate],
+  );
 
   const handleExerciseCreated = useCallback((created: ExerciseRead) => {
     setExercises((prev) => sortExercises([...prev, toExerciseSummary(created)]));
@@ -242,6 +338,8 @@ export function App() {
       }
     : null;
 
+  const activeRoutines = routines.filter((r) => !r.is_archived);
+
   return (
     <AppShell
       activeTab={activeTab}
@@ -250,12 +348,39 @@ export function App() {
       activeSession={miniBarProps}
     >
       {route === "routines" ? (
-        <SectionPlaceholder
-          title="Routines"
-          subtitle="Structured templates & weekly schedules"
-          taskId="T-015"
-          description="Build warm-up, main, and cooldown sections with weekday tags, rest targets, and zero-keyboard numeric steppers."
-          icon={<RoutinesIcon className="h-5 w-5" />}
+        <RoutinesListView
+          routines={routines}
+          includeArchived={includeArchivedRoutines}
+          loading={loading}
+          error={error}
+          startingRoutineId={startingRoutineId}
+          onToggleIncludeArchived={handleToggleIncludeArchived}
+          onRetry={() => void loadRoutinesOnly(includeArchivedRoutines)}
+          onCreateNew={navigateToNewRoutine}
+          onOpenRoutine={navigateToRoutine}
+          onStartRoutine={(routine) => void handleStartRoutine(routine)}
+          onDuplicateRoutine={handleDuplicateRoutine}
+          onToggleArchiveRoutine={handleToggleArchiveRoutine}
+        />
+      ) : route === "routine_new" ? (
+        <RoutineEditorView
+          routineId={null}
+          exercises={exercises}
+          onBack={() => navigate("routines")}
+          onSaved={handleRoutineSaved}
+          onDuplicated={handleRoutineDuplicated}
+          onDeleted={handleRoutineDeleted}
+          onStartRoutine={(routine) => void handleStartRoutine(routine)}
+        />
+      ) : route === "routine_detail" && routineId !== null ? (
+        <RoutineEditorView
+          routineId={routineId}
+          exercises={exercises}
+          onBack={() => navigate("routines")}
+          onSaved={handleRoutineSaved}
+          onDuplicated={handleRoutineDuplicated}
+          onDeleted={handleRoutineDeleted}
+          onStartRoutine={(routine) => void handleStartRoutine(routine)}
         />
       ) : route === "exercises" ? (
         <ExerciseLibraryView
@@ -304,14 +429,14 @@ export function App() {
         />
       ) : (
         <HomeView
-          routines={routines}
+          routines={activeRoutines}
           completedSessions={completedSessions}
           activeSession={activeSession}
           health={health}
           loading={loading}
           error={error}
           startingSession={startingSession}
-          onRetry={() => void loadDashboard()}
+          onRetry={() => void loadDashboard(includeArchivedRoutines)}
           onStartRoutine={(routine) => void handleStartRoutine(routine)}
           onStartAdHoc={() => void handleStartAdHoc()}
           onResumeActive={() => navigate("player")}

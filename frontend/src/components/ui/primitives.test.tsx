@@ -10,6 +10,7 @@ import {
   ExerciseRow,
   MetricStrip,
   ProgressionStrip,
+  Stepper,
 } from "./index";
 
 describe("UI primitives", () => {
@@ -218,5 +219,35 @@ describe("UI primitives", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Archer Pushup" }));
     expect(onSelect).toHaveBeenCalledWith(3);
+  });
+
+  it("renders Stepper with thumb-safe buttons and preset pills", () => {
+    const onDec = vi.fn();
+    const onInc = vi.fn();
+    const onPreset = vi.fn();
+    render(
+      <Stepper
+        label="Added Weight"
+        valueLabel="+6 kg"
+        onDecrement={onDec}
+        onIncrement={onInc}
+        presets={[
+          { label: "BW", active: false, onSelect: vi.fn() },
+          { label: "+6 kg", active: true, onSelect: onPreset },
+        ]}
+      />,
+    );
+
+    const decBtn = screen.getByRole("button", { name: "Decrease Added Weight" });
+    const incBtn = screen.getByRole("button", { name: "Increase Added Weight" });
+    expect(decBtn).toHaveClass("min-h-11", "min-w-11");
+    expect(incBtn).toHaveClass("min-h-11", "min-w-11");
+
+    fireEvent.click(decBtn);
+    fireEvent.click(incBtn);
+    fireEvent.click(screen.getByRole("button", { name: "+6 kg" }));
+    expect(onDec).toHaveBeenCalledTimes(1);
+    expect(onInc).toHaveBeenCalledTimes(1);
+    expect(onPreset).toHaveBeenCalledTimes(1);
   });
 });

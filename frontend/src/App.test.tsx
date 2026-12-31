@@ -344,4 +344,55 @@ describe("App shell and Home flow", () => {
     expect(screen.getByRole("heading", { name: "Exercises" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Resume Push Day" })).toBeInTheDocument();
   });
+
+  it("navigates from Home to Routines, opens New Routine editor, and returns with mini-bar docked", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = input instanceof Request ? input.url : String(input);
+      if (url.includes("/api/v1/health")) {
+        return jsonResponse({ status: "ok", app: "Kinesis", version: "0.1.0", database: "ok" });
+      }
+      if (url.includes("/api/v1/routines")) {
+        return jsonResponse({ items: [makeRoutine()], total: 1 });
+      }
+      if (url.includes("/api/v1/exercises")) {
+        return jsonResponse({ items: [], total: 0, limit: 200, offset: 0 });
+      }
+      if (url.includes("/api/v1/sessions") && url.includes("status=active")) {
+        return jsonResponse({
+          items: [
+            makeSessionSummary({
+              id: 56,
+              name: "Core Flow",
+              ended_at: null,
+              active_duration_seconds: null,
+              is_completed: false,
+            }),
+          ],
+          total: 1,
+          limit: 1,
+          offset: 0,
+        });
+      }
+      return jsonResponse({ items: [], total: 0, limit: 30, offset: 0 });
+    });
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "Resume Core Flow" })).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Routines" }));
+    expect(screen.getByRole("heading", { name: "Routines" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Resume Core Flow" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "New Routine" }));
+    expect(window.location.pathname).toBe("/routines/new");
+    expect(screen.getByRole("heading", { name: "New Routine" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Resume Core Flow" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Back to Routines" }));
+    expect(window.location.pathname).toBe("/routines");
+    expect(screen.getByRole("heading", { name: "Routines" })).toBeInTheDocument();
+  });
 });

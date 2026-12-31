@@ -4,6 +4,12 @@ import type { components, paths } from "./schema";
 export type HealthResponse = components["schemas"]["HealthResponse"];
 export type RoutineListResponse = components["schemas"]["RoutineListResponse"];
 export type RoutineSummary = components["schemas"]["RoutineSummary"];
+export type RoutineRead = components["schemas"]["RoutineRead"];
+export type RoutineCreate = components["schemas"]["RoutineCreate"];
+export type RoutineUpdate = components["schemas"]["RoutineUpdate"];
+export type RoutineExerciseInput = components["schemas"]["RoutineExerciseInput"];
+export type RoutineExerciseRead = components["schemas"]["RoutineExerciseRead"];
+export type WorkoutSection = components["schemas"]["WorkoutSection"];
 export type SessionListResponse = components["schemas"]["SessionListResponse"];
 export type SessionSummary = components["schemas"]["SessionSummary"];
 export type SessionRead = components["schemas"]["SessionRead"];
@@ -61,6 +67,80 @@ export async function fetchRoutines(
   }
   const errPayload: unknown = result.error;
   throw new Error(`Failed to load routines: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function fetchRoutine(
+  routineId: number,
+  client: Client<paths> = createApiClient(),
+): Promise<RoutineRead> {
+  const result = await client.GET("/api/v1/routines/{routine_id}", {
+    params: { path: { routine_id: routineId } },
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(`Failed to load routine: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function createRoutine(
+  body: RoutineCreate,
+  client: Client<paths> = createApiClient(),
+): Promise<RoutineRead> {
+  const result = await client.POST("/api/v1/routines", { body });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(`Failed to create routine: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function updateRoutine(
+  routineId: number,
+  body: RoutineUpdate,
+  client: Client<paths> = createApiClient(),
+): Promise<RoutineRead> {
+  const result = await client.PATCH("/api/v1/routines/{routine_id}", {
+    params: { path: { routine_id: routineId } },
+    body,
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(`Failed to update routine: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function duplicateRoutine(
+  routineId: number,
+  name?: string | null,
+  client: Client<paths> = createApiClient(),
+): Promise<RoutineRead> {
+  const result = await client.POST("/api/v1/routines/{routine_id}/duplicate", {
+    params: { path: { routine_id: routineId } },
+    body: name ? { name } : null,
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(
+    `Failed to duplicate routine: ${formatError(errPayload, result.response.status)}`,
+  );
+}
+
+export async function deleteRoutine(
+  routineId: number,
+  client: Client<paths> = createApiClient(),
+): Promise<void> {
+  const result = await client.DELETE("/api/v1/routines/{routine_id}", {
+    params: { path: { routine_id: routineId } },
+  });
+  if (result.response.ok) {
+    return;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(`Failed to delete routine: ${formatError(errPayload, result.response.status)}`);
 }
 
 export async function fetchSessions(

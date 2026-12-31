@@ -40,7 +40,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
   - *Acceptance:* Matches `docs/DESIGN_SYSTEM.md`; installable PWA; app shell loads offline.
 - [x] **T-014** Build Exercise Library & Exercise Detail views (search, filters, form cues, progression/regression links, media slot + non-publishable personal reference link, custom exercise creation).
   - *Acceptance:* Fast filtering; displays UTF-8 names/aliases and `imported_placeholder` badge when applicable.
-- [ ] **T-015** Build Routines list & Routine Builder/Editor (sections, targets for reps/hold seconds/cardio minutes/weight/rest, weekday tags, reorder controls).
+- [x] **T-015** Build Routines list & Routine Builder/Editor (sections, targets for reps/hold seconds/cardio minutes/weight/rest, weekday tags, reorder controls).
   - *Acceptance:* Create, edit, archive, and duplicate routines with zero keyboard friction for numeric adjustments.
 - [ ] **T-016** Build Active Workout Player (start from routine or ad-hoc, 1-tap set logging, "last session" reference, unilateral L/R inputs, weight/modifier edits, quick progression swap, add extra exercise).
   - *Acceptance:* All tap targets `>= 48px`; minimal typing; swapping an exercise or adding sets never mutates the routine template.
