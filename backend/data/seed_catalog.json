@@ -1,0 +1,5195 @@
+{
+  "schema_version": 1,
+  "exercises": [
+    {
+      "slug": "wall-pushup",
+      "name": "Wall Pushup",
+      "aliases": [
+        "Wall push-up"
+      ],
+      "movement_family": "push",
+      "description": "Standing push-up against a wall to warm up wrists and shoulders.",
+      "form_cues": [
+        "Keep body straight from head to heels",
+        "Lower chest smoothly toward hands",
+        "Press through palms until elbows lock"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "wall"
+      ],
+      "primary_muscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "front_delts",
+        "core"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 30
+      }
+    },
+    {
+      "slug": "incline-pushup",
+      "name": "Incline Pushup",
+      "aliases": [
+        "Incline push-up"
+      ],
+      "movement_family": "push",
+      "description": "Elevated hands push-up that reduces bodyweight load cleanly.",
+      "form_cues": [
+        "Brace glutes and abs throughout",
+        "Track elbows around 45 degrees",
+        "Tap chest lightly to edge"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "bench"
+      ],
+      "primary_muscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "front_delts",
+        "core"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "half-pushup",
+      "name": "Half Pushup",
+      "aliases": [
+        "Half push-up"
+      ],
+      "movement_family": "push",
+      "description": "Partial-range floor push-up building lockout strength and midline tension.",
+      "form_cues": [
+        "Hold hollow trunk line",
+        "Stop halfway with control",
+        "Drive to full protraction at top"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "front_delts",
+        "core"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "pushup-eccentric",
+      "name": "Pushup Eccentric",
+      "aliases": [
+        "Negative pushup",
+        "Push-up eccentric"
+      ],
+      "movement_family": "push",
+      "description": "Slow controlled lowering phase of a floor push-up.",
+      "form_cues": [
+        "Lower over 3 to 5 seconds",
+        "Keep elbows tucked near ribs",
+        "Avoid sagging hips near the floor"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "front_delts",
+        "core"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 8
+      }
+    },
+    {
+      "slug": "pushup",
+      "name": "Pushup",
+      "aliases": [
+        "Push-up",
+        "Regular pushup",
+        "Floor pushup"
+      ],
+      "movement_family": "push",
+      "description": "Classic full-range horizontal press building foundational upper-body strength.",
+      "form_cues": [
+        "Maintain rigid hollow body line",
+        "Lower chest until close to floor",
+        "Press to full elbow lockout and light protraction"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "front_delts",
+        "core"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 3,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "wide-pushup",
+      "name": "Wide Pushup",
+      "aliases": [
+        "Wide push-up",
+        "Wide grip pushup"
+      ],
+      "movement_family": "push",
+      "description": "Wide-hand push-up emphasizing chest stretch and horizontal adduction.",
+      "form_cues": [
+        "Set hands wider than shoulder width",
+        "Keep shoulders depressed away from ears",
+        "Maintain straight trunk line"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "front_delts",
+        "triceps",
+        "core"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows",
+        "wrists"
+      ],
+      "difficulty": 3,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "diamond-pushup",
+      "name": "Diamond Pushup",
+      "aliases": [
+        "Diamond push-up",
+        "Close-grip pushup"
+      ],
+      "movement_family": "push",
+      "description": "Close-grip push-up with index fingers and thumbs touching to bias triceps.",
+      "form_cues": [
+        "Form a diamond directly beneath lower chest",
+        "Keep elbows close to torso",
+        "Avoid flaring wrists painfully"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "triceps",
+        "chest"
+      ],
+      "secondary_muscles": [
+        "front_delts",
+        "core"
+      ],
+      "joints": [
+        "elbows",
+        "wrists",
+        "shoulders"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "decline-pushup",
+      "name": "Decline Pushup",
+      "aliases": [
+        "Decline push-up",
+        "Feet-elevated pushup"
+      ],
+      "movement_family": "push",
+      "description": "Feet-elevated push-up shifting more load toward upper chest and shoulders.",
+      "form_cues": [
+        "Keep hips neutral with no lower-back arch",
+        "Lower head slightly forward of hands",
+        "Press through full shoulder range"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor",
+        "box"
+      ],
+      "primary_muscles": [
+        "upper_chest",
+        "front_delts"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "core"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows",
+        "wrists"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "decline-wide-pushup",
+      "name": "Decline Wide Pushup",
+      "aliases": [
+        "Decline wide push-up"
+      ],
+      "movement_family": "push",
+      "description": "Feet-elevated wide-grip push-up increasing chest range and load (great on parallettes).",
+      "form_cues": [
+        "Anchor feet on a stable elevation",
+        "Descend smoothly to deep stretch",
+        "Keep core braced at the bottom"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor",
+        "box"
+      ],
+      "primary_muscles": [
+        "upper_chest",
+        "chest"
+      ],
+      "secondary_muscles": [
+        "front_delts",
+        "triceps"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows",
+        "wrists"
+      ],
+      "difficulty": 5,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "decline-diamond-pushup",
+      "name": "Decline Diamond Pushup",
+      "aliases": [
+        "Decline diamond push-up"
+      ],
+      "movement_family": "push",
+      "description": "Feet-elevated close-grip push-up demanding high triceps and shoulder strength.",
+      "form_cues": [
+        "Stack hands beneath sternum",
+        "Keep elbows tracking back",
+        "Control descent without bouncing"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor",
+        "box"
+      ],
+      "primary_muscles": [
+        "triceps",
+        "upper_chest"
+      ],
+      "secondary_muscles": [
+        "front_delts",
+        "core"
+      ],
+      "joints": [
+        "elbows",
+        "wrists",
+        "shoulders"
+      ],
+      "difficulty": 5,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "archer-pushup",
+      "name": "Archer Pushup",
+      "aliases": [
+        "Archer push-up"
+      ],
+      "movement_family": "push",
+      "description": "Unilateral-biased push-up shifting load to one bent arm while the opposite stays straight.",
+      "form_cues": [
+        "Angle hands wider than shoulders",
+        "Keep straight-arm elbow soft-locked",
+        "Log both left and right sides evenly"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "front_delts",
+        "core"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows",
+        "wrists"
+      ],
+      "difficulty": 6,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 8
+      }
+    },
+    {
+      "slug": "pseudo-planche-pushup",
+      "name": "Pseudo Planche Pushup",
+      "aliases": [
+        "PPPU"
+      ],
+      "movement_family": "push",
+      "description": "Forward-leaning push-up targeting anterior delts and planche bent-arm strength.",
+      "form_cues": [
+        "Turn fingers slightly out for wrist comfort",
+        "Lean shoulders past wrists throughout",
+        "Protract scapula hard at lockout"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "front_delts",
+        "chest"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "core"
+      ],
+      "joints": [
+        "wrists",
+        "shoulders",
+        "elbows"
+      ],
+      "difficulty": 6,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 8
+      }
+    },
+    {
+      "slug": "half-one-arm-pushup",
+      "name": "Half One-Arm Pushup",
+      "aliases": [
+        "Half one-arm push-up"
+      ],
+      "movement_family": "push",
+      "description": "Single-arm push-up through partial range building anti-rotation and pressing power.",
+      "form_cues": [
+        "Take a wide foot stance for stability",
+        "Keep hips square to the floor",
+        "Brace obliques tightly on every rep"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "core",
+        "obliques",
+        "front_delts"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 7,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 5
+      }
+    },
+    {
+      "slug": "one-arm-pushup",
+      "name": "One-Arm Pushup",
+      "aliases": [
+        "One-arm push-up",
+        "OAPU"
+      ],
+      "movement_family": "push",
+      "description": "Full-range single-arm floor press demanding maximal strength and trunk tension.",
+      "form_cues": [
+        "Keep shoulder packed and elbow close",
+        "Resist torso twisting throughout",
+        "Lock out cleanly with balanced L/R reps"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "core",
+        "obliques",
+        "front_delts"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 8,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 5
+      }
+    },
+    {
+      "slug": "clap-pushup",
+      "name": "Clap Pushup",
+      "aliases": [
+        "Clap push-up",
+        "Plyo pushup"
+      ],
+      "movement_family": "push",
+      "description": "Explosive plyometric push-up leaving the ground to clap mid-air.",
+      "form_cues": [
+        "Drive hands explosively off the floor",
+        "Land softly with bent elbows",
+        "Reset tension before next rep"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "front_delts",
+        "core"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 5,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 6
+      }
+    },
+    {
+      "slug": "hindu-pushup",
+      "name": "Hindu Pushup",
+      "aliases": [
+        "Hindu push-up",
+        "Dive bomber pushup"
+      ],
+      "movement_family": "push",
+      "description": "Dynamic swooping push-up combining pike descent into upward arc press.",
+      "form_cues": [
+        "Start from a wide pike stance",
+        "Sweep chest low past hands",
+        "Push smoothly back to pike"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "shoulders",
+        "chest",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "core",
+        "lower_back"
+      ],
+      "joints": [
+        "shoulders",
+        "wrists",
+        "spine"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "wall-triceps-pushup",
+      "name": "Wall Triceps Pushup",
+      "aliases": [
+        "Wall triceps push-up"
+      ],
+      "movement_family": "push",
+      "description": "Standing wall elbow extension isolating the triceps lightly.",
+      "form_cues": [
+        "Place forearms toward wall in line",
+        "Keep shoulders relaxed",
+        "Press palms firmly to extend elbows"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "wall"
+      ],
+      "primary_muscles": [
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "front_delts",
+        "core"
+      ],
+      "joints": [
+        "elbows",
+        "wrists"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 2,
+        "reps": 15
+      }
+    },
+    {
+      "slug": "wall-fingertip-pushup",
+      "name": "Wall Fingertip Pushup",
+      "aliases": [
+        "Wall fingertip push-up"
+      ],
+      "movement_family": "push",
+      "description": "Finger-supported wall push-up conditioning grip and hand tendons.",
+      "form_cues": [
+        "Spread fingers wide with gentle arch",
+        "Avoid collapsing knuckles inward",
+        "Progress load gradually"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "wall"
+      ],
+      "primary_muscles": [
+        "forearms",
+        "chest",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "front_delts"
+      ],
+      "joints": [
+        "fingers",
+        "wrists",
+        "elbows"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 2,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "incline-fingertip-pushup",
+      "name": "Incline Fingertip Pushup",
+      "aliases": [
+        "Incline fingertip push-up"
+      ],
+      "movement_family": "push",
+      "description": "Elevated fingertip push-up building finger flexors and wrist stability.",
+      "form_cues": [
+        "Keep all fingertips actively pressing",
+        "Maintain straight body line",
+        "Stop before finger joint strain"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "bench"
+      ],
+      "primary_muscles": [
+        "forearms",
+        "chest",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "front_delts"
+      ],
+      "joints": [
+        "fingers",
+        "wrists",
+        "elbows"
+      ],
+      "difficulty": 3,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "long-sphinx-pushup",
+      "name": "Long Sphinx Pushup",
+      "aliases": [
+        "Long sphinx push-up",
+        "Sphinx pushup"
+      ],
+      "movement_family": "push",
+      "description": "Long-lever forearm-to-hand triceps extension pressing straight up.",
+      "form_cues": [
+        "Start with forearms flat ahead of shoulders",
+        "Drive both elbows off the floor evenly",
+        "Keep glutes and abs engaged"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "core"
+      ],
+      "joints": [
+        "elbows",
+        "wrists"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 8
+      }
+    },
+    {
+      "slug": "straight-legs-bench-dip",
+      "name": "Straight-Legs Bench Dip",
+      "aliases": [
+        "Bench dip",
+        "Straight leg bench dip"
+      ],
+      "movement_family": "push",
+      "description": "Seated-edge dip with extended legs to build entry triceps pressing strength.",
+      "form_cues": [
+        "Keep shoulders down away from ears",
+        "Lower until elbows reach ~90 degrees",
+        "Keep torso close to the bench"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "bench"
+      ],
+      "primary_muscles": [
+        "triceps",
+        "front_delts"
+      ],
+      "secondary_muscles": [
+        "chest"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows",
+        "wrists"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "dip",
+      "name": "Dip",
+      "aliases": [
+        "Parallel bar dip",
+        "Weighted dip"
+      ],
+      "movement_family": "push",
+      "description": "Parallel-bar vertical press; add weight as a set modifier when ready.",
+      "form_cues": [
+        "Depress scapula firmly at top support",
+        "Lean slightly forward for chest balance",
+        "Lower with control to 90 degrees or slightly below"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "parallel_bars"
+      ],
+      "primary_muscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "front_delts",
+        "core"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows",
+        "wrists"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "single-bar-dip",
+      "name": "Single Bar Dip",
+      "aliases": [
+        "Straight bar dip",
+        "Bar dip"
+      ],
+      "movement_family": "push",
+      "description": "Straight-bar dip building transition strength for muscle-ups.",
+      "form_cues": [
+        "Maintain slight forward chest lean over bar",
+        "Lower chest close to bar",
+        "Lock elbows cleanly at top support"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "pullup_bar"
+      ],
+      "primary_muscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "front_delts",
+        "core"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows",
+        "wrists"
+      ],
+      "difficulty": 5,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "l-sit-dip",
+      "name": "L-Sit Dip",
+      "aliases": [
+        "L-sit dips"
+      ],
+      "movement_family": "push",
+      "description": "Parallel-bar dip performed with legs held horizontally in an L-sit.",
+      "form_cues": [
+        "Hold knees locked and toes pointed",
+        "Avoid swinging legs during descent",
+        "Keep chest proud and shoulders depressed"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "parallel_bars"
+      ],
+      "primary_muscles": [
+        "chest",
+        "triceps",
+        "abs"
+      ],
+      "secondary_muscles": [
+        "hip_flexors",
+        "front_delts"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows",
+        "wrists"
+      ],
+      "difficulty": 6,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 8
+      }
+    },
+    {
+      "slug": "ring-dip",
+      "name": "Ring Dip",
+      "aliases": [
+        "Gymnastic ring dip"
+      ],
+      "movement_family": "push",
+      "description": "Unstable gymnastic-ring dip demanding high shoulder stabilization.",
+      "form_cues": [
+        "Turn rings out gently at the top lockout",
+        "Keep rings tucked close to hips",
+        "Descend slowly under full control"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "rings"
+      ],
+      "primary_muscles": [
+        "chest",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "front_delts",
+        "core"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows",
+        "wrists"
+      ],
+      "difficulty": 6,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 8
+      }
+    },
+    {
+      "slug": "pike-pushup",
+      "name": "Pike Pushup",
+      "aliases": [
+        "Pike push-up"
+      ],
+      "movement_family": "push",
+      "description": "Inverted-V press targeting overhead shoulder strength.",
+      "form_cues": [
+        "Form a tripod with head ahead of hands",
+        "Track elbows slightly inward",
+        "Press up and push head through at top"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "upper_chest",
+        "upper_back"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows",
+        "wrists"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "deep-pike-pushup",
+      "name": "Deep Pike Pushup",
+      "aliases": [
+        "Elevated pike pushup"
+      ],
+      "movement_family": "push",
+      "description": "Elevated-hand pike push-up allowing deeper shoulder pressing range.",
+      "form_cues": [
+        "Keep legs straight and hips stacked high",
+        "Lower head below hand level with control",
+        "Drive steadily back to stacked lockout"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "parallettes"
+      ],
+      "primary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "upper_chest",
+        "upper_back"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows",
+        "wrists"
+      ],
+      "difficulty": 5,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 8
+      }
+    },
+    {
+      "slug": "decline-pike-pushup",
+      "name": "Decline Pike Pushup",
+      "aliases": [
+        "Decline pike push-up",
+        "Elevated feet pike pushup"
+      ],
+      "movement_family": "push",
+      "description": "Feet-elevated pike push-up mimicking handstand pressing angle.",
+      "form_cues": [
+        "Place feet on box with torso nearly vertical",
+        "Touch head forward of fingers in tripod",
+        "Keep ribs knitted inward"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor",
+        "box"
+      ],
+      "primary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "upper_chest",
+        "core"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows",
+        "wrists"
+      ],
+      "difficulty": 5,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 8
+      }
+    },
+    {
+      "slug": "decline-deep-pike-pushup",
+      "name": "Decline Deep Pike Pushup",
+      "aliases": [
+        "Decline deep pike push-up"
+      ],
+      "movement_family": "push",
+      "description": "Feet-elevated deep-range pike push-up on parallettes.",
+      "form_cues": [
+        "Stack hips directly over hands",
+        "Lower smoothly past hand plane",
+        "Avoid flaring elbows wide"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "parallettes",
+        "box"
+      ],
+      "primary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "upper_chest",
+        "core"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows",
+        "wrists"
+      ],
+      "difficulty": 6,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 8
+      }
+    },
+    {
+      "slug": "wall-headstand-pushup",
+      "name": "Wall Headstand Pushup",
+      "aliases": [
+        "Wall HeSPU"
+      ],
+      "movement_family": "push",
+      "description": "Vertical wall-supported press descending until head meets floor.",
+      "form_cues": [
+        "Brace glutes and abs against arching",
+        "Lower head in front of fingertips",
+        "Press straight back to full lockout"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "wall"
+      ],
+      "primary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "upper_back",
+        "core"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows",
+        "wrists"
+      ],
+      "difficulty": 7,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 6
+      }
+    },
+    {
+      "slug": "wall-handstand-pushup",
+      "name": "Wall Handstand Pushup",
+      "aliases": [
+        "Wall HSPU"
+      ],
+      "movement_family": "push",
+      "description": "Full-range wall-supported handstand push-up on elevated grips.",
+      "form_cues": [
+        "Maintain tight hollow body along wall",
+        "Descend smoothly to shoulder depth",
+        "Press fully overhead through ears"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "wall",
+        "parallettes"
+      ],
+      "primary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "upper_back",
+        "core"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows",
+        "wrists"
+      ],
+      "difficulty": 8,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 5
+      }
+    },
+    {
+      "slug": "dead-hang",
+      "name": "Dead Hang",
+      "aliases": [
+        "Passive hang"
+      ],
+      "movement_family": "pull",
+      "description": "Passive overhead bar hang for grip endurance and shoulder decompression.",
+      "form_cues": [
+        "Wrap thumbs around bar securely",
+        "Let shoulders relax upward gently",
+        "Breathe steadily through the hold"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "pullup_bar"
+      ],
+      "primary_muscles": [
+        "forearms",
+        "lats"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 45
+      }
+    },
+    {
+      "slug": "active-hang",
+      "name": "Active Hang",
+      "aliases": [
+        "Active bar hang"
+      ],
+      "movement_family": "pull",
+      "description": "Bar hang with depressed, engaged shoulders stabilizing the scapula.",
+      "form_cues": [
+        "Pull shoulders down away from ears",
+        "Keep elbows straight and ribs tucked",
+        "Hold steady without swinging"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "pullup_bar"
+      ],
+      "primary_muscles": [
+        "lats",
+        "forearms",
+        "lower_traps"
+      ],
+      "secondary_muscles": [
+        "core"
+      ],
+      "joints": [
+        "shoulders",
+        "wrists",
+        "elbows"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 30
+      }
+    },
+    {
+      "slug": "scapular-pull",
+      "name": "Scapular Pull",
+      "aliases": [
+        "Scapular pullup",
+        "Scap pull"
+      ],
+      "movement_family": "pull",
+      "description": "Straight-arm scapular elevation and depression reps from a hang.",
+      "form_cues": [
+        "Keep elbows locked completely straight",
+        "Pull shoulder blades down and back",
+        "Pause briefly at the top of each rep"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "pullup_bar"
+      ],
+      "primary_muscles": [
+        "lower_traps",
+        "lats"
+      ],
+      "secondary_muscles": [
+        "forearms"
+      ],
+      "joints": [
+        "shoulders"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "jackknife-pullup",
+      "name": "Jackknife Pullup",
+      "aliases": [
+        "Jackknife pull-up"
+      ],
+      "movement_family": "pull",
+      "description": "Foot-assisted vertical pull teaching full pull-up mechanics.",
+      "form_cues": [
+        "Keep hips hinged and heels resting lightly",
+        "Pull chest upward toward the bar",
+        "Use legs only for minimal assistance"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "pullup_bar",
+        "bench"
+      ],
+      "primary_muscles": [
+        "lats",
+        "biceps"
+      ],
+      "secondary_muscles": [
+        "upper_back",
+        "forearms"
+      ],
+      "joints": [
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "pullup-eccentric",
+      "name": "Pullup Eccentric",
+      "aliases": [
+        "Negative pullup",
+        "Pull-up eccentric"
+      ],
+      "movement_family": "pull",
+      "description": "Slow lowering phase from chin-over-bar down to dead hang.",
+      "form_cues": [
+        "Start cleanly with chin over bar",
+        "Lower evenly over 3 to 5 seconds",
+        "Control the bottom transition into active hang"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "pullup_bar"
+      ],
+      "primary_muscles": [
+        "lats",
+        "biceps"
+      ],
+      "secondary_muscles": [
+        "upper_back",
+        "forearms"
+      ],
+      "joints": [
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 3,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 6
+      }
+    },
+    {
+      "slug": "chinup",
+      "name": "Chinup",
+      "aliases": [
+        "Chin-up",
+        "Weighted chinup",
+        "Weighted chin-up"
+      ],
+      "movement_family": "pull",
+      "description": "Supinated-grip vertical pull; add weight as a set modifier when ready.",
+      "form_cues": [
+        "Start from straight-arm active hang",
+        "Drive elbows down beside ribs",
+        "Clear chin cleanly above bar without craning neck"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "pullup_bar"
+      ],
+      "primary_muscles": [
+        "biceps",
+        "lats"
+      ],
+      "secondary_muscles": [
+        "upper_back",
+        "forearms"
+      ],
+      "joints": [
+        "elbows",
+        "shoulders",
+        "wrists"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "pullup",
+      "name": "Pullup",
+      "aliases": [
+        "Pull-up",
+        "Weighted pullup",
+        "Weighted pull-up"
+      ],
+      "movement_family": "pull",
+      "description": "Pronated-grip vertical pull; log added load via the set weight modifier.",
+      "form_cues": [
+        "Grip just outside shoulder width",
+        "Initiate by depressing shoulder blades",
+        "Pull upper chest toward bar and lower fully"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "pullup_bar"
+      ],
+      "primary_muscles": [
+        "lats",
+        "upper_back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "forearms",
+        "core"
+      ],
+      "joints": [
+        "elbows",
+        "shoulders",
+        "wrists"
+      ],
+      "difficulty": 5,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "wide-pullup",
+      "name": "Wide Pullup",
+      "aliases": [
+        "Wide pull-up",
+        "Wide grip pullup"
+      ],
+      "movement_family": "pull",
+      "description": "Wide pronated pull-up emphasizing outer lat recruitment.",
+      "form_cues": [
+        "Set hands noticeably wider than shoulders",
+        "Avoid kipping or shrugging",
+        "Pull smoothly through upper back"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "pullup_bar"
+      ],
+      "primary_muscles": [
+        "lats",
+        "upper_back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "forearms"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows"
+      ],
+      "difficulty": 6,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 8
+      }
+    },
+    {
+      "slug": "behind-the-neck-pullup",
+      "name": "Behind-the-Neck Pullup",
+      "aliases": [
+        "Behind-the-neck pull-up",
+        "BTN pullup"
+      ],
+      "movement_family": "pull",
+      "description": "Overhead pull bringing bar smoothly behind the head with good shoulder mobility.",
+      "form_cues": [
+        "Only perform if pain-free shoulder mobility allows",
+        "Keep neck neutral without jutting forward",
+        "Control descent to avoid joint snapping"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "pullup_bar"
+      ],
+      "primary_muscles": [
+        "lats",
+        "upper_back"
+      ],
+      "secondary_muscles": [
+        "rear_delts",
+        "biceps"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows"
+      ],
+      "difficulty": 6,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 8
+      }
+    },
+    {
+      "slug": "l-sit-pullup",
+      "name": "L-Sit Pullup",
+      "aliases": [
+        "L-sit pull-up"
+      ],
+      "movement_family": "pull",
+      "description": "Strict pull-up performed while holding legs parallel to the floor.",
+      "form_cues": [
+        "Lock knees and lift legs before pulling",
+        "Maintain steady L-angle throughout rep",
+        "Avoid swinging forward at top"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "pullup_bar"
+      ],
+      "primary_muscles": [
+        "lats",
+        "abs"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "hip_flexors",
+        "forearms"
+      ],
+      "joints": [
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 6,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 6
+      }
+    },
+    {
+      "slug": "archer-pullup",
+      "name": "Archer Pullup",
+      "aliases": [
+        "Archer pull-up"
+      ],
+      "movement_family": "pull",
+      "description": "Wide-grip pull shifting body toward one bent arm while the other extends.",
+      "form_cues": [
+        "Pull chin toward active hand",
+        "Keep assisting arm long and controlled",
+        "Balance reps across left and right sides"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "pullup_bar"
+      ],
+      "primary_muscles": [
+        "lats",
+        "biceps"
+      ],
+      "secondary_muscles": [
+        "upper_back",
+        "core",
+        "forearms"
+      ],
+      "joints": [
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 7,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 5
+      }
+    },
+    {
+      "slug": "muscle-up",
+      "name": "Muscle-Up",
+      "aliases": [
+        "Bar muscle-up",
+        "Muscle up"
+      ],
+      "movement_family": "pull",
+      "description": "Explosive bar pull transitioning smoothly into a straight-bar dip.",
+      "form_cues": [
+        "Pull high toward lower chest",
+        "Snap shoulders over the bar cleanly",
+        "Lock out top dip with control"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "pullup_bar"
+      ],
+      "primary_muscles": [
+        "lats",
+        "chest",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "shoulders",
+        "core"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows",
+        "wrists"
+      ],
+      "difficulty": 8,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 3
+      }
+    },
+    {
+      "slug": "l-sit-active-hang",
+      "name": "L-Sit Active Hang",
+      "aliases": [
+        "L-hang"
+      ],
+      "movement_family": "pull",
+      "description": "Active dead hang combined with an isometric horizontal L-sit leg hold.",
+      "form_cues": [
+        "Depress shoulders firmly",
+        "Keep knees straight and toes pointed",
+        "Hold pelvic tilt steady"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "pullup_bar"
+      ],
+      "primary_muscles": [
+        "forearms",
+        "abs",
+        "hip_flexors"
+      ],
+      "secondary_muscles": [
+        "lats"
+      ],
+      "joints": [
+        "shoulders",
+        "wrists"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 20
+      }
+    },
+    {
+      "slug": "one-arm-hang",
+      "name": "One-Arm Hang",
+      "aliases": [
+        "One arm hang"
+      ],
+      "movement_family": "pull",
+      "description": "Single-arm overhead hang building unilateral grip and shoulder stability.",
+      "form_cues": [
+        "Pack working shoulder slightly down",
+        "Resist torso spinning excessively",
+        "Match hold time on both arms"
+      ],
+      "measurement_type": "hold_unilateral",
+      "default_equipment": [
+        "pullup_bar"
+      ],
+      "primary_muscles": [
+        "forearms",
+        "lats"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 6,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 15
+      }
+    },
+    {
+      "slug": "incline-row",
+      "name": "Incline Row",
+      "aliases": [
+        "Incline Australian row"
+      ],
+      "movement_family": "pull",
+      "description": "Angled inverted row reducing bodyweight leverage for clean upper-back pulls.",
+      "form_cues": [
+        "Keep straight plank line from ears to ankles",
+        "Row lower chest toward bar",
+        "Squeeze shoulder blades together at top"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "low_bar"
+      ],
+      "primary_muscles": [
+        "upper_back",
+        "lats"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "rear_delts",
+        "core"
+      ],
+      "joints": [
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "horizontal-row",
+      "name": "Horizontal Row",
+      "aliases": [
+        "Australian pullup",
+        "Inverted row"
+      ],
+      "movement_family": "pull",
+      "description": "Bodyweight horizontal pull building scapular retraction and posture.",
+      "form_cues": [
+        "Set body near parallel to floor",
+        "Drive elbows behind ribs",
+        "Lower to straight arms without shrugging"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "low_bar"
+      ],
+      "primary_muscles": [
+        "upper_back",
+        "lats"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "rear_delts",
+        "core"
+      ],
+      "joints": [
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 3,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "supinated-grip-horizontal-row",
+      "name": "Supinated Grip Horizontal Row",
+      "aliases": [
+        "Underhand inverted row",
+        "Supinated row"
+      ],
+      "movement_family": "pull",
+      "description": "Underhand horizontal row adding biceps emphasis.",
+      "form_cues": [
+        "Keep palms facing upward",
+        "Maintain rigid hip alignment",
+        "Touch chest lightly to the bar"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "low_bar"
+      ],
+      "primary_muscles": [
+        "upper_back",
+        "biceps",
+        "lats"
+      ],
+      "secondary_muscles": [
+        "rear_delts",
+        "core"
+      ],
+      "joints": [
+        "elbows",
+        "shoulders",
+        "wrists"
+      ],
+      "difficulty": 3,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "tuck-front-lever-row",
+      "name": "Tuck Front Lever Row",
+      "aliases": [
+        "Tuck FL row"
+      ],
+      "movement_family": "pull",
+      "description": "Horizontal pull performed suspended upside-down in a tucked front lever.",
+      "form_cues": [
+        "Keep back flat and hips at shoulder height",
+        "Row knees/hips close to bar",
+        "Control extension back to straight arms"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "pullup_bar"
+      ],
+      "primary_muscles": [
+        "lats",
+        "upper_back"
+      ],
+      "secondary_muscles": [
+        "rear_delts",
+        "biceps",
+        "core"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows"
+      ],
+      "difficulty": 7,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 6
+      }
+    },
+    {
+      "slug": "half-squat",
+      "name": "Half Squat",
+      "aliases": [],
+      "movement_family": "legs",
+      "description": "Partial-range bodyweight squat warming up knees and hips.",
+      "form_cues": [
+        "Keep weight balanced across mid-foot",
+        "Track knees over toes",
+        "Stand tall at top with glutes squeezed"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "quads",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings"
+      ],
+      "joints": [
+        "knees",
+        "hips",
+        "ankles"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 2,
+        "reps": 15
+      }
+    },
+    {
+      "slug": "squat",
+      "name": "Squat",
+      "aliases": [
+        "Bodyweight squat",
+        "Air squat"
+      ],
+      "movement_family": "legs",
+      "description": "Standard bodyweight squat; add dumbbells via the set weight modifier.",
+      "form_cues": [
+        "Break at hips and knees together",
+        "Keep chest upright and heels grounded",
+        "Descend until thighs reach parallel or lower"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "quads",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings",
+        "core"
+      ],
+      "joints": [
+        "knees",
+        "hips",
+        "ankles"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 15
+      }
+    },
+    {
+      "slug": "deep-squat",
+      "name": "Deep Squat",
+      "aliases": [
+        "Ass-to-grass squat",
+        "Weighted deep squat"
+      ],
+      "movement_family": "legs",
+      "description": "Full-depth squat; pair with added weight (e.g., 2x6 kg) using set modifiers.",
+      "form_cues": [
+        "Maintain full foot contact on floor",
+        "Control bottom without collapsing",
+        "Drive smoothly straight up"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "quads",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "adductors",
+        "hamstrings",
+        "calves"
+      ],
+      "joints": [
+        "knees",
+        "hips",
+        "ankles"
+      ],
+      "difficulty": 3,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 20
+      }
+    },
+    {
+      "slug": "half-archer-squat",
+      "name": "Half Archer Squat",
+      "aliases": [
+        "Half Cossack squat"
+      ],
+      "movement_family": "legs",
+      "description": "Partial-depth side-to-side lunge squat building single-leg control.",
+      "form_cues": [
+        "Take a wide stance with toes angled out",
+        "Shift load smoothly onto working leg",
+        "Keep non-working leg straight"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "quads",
+        "glutes",
+        "adductors"
+      ],
+      "secondary_muscles": [
+        "hamstrings"
+      ],
+      "joints": [
+        "knees",
+        "hips",
+        "ankles"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "archer-squat",
+      "name": "Archer Squat",
+      "aliases": [
+        "Cossack squat"
+      ],
+      "movement_family": "legs",
+      "description": "Deep lateral Cossack squat strengthening single-leg range and hip mobility.",
+      "form_cues": [
+        "Keep working heel planted firmly",
+        "Rotate opposite toes upward if helpful",
+        "Stay tall through the torso"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "quads",
+        "glutes",
+        "adductors"
+      ],
+      "secondary_muscles": [
+        "hamstrings",
+        "core"
+      ],
+      "joints": [
+        "knees",
+        "hips",
+        "ankles"
+      ],
+      "difficulty": 5,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 8
+      }
+    },
+    {
+      "slug": "pigeon-squat",
+      "name": "Pigeon Squat",
+      "aliases": [],
+      "movement_family": "legs",
+      "description": "Single-leg squat variation stressing hip external rotation and balance.",
+      "form_cues": [
+        "Control knee tracking gently",
+        "Keep pelvis level",
+        "Use light hand support only as needed"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "glutes",
+        "quads"
+      ],
+      "secondary_muscles": [
+        "hip_rotators"
+      ],
+      "joints": [
+        "hips",
+        "knees"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 8
+      }
+    },
+    {
+      "slug": "pistol-squat",
+      "name": "Pistol Squat",
+      "aliases": [
+        "One-leg squat"
+      ],
+      "movement_family": "legs",
+      "description": "Full single-leg squat with free leg extended straight forward.",
+      "form_cues": [
+        "Keep free leg locked parallel to floor",
+        "Shift chest slightly forward for counterbalance",
+        "Drive through full foot to stand"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "quads",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings",
+        "core",
+        "calves"
+      ],
+      "joints": [
+        "knees",
+        "hips",
+        "ankles"
+      ],
+      "difficulty": 7,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 5
+      }
+    },
+    {
+      "slug": "wall-lunge",
+      "name": "Wall Lunge",
+      "aliases": [],
+      "movement_family": "legs",
+      "description": "Wall-assisted lunge for gentle balance and leg warm-up.",
+      "form_cues": [
+        "Keep front heel planted",
+        "Lower back knee softly toward floor",
+        "Use wall only for light balance"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "wall"
+      ],
+      "primary_muscles": [
+        "quads",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "calves"
+      ],
+      "joints": [
+        "knees",
+        "hips",
+        "ankles"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 2,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "assisted-incline-lunge",
+      "name": "Assisted Incline Lunge",
+      "aliases": [
+        "Incline lunge"
+      ],
+      "movement_family": "legs",
+      "description": "Supported lunge with elevated front foot or hand aid.",
+      "form_cues": [
+        "Drive through front mid-foot",
+        "Keep torso upright throughout",
+        "Alternate or match L/R reps evenly"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor",
+        "bench"
+      ],
+      "primary_muscles": [
+        "quads",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings",
+        "calves"
+      ],
+      "joints": [
+        "knees",
+        "hips",
+        "ankles"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat",
+      "aliases": [
+        "Rear foot elevated split squat",
+        "RFESS"
+      ],
+      "movement_family": "legs",
+      "description": "Rear-foot-elevated split squat; add load via set weight modifiers.",
+      "form_cues": [
+        "Keep stride slightly shorter for vertical drive",
+        "Control knee descent without banging back knee",
+        "Match left and right reps cleanly"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "bench"
+      ],
+      "primary_muscles": [
+        "quads",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings",
+        "core"
+      ],
+      "joints": [
+        "knees",
+        "hips",
+        "ankles"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "single-leg-calf-raise",
+      "name": "Single-Leg Calf Raise",
+      "aliases": [
+        "One-leg calf raise"
+      ],
+      "movement_family": "legs",
+      "description": "Full-range unilateral ankle plantarflexion strength exercise.",
+      "form_cues": [
+        "Pause briefly at bottom stretch",
+        "Press high through big toe ball",
+        "Control lowering phase evenly"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor",
+        "box"
+      ],
+      "primary_muscles": [
+        "calves"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "ankles"
+      ],
+      "difficulty": 3,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 15
+      }
+    },
+    {
+      "slug": "assisted-sitting-leg-extensions",
+      "name": "Assisted Sitting Leg Extensions",
+      "aliases": [],
+      "movement_family": "legs",
+      "description": "Seated knee extensions with torso support building end-range quad control.",
+      "form_cues": [
+        "Keep back tall with light finger support",
+        "Extend knees smoothly to lockout",
+        "Pause briefly at full contraction"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "quads",
+        "hip_flexors"
+      ],
+      "secondary_muscles": [
+        "core"
+      ],
+      "joints": [
+        "knees",
+        "hips"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "low-plank",
+      "name": "Low Plank",
+      "aliases": [
+        "Forearm plank",
+        "Plank"
+      ],
+      "movement_family": "core",
+      "description": "Forearm plank building static anti-extension trunk endurance.",
+      "form_cues": [
+        "Stack elbows directly under shoulders",
+        "Tuck tailbone gently and squeeze glutes",
+        "Breathe calmly without letting hips sag"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "abs",
+        "core"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "glutes"
+      ],
+      "joints": [
+        "shoulders",
+        "spine"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 60
+      }
+    },
+    {
+      "slug": "wall-plank",
+      "name": "Wall Plank",
+      "aliases": [],
+      "movement_family": "core",
+      "description": "Inclined plank pressing feet/body into a wall for straight-arm bracing.",
+      "form_cues": [
+        "Push floor actively to protract scapula",
+        "Keep ribs knitted down",
+        "Maintain straight trunk line"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "wall"
+      ],
+      "primary_muscles": [
+        "abs",
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "glutes"
+      ],
+      "joints": [
+        "wrists",
+        "shoulders",
+        "spine"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 45
+      }
+    },
+    {
+      "slug": "hollow-body-hold",
+      "name": "Hollow Body Hold",
+      "aliases": [
+        "Hollow hold"
+      ],
+      "movement_family": "core",
+      "description": "Gymnastic posterior-pelvic-tilt hold foundational for handstands and levers.",
+      "form_cues": [
+        "Glue lower back flat against the floor",
+        "Lift shoulder blades off ground",
+        "Extend legs only as far as back stays flat"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "abs",
+        "hip_flexors"
+      ],
+      "secondary_muscles": [
+        "quads"
+      ],
+      "joints": [
+        "spine"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 30
+      }
+    },
+    {
+      "slug": "one-leg-supine-arch-body-hold",
+      "name": "One-Leg Supine Arch Body Hold",
+      "aliases": [
+        "Single-leg supine arch hold"
+      ],
+      "movement_family": "core",
+      "description": "Unilateral posterior-chain bridge hold balancing hip extension.",
+      "form_cues": [
+        "Drive through planted heel",
+        "Keep hips level without twisting",
+        "Match hold time left and right"
+      ],
+      "measurement_type": "hold_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "glutes",
+        "lower_back"
+      ],
+      "secondary_muscles": [
+        "hamstrings"
+      ],
+      "joints": [
+        "hips",
+        "spine"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 2,
+        "duration_seconds": 30
+      }
+    },
+    {
+      "slug": "arch-body-hold",
+      "name": "Arch Body Hold",
+      "aliases": [
+        "Superman hold"
+      ],
+      "movement_family": "core",
+      "description": "Prone Superman-style static hold strengthening the posterior chain.",
+      "form_cues": [
+        "Lift chest and thighs together",
+        "Keep neck neutral looking at floor",
+        "Point toes and squeeze glutes"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "lower_back",
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "upper_back",
+        "hamstrings"
+      ],
+      "joints": [
+        "spine",
+        "hips"
+      ],
+      "difficulty": 3,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 30
+      }
+    },
+    {
+      "slug": "sit-up",
+      "name": "Sit-Up",
+      "aliases": [
+        "Situp"
+      ],
+      "movement_family": "core",
+      "description": "Full trunk flexion exercise; add weight behind head or chest via set modifiers.",
+      "form_cues": [
+        "Avoid jerking neck with hands",
+        "Curl up smoothly through spine",
+        "Lower under control"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "abs",
+        "hip_flexors"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "spine",
+        "hips"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 20
+      }
+    },
+    {
+      "slug": "twisting-sit-up",
+      "name": "Twisting Sit-Up",
+      "aliases": [
+        "Twisting situp"
+      ],
+      "movement_family": "core",
+      "description": "Rotational sit-up engaging obliques at the top of each rep.",
+      "form_cues": [
+        "Rotate through the ribcage not just elbows",
+        "Alternate sides evenly",
+        "Control descent back to floor"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "abs",
+        "obliques"
+      ],
+      "secondary_muscles": [
+        "hip_flexors"
+      ],
+      "joints": [
+        "spine",
+        "hips"
+      ],
+      "difficulty": 3,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 16
+      }
+    },
+    {
+      "slug": "cross-body-crunch",
+      "name": "Cross Body Crunch",
+      "aliases": [
+        "Bicycle crunch"
+      ],
+      "movement_family": "core",
+      "description": "Alternating elbow-to-opposite-knee crunch emphasizing obliques.",
+      "form_cues": [
+        "Lift shoulder blades cleanly off floor",
+        "Avoid pulling on neck",
+        "Keep rhythm smooth and controlled"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "abs",
+        "obliques"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "spine"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 30
+      }
+    },
+    {
+      "slug": "double-crunch",
+      "name": "Double Crunch",
+      "aliases": [],
+      "movement_family": "core",
+      "description": "Simultaneous upper-torso and knee curl compressing the abdominals.",
+      "form_cues": [
+        "Press lower back down at peak squeeze",
+        "Move shoulders and pelvis together",
+        "Avoid momentum"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "abs"
+      ],
+      "secondary_muscles": [
+        "hip_flexors"
+      ],
+      "joints": [
+        "spine",
+        "hips"
+      ],
+      "difficulty": 3,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 15
+      }
+    },
+    {
+      "slug": "russian-twist",
+      "name": "Russian Twist",
+      "aliases": [],
+      "movement_family": "core",
+      "description": "Seated rotational core drill; add load with a weight modifier if desired.",
+      "form_cues": [
+        "Keep chest tall and back neutral",
+        "Rotate full torso side to side",
+        "Move smoothly without bouncing"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "obliques",
+        "abs"
+      ],
+      "secondary_muscles": [
+        "hip_flexors"
+      ],
+      "joints": [
+        "spine"
+      ],
+      "difficulty": 3,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 30
+      }
+    },
+    {
+      "slug": "advanced-hanging-knee-raise",
+      "name": "Advanced Hanging Knee Raise",
+      "aliases": [
+        "Hanging knee raise"
+      ],
+      "movement_family": "core",
+      "description": "Strict hanging knee raise curling the pelvis past horizontal.",
+      "form_cues": [
+        "Eliminate swinging before each rep",
+        "Tuck knees high toward chest",
+        "Lower slowly with straight arms"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "pullup_bar"
+      ],
+      "primary_muscles": [
+        "abs",
+        "hip_flexors"
+      ],
+      "secondary_muscles": [
+        "forearms"
+      ],
+      "joints": [
+        "shoulders",
+        "hips"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "hanging-leg-raises",
+      "name": "Hanging Leg Raises",
+      "aliases": [
+        "Hanging leg raise",
+        "HLR"
+      ],
+      "movement_family": "core",
+      "description": "Straight-leg bar raises up to 90 degrees or higher.",
+      "form_cues": [
+        "Keep knees locked and toes pointed",
+        "Initiate with pelvic curl",
+        "Lower without swinging back"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "pullup_bar"
+      ],
+      "primary_muscles": [
+        "abs",
+        "hip_flexors"
+      ],
+      "secondary_muscles": [
+        "forearms",
+        "quads"
+      ],
+      "joints": [
+        "shoulders",
+        "hips"
+      ],
+      "difficulty": 5,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "hanging-tuck-windshield-wiper",
+      "name": "Hanging Tuck Windshield Wiper",
+      "aliases": [
+        "Tuck windshield wiper"
+      ],
+      "movement_family": "core",
+      "description": "Suspended tucked rotation swinging hips smoothly left and right.",
+      "form_cues": [
+        "Engage lats to keep chest elevated",
+        "Rotate knees in a controlled arc",
+        "Pause slightly at each side"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "pullup_bar"
+      ],
+      "primary_muscles": [
+        "obliques",
+        "abs"
+      ],
+      "secondary_muscles": [
+        "lats",
+        "forearms"
+      ],
+      "joints": [
+        "shoulders",
+        "spine",
+        "hips"
+      ],
+      "difficulty": 6,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 8
+      }
+    },
+    {
+      "slug": "one-leg-sitting-pike-compression",
+      "name": "One-Leg Sitting Pike Compression",
+      "aliases": [
+        "Single-leg pike compression"
+      ],
+      "movement_family": "core",
+      "description": "Seated unilateral leg-lift drill building pike compression for L-sit.",
+      "form_cues": [
+        "Lean slightly forward with tall spine",
+        "Keep working knee locked straight",
+        "Lift heel cleanly off the floor"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "hip_flexors",
+        "abs",
+        "quads"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "hips"
+      ],
+      "difficulty": 3,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "sitting-pike-compression",
+      "name": "Sitting Pike Compression",
+      "aliases": [
+        "Pike compression"
+      ],
+      "movement_family": "core",
+      "description": "Double-leg seated lift compressing torso toward locked thighs.",
+      "form_cues": [
+        "Place hands near knees or mid-thigh",
+        "Avoid rounding excessively backwards",
+        "Control lift and lower without slamming heels"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "hip_flexors",
+        "abs",
+        "quads"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "hips"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "lying-advanced-tuck-raise",
+      "name": "Lying Advanced Tuck Raise",
+      "aliases": [],
+      "movement_family": "core",
+      "description": "Floor-supported tucked hip lift preparing the body for dragon flags.",
+      "form_cues": [
+        "Anchor hands lightly overhead or beside hips",
+        "Roll hips straight up and lower slowly",
+        "Avoid lower-back arching"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "abs",
+        "hip_flexors"
+      ],
+      "secondary_muscles": [
+        "lats"
+      ],
+      "joints": [
+        "spine",
+        "hips"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "advanced-tuck-dragon-flag",
+      "name": "Advanced Tuck Dragon Flag",
+      "aliases": [],
+      "movement_family": "core",
+      "description": "Dragon flag lever performed with knees tucked further away from chest.",
+      "form_cues": [
+        "Brace upper back firmly on bench or floor",
+        "Keep hips straight relative to torso",
+        "Lower over 2 to 3 seconds"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "bench",
+        "floor"
+      ],
+      "primary_muscles": [
+        "abs",
+        "lats"
+      ],
+      "secondary_muscles": [
+        "glutes",
+        "lower_back"
+      ],
+      "joints": [
+        "shoulders",
+        "spine"
+      ],
+      "difficulty": 6,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 8
+      }
+    },
+    {
+      "slug": "one-leg-dragon-flag",
+      "name": "One-Leg Dragon Flag",
+      "aliases": [
+        "Single-leg dragon flag"
+      ],
+      "movement_family": "core",
+      "description": "Dragon flag progression with one leg fully extended and one tucked.",
+      "form_cues": [
+        "Switch extended leg between sets",
+        "Keep straight line from shoulders through extended heel",
+        "Control eccentric lowering"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "bench",
+        "floor"
+      ],
+      "primary_muscles": [
+        "abs",
+        "lats"
+      ],
+      "secondary_muscles": [
+        "glutes",
+        "hip_flexors"
+      ],
+      "joints": [
+        "shoulders",
+        "spine"
+      ],
+      "difficulty": 7,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 6
+      }
+    },
+    {
+      "slug": "dragon-flag",
+      "name": "Dragon Flag",
+      "aliases": [],
+      "movement_family": "core",
+      "description": "Full straight-body lever pivot resting strictly on the upper back/shoulders.",
+      "form_cues": [
+        "Maintain rigid straight line nose to toes",
+        "Do not bend at the hips",
+        "Lower slowly and stop just above surface"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "bench",
+        "floor"
+      ],
+      "primary_muscles": [
+        "abs",
+        "lats"
+      ],
+      "secondary_muscles": [
+        "glutes",
+        "lower_back",
+        "hip_flexors"
+      ],
+      "joints": [
+        "shoulders",
+        "spine"
+      ],
+      "difficulty": 8,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 6
+      }
+    },
+    {
+      "slug": "tuck-l-sit-lift",
+      "name": "Tuck L-Sit Lift",
+      "aliases": [
+        "Tuck l-sit lift"
+      ],
+      "movement_family": "skills",
+      "description": "Tucked support lift pressing hips clear of the floor or parallettes.",
+      "form_cues": [
+        "Push tall with depressed shoulders",
+        "Draw knees tightly toward chest",
+        "Keep elbows locked completely"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "parallettes",
+        "floor"
+      ],
+      "primary_muscles": [
+        "abs",
+        "hip_flexors",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "joints": [
+        "wrists",
+        "shoulders",
+        "hips"
+      ],
+      "difficulty": 3,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 20
+      }
+    },
+    {
+      "slug": "parallettes-tuck-l-sit",
+      "name": "Parallettes Tuck L-Sit",
+      "aliases": [
+        "Tuck L-sit"
+      ],
+      "movement_family": "skills",
+      "description": "Isometric tucked L-sit supported on parallettes.",
+      "form_cues": [
+        "Depress shoulders away from ears",
+        "Keep arms completely straight",
+        "Hold knees tucked tightly above hip level"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "parallettes"
+      ],
+      "primary_muscles": [
+        "abs",
+        "hip_flexors",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 20
+      }
+    },
+    {
+      "slug": "parallettes-l-sit",
+      "name": "Parallettes L-Sit",
+      "aliases": [
+        "L-sit on parallettes"
+      ],
+      "movement_family": "skills",
+      "description": "Full straight-leg L-sit hold performed on parallettes.",
+      "form_cues": [
+        "Lock knees and point toes forward",
+        "Press strongly down through grips",
+        "Keep hips slightly ahead of or inline with hands"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "parallettes"
+      ],
+      "primary_muscles": [
+        "abs",
+        "hip_flexors",
+        "quads"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "shoulders"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 5,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 20
+      }
+    },
+    {
+      "slug": "floor-l-sit",
+      "name": "Floor L-Sit",
+      "aliases": [
+        "L-sit"
+      ],
+      "movement_family": "skills",
+      "description": "Straight-leg L-sit flat on the floor requiring stronger scapular depression.",
+      "form_cues": [
+        "Rotate hands slightly outward if wrists feel tight",
+        "Lock elbows hard and push shoulders down",
+        "Keep legs together horizontally"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "abs",
+        "hip_flexors",
+        "quads"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "shoulders"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 6,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 15
+      }
+    },
+    {
+      "slug": "v-sit",
+      "name": "V-Sit",
+      "aliases": [],
+      "movement_family": "skills",
+      "description": "Advanced compression hold raising straight legs well above horizontal.",
+      "form_cues": [
+        "Drive hips forward while leaning torso slightly back",
+        "Maintain straight elbows",
+        "Keep legs tight and compressed"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "parallettes",
+        "floor"
+      ],
+      "primary_muscles": [
+        "abs",
+        "hip_flexors",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "quads"
+      ],
+      "joints": [
+        "wrists",
+        "shoulders",
+        "hips"
+      ],
+      "difficulty": 8,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 10
+      }
+    },
+    {
+      "slug": "planche-lean",
+      "name": "Planche Lean",
+      "aliases": [],
+      "movement_family": "skills",
+      "description": "Straight-arm forward lean conditioning planche shoulder and bicep tendons.",
+      "form_cues": [
+        "Lock elbows strictly straight",
+        "Protract scapula into hollow upper back",
+        "Lean gradually while keeping toes loaded lightly"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "floor",
+        "parallettes"
+      ],
+      "primary_muscles": [
+        "front_delts",
+        "core"
+      ],
+      "secondary_muscles": [
+        "chest",
+        "biceps",
+        "triceps"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 25
+      }
+    },
+    {
+      "slug": "frog-stand",
+      "name": "Frog Stand",
+      "aliases": [
+        "Crow pose"
+      ],
+      "movement_family": "skills",
+      "description": "Bent-arm crow balance resting knees gently above triceps.",
+      "form_cues": [
+        "Look slightly ahead of fingers",
+        "Grip floor actively to prevent tipping forward",
+        "Keep breathing steady"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "floor",
+        "parallettes"
+      ],
+      "primary_muscles": [
+        "front_delts",
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "core",
+        "wrists"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 20
+      }
+    },
+    {
+      "slug": "frog-elbow-lever",
+      "name": "Frog Elbow Lever",
+      "aliases": [
+        "Elbow lever"
+      ],
+      "movement_family": "skills",
+      "description": "Horizontal tucked balance bracing elbows tightly against the torso.",
+      "form_cues": [
+        "Tuck elbows inward into lower abdomen/ribs",
+        "Lean slowly until feet float free",
+        "Hold steady horizontal line"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "floor",
+        "parallettes"
+      ],
+      "primary_muscles": [
+        "core",
+        "front_delts"
+      ],
+      "secondary_muscles": [
+        "chest",
+        "triceps"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 5,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 15
+      }
+    },
+    {
+      "slug": "tuck-planche",
+      "name": "Tuck Planche",
+      "aliases": [],
+      "movement_family": "skills",
+      "description": "Straight-arm horizontal planche hold with knees tucked tightly to chest.",
+      "form_cues": [
+        "Keep elbows locked completely straight",
+        "Push hard into protraction and depression",
+        "Keep hips level with shoulders"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "parallettes",
+        "floor"
+      ],
+      "primary_muscles": [
+        "front_delts",
+        "upper_back"
+      ],
+      "secondary_muscles": [
+        "core",
+        "biceps",
+        "chest"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 6,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 15
+      }
+    },
+    {
+      "slug": "advanced-tuck-planche",
+      "name": "Advanced Tuck Planche",
+      "aliases": [
+        "Adv tuck planche"
+      ],
+      "movement_family": "skills",
+      "description": "Planche hold with flattened back and hips opened to ~90 degrees.",
+      "form_cues": [
+        "Open hips without dropping pelvis below shoulders",
+        "Maintain full protraction",
+        "Keep elbows locked"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "parallettes",
+        "floor"
+      ],
+      "primary_muscles": [
+        "front_delts",
+        "upper_back"
+      ],
+      "secondary_muscles": [
+        "core",
+        "biceps",
+        "lower_back"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 7,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 12
+      }
+    },
+    {
+      "slug": "straddle-planche",
+      "name": "Straddle Planche",
+      "aliases": [],
+      "movement_family": "skills",
+      "description": "Extended straight-arm planche balance with legs split wide.",
+      "form_cues": [
+        "Squeeze glutes and point toes sharply",
+        "Maintain straight horizontal trunk",
+        "Stop immediately if elbow form breaks"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "parallettes",
+        "floor"
+      ],
+      "primary_muscles": [
+        "front_delts",
+        "core"
+      ],
+      "secondary_muscles": [
+        "glutes",
+        "lower_back",
+        "biceps"
+      ],
+      "joints": [
+        "wrists",
+        "elbows",
+        "shoulders"
+      ],
+      "difficulty": 9,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 10
+      }
+    },
+    {
+      "slug": "incline-wall-handstand",
+      "name": "Incline Wall Handstand",
+      "aliases": [],
+      "movement_family": "skills",
+      "description": "Angled wall handstand entry building overhead endurance and alignment.",
+      "form_cues": [
+        "Spread fingers wide for balance",
+        "Push tall through shoulders",
+        "Keep ribs tucked away from arching"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "wall"
+      ],
+      "primary_muscles": [
+        "shoulders",
+        "core"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "wrists"
+      ],
+      "joints": [
+        "wrists",
+        "shoulders",
+        "elbows"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 30
+      }
+    },
+    {
+      "slug": "wall-t-handstand",
+      "name": "Wall T-Handstand",
+      "aliases": [],
+      "movement_family": "skills",
+      "description": "L-shaped wall handstand stacking hips directly over shoulders and wrists.",
+      "form_cues": [
+        "Set feet at hip height on the wall",
+        "Keep straight vertical line from hands to hips",
+        "Press ears between arms"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "wall"
+      ],
+      "primary_muscles": [
+        "shoulders",
+        "core"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "wrists"
+      ],
+      "joints": [
+        "wrists",
+        "shoulders",
+        "elbows"
+      ],
+      "difficulty": 5,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 30
+      }
+    },
+    {
+      "slug": "chest-to-wall-handstand",
+      "name": "Chest-to-Wall Handstand",
+      "aliases": [
+        "Wall handstand"
+      ],
+      "movement_family": "skills",
+      "description": "Straight-line vertical handstand facing the wall for accurate body alignment.",
+      "form_cues": [
+        "Walk hands close to wall safely",
+        "Squeeze glutes and maintain hollow line",
+        "Exit by cartwheeling smoothly"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "wall"
+      ],
+      "primary_muscles": [
+        "shoulders",
+        "core"
+      ],
+      "secondary_muscles": [
+        "triceps",
+        "wrists",
+        "glutes"
+      ],
+      "joints": [
+        "wrists",
+        "shoulders",
+        "elbows"
+      ],
+      "difficulty": 6,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 30
+      }
+    },
+    {
+      "slug": "freestanding-handstand",
+      "name": "Freestanding Handstand",
+      "aliases": [
+        "Handstand"
+      ],
+      "movement_family": "skills",
+      "description": "Unsupported vertical hand balance controlled through active finger pressure.",
+      "form_cues": [
+        "Micro-adjust balance with fingers and heel of palm",
+        "Stack wrists, shoulders, hips, and ankles",
+        "Stay tall through elevated scapula"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "shoulders",
+        "core"
+      ],
+      "secondary_muscles": [
+        "forearms",
+        "triceps",
+        "glutes"
+      ],
+      "joints": [
+        "wrists",
+        "shoulders",
+        "elbows"
+      ],
+      "difficulty": 8,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 20
+      }
+    },
+    {
+      "slug": "high-knees",
+      "name": "High Knees",
+      "aliases": [],
+      "movement_family": "cardio",
+      "description": "Fast-paced marching/running in place driving knees toward hip height.",
+      "form_cues": [
+        "Land lightly on balls of feet",
+        "Pump opposite arm with each knee",
+        "Keep chest upright"
+      ],
+      "measurement_type": "duration_seconds",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "hip_flexors",
+        "calves",
+        "quads"
+      ],
+      "secondary_muscles": [
+        "core"
+      ],
+      "joints": [
+        "knees",
+        "ankles",
+        "hips"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 30
+      }
+    },
+    {
+      "slug": "butt-kicks",
+      "name": "Butt Kicks",
+      "aliases": [],
+      "movement_family": "cardio",
+      "description": "Quick light-footed jog flicking heels up toward glutes.",
+      "form_cues": [
+        "Keep torso vertical",
+        "Stay nimble on mid-foot",
+        "Maintain brisk rhythm"
+      ],
+      "measurement_type": "duration_seconds",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "hamstrings",
+        "calves"
+      ],
+      "secondary_muscles": [
+        "quads"
+      ],
+      "joints": [
+        "knees",
+        "ankles"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 30
+      }
+    },
+    {
+      "slug": "mountain-climber",
+      "name": "Mountain Climber",
+      "aliases": [],
+      "movement_family": "cardio",
+      "description": "High-plank alternating knee drives blending cardio and core bracing.",
+      "form_cues": [
+        "Keep shoulders stacked over wrists",
+        "Avoid bouncing hips upward",
+        "Drive knees cleanly under chest"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "abs",
+        "hip_flexors",
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "quads"
+      ],
+      "joints": [
+        "wrists",
+        "shoulders",
+        "hips"
+      ],
+      "difficulty": 3,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 30
+      }
+    },
+    {
+      "slug": "jumping-jack",
+      "name": "Jumping Jack",
+      "aliases": [
+        "Jumping jacks"
+      ],
+      "movement_family": "cardio",
+      "description": "Classic rhythmic jump coordinating arm overhead arcs and foot jumps.",
+      "form_cues": [
+        "Land softly with slightly bent knees",
+        "Touch hands lightly overhead",
+        "Keep steady breathing pace"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "calves",
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "adductors",
+        "glutes"
+      ],
+      "joints": [
+        "ankles",
+        "knees",
+        "shoulders"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 2,
+        "reps": 50
+      }
+    },
+    {
+      "slug": "lateral-jumping-jack",
+      "name": "Lateral Jumping Jack",
+      "aliases": [],
+      "movement_family": "cardio",
+      "description": "Jumping jack variation sweeping arms out laterally.",
+      "form_cues": [
+        "Keep knees soft on every landing",
+        "Move arms crisply to shoulder height or overhead",
+        "Stay light on toes"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "calves",
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "glutes",
+        "core"
+      ],
+      "joints": [
+        "ankles",
+        "knees",
+        "shoulders"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 2,
+        "reps": 60
+      }
+    },
+    {
+      "slug": "frontal-jumping-jack",
+      "name": "Frontal Jumping Jack",
+      "aliases": [],
+      "movement_family": "cardio",
+      "description": "Alternating forward-and-back arm/leg jumping jack pattern.",
+      "form_cues": [
+        "Coordinate opposite arm and leg sweep",
+        "Maintain tall posture",
+        "Land softly"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "calves",
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "core"
+      ],
+      "joints": [
+        "ankles",
+        "knees",
+        "shoulders"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 2,
+        "reps": 40
+      }
+    },
+    {
+      "slug": "star-jump",
+      "name": "Star Jump",
+      "aliases": [],
+      "movement_family": "cardio",
+      "description": "Explosive jump spreading arms and legs wide mid-air.",
+      "form_cues": [
+        "Start from a shallow squat",
+        "Extend wide cleanly at peak",
+        "Absorb landing quietly"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "quads",
+        "glutes",
+        "calves"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "core"
+      ],
+      "joints": [
+        "knees",
+        "ankles",
+        "hips"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 15
+      }
+    },
+    {
+      "slug": "jump-rope-basic-skip",
+      "name": "Jump Rope Basic Skip",
+      "aliases": [
+        "Jump rope"
+      ],
+      "movement_family": "cardio",
+      "description": "Steady two-foot rope skip for conditioning and footwork.",
+      "form_cues": [
+        "Turn rope mostly with wrists",
+        "Keep elbows close to sides",
+        "Jump only high enough to clear the rope"
+      ],
+      "measurement_type": "duration_seconds",
+      "default_equipment": [
+        "jump_rope"
+      ],
+      "primary_muscles": [
+        "calves"
+      ],
+      "secondary_muscles": [
+        "forearms",
+        "shoulders"
+      ],
+      "joints": [
+        "ankles",
+        "wrists"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 3,
+        "duration_seconds": 60
+      }
+    },
+    {
+      "slug": "tuck-jump",
+      "name": "Tuck Jump",
+      "aliases": [],
+      "movement_family": "cardio",
+      "description": "Explosive vertical jump pulling knees high toward the chest.",
+      "form_cues": [
+        "Jump straight up without arching back",
+        "Land softly into quarter squat",
+        "Reset before next rep"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "quads",
+        "glutes",
+        "calves"
+      ],
+      "secondary_muscles": [
+        "abs",
+        "hip_flexors"
+      ],
+      "joints": [
+        "knees",
+        "ankles",
+        "hips"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 10
+      }
+    },
+    {
+      "slug": "side-to-side-jump",
+      "name": "Side to Side Jump",
+      "aliases": [],
+      "movement_family": "cardio",
+      "description": "Lateral bounding hops building ankle agility and cardio output.",
+      "form_cues": [
+        "Keep feet together and spring softly",
+        "Stay centered over mid-foot",
+        "Maintain rhythmic breathing"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "calves",
+        "quads"
+      ],
+      "secondary_muscles": [
+        "glutes",
+        "core"
+      ],
+      "joints": [
+        "ankles",
+        "knees"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 30
+      }
+    },
+    {
+      "slug": "jumping-trunk-twists",
+      "name": "Jumping Trunk Twists",
+      "aliases": [],
+      "movement_family": "cardio",
+      "description": "Light rhythmic hops rotating lower body and shoulders in opposition.",
+      "form_cues": [
+        "Keep upper body relaxed and balanced",
+        "Land quietly on balls of feet",
+        "Keep twists smooth"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "obliques",
+        "calves"
+      ],
+      "secondary_muscles": [
+        "core"
+      ],
+      "joints": [
+        "ankles",
+        "spine"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 2,
+        "reps": 40
+      }
+    },
+    {
+      "slug": "burpee",
+      "name": "Burpee",
+      "aliases": [],
+      "movement_family": "cardio",
+      "description": "Full-body conditioning drill linking squat thrust, press, and jump.",
+      "form_cues": [
+        "Step or jump cleanly into plank",
+        "Maintain tight midline through bottom",
+        "Finish tall with controlled jump"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "full_body",
+        "quads",
+        "chest"
+      ],
+      "secondary_muscles": [
+        "core",
+        "shoulders",
+        "calves"
+      ],
+      "joints": [
+        "wrists",
+        "shoulders",
+        "knees",
+        "ankles"
+      ],
+      "difficulty": 4,
+      "mastery_criteria": {
+        "sets": 3,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "wall-slide",
+      "name": "Wall Slide",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Overhead shoulder slide against a wall promoting thoracic extension.",
+      "form_cues": [
+        "Keep lower back gently braced",
+        "Slide wrists up without flaring ribs",
+        "Pause lightly at top range"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "wall"
+      ],
+      "primary_muscles": [
+        "upper_back",
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "rear_delts"
+      ],
+      "joints": [
+        "shoulders",
+        "spine"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 2,
+        "reps": 15
+      }
+    },
+    {
+      "slug": "standing-triceps-stretch",
+      "name": "Standing Triceps Stretch",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Overhead bent-elbow stretch opening triceps and lateral shoulder.",
+      "form_cues": [
+        "Keep chin neutral and ribs down",
+        "Apply light gentle pressure on elbow",
+        "Match hold time both sides"
+      ],
+      "measurement_type": "hold_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "triceps",
+        "lats"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "joints": [
+        "shoulders",
+        "elbows"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "duration_seconds": 40
+      }
+    },
+    {
+      "slug": "prayer-stretch",
+      "name": "Prayer Stretch",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Kneeling overhead reach lengthening lats and thoracic spine.",
+      "form_cues": [
+        "Sit hips smoothly toward heels",
+        "Sink chest softly toward floor",
+        "Exhale slowly into stretch"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "floor",
+        "box"
+      ],
+      "primary_muscles": [
+        "lats",
+        "shoulders",
+        "upper_back"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "shoulders",
+        "spine"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "duration_seconds": 60
+      }
+    },
+    {
+      "slug": "hold-hands-behind-the-back",
+      "name": "Hold Hands Behind the Back",
+      "aliases": [
+        "Cow face arms stretch"
+      ],
+      "movement_family": "mobility",
+      "description": "Gomukhasana-style shoulder stretch alternating top and bottom arms.",
+      "form_cues": [
+        "Avoid forcing fingertips if tight",
+        "Keep torso upright with neutral neck",
+        "Hold both sides evenly"
+      ],
+      "measurement_type": "hold_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "shoulders",
+        "triceps",
+        "chest"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "shoulders",
+        "elbows"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 1,
+        "duration_seconds": 30
+      }
+    },
+    {
+      "slug": "arms-circles",
+      "name": "Arms Circles",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Controlled shoulder circles warming up the glenohumeral joint.",
+      "form_cues": [
+        "Keep elbows straight and trunk steady",
+        "Move smoothly through full pain-free circle",
+        "Perform forward and backward"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "upper_back"
+      ],
+      "joints": [
+        "shoulders"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 20
+      }
+    },
+    {
+      "slug": "twisting-arm-circles",
+      "name": "Twisting Arm Circles",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Arm circles paired with gentle thoracic rotation.",
+      "form_cues": [
+        "Follow moving hand softly with gaze",
+        "Keep hips anchored",
+        "Keep movement fluid"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "shoulders",
+        "upper_back"
+      ],
+      "secondary_muscles": [
+        "obliques"
+      ],
+      "joints": [
+        "shoulders",
+        "spine"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 15
+      }
+    },
+    {
+      "slug": "opposite-arm-circles",
+      "name": "Opposite Arm Circles",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Asynchronous arm circles rotating left and right in opposite directions.",
+      "form_cues": [
+        "Keep motion slow enough to stay coordinated",
+        "Avoid shrugging",
+        "Switch directions halfway"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "core"
+      ],
+      "joints": [
+        "shoulders"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 15
+      }
+    },
+    {
+      "slug": "arm-crossover",
+      "name": "Arm Crossover",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Horizontal chest-opening swings alternating top arm each rep.",
+      "form_cues": [
+        "Keep shoulders down and relaxed",
+        "Open chest gently without arching back",
+        "Stay rhythmic"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "chest",
+        "rear_delts"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "joints": [
+        "shoulders"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 20
+      }
+    },
+    {
+      "slug": "elbow-circles",
+      "name": "Elbow Circles",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Gentle rotational joint prep warming up the elbow capsules.",
+      "form_cues": [
+        "Stabilize upper arm slightly",
+        "Draw smooth slow circles both ways",
+        "Keep grip relaxed"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "forearms",
+        "biceps"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "elbows"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 15
+      }
+    },
+    {
+      "slug": "standing-shoulder-elevation-depression",
+      "name": "Standing Shoulder Elevation and Depression",
+      "aliases": [
+        "Standing shoulder elevation and depression- arms by the sides"
+      ],
+      "movement_family": "mobility",
+      "description": "Vertical scapular glide drill preparing shoulders for overhead and hanging work.",
+      "form_cues": [
+        "Keep elbows locked straight",
+        "Elevate smoothly then depress fully down",
+        "Avoid bending neck"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "traps",
+        "lower_traps"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "shoulders"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 15
+      }
+    },
+    {
+      "slug": "standing-shoulder-circles",
+      "name": "Standing Shoulder Circles",
+      "aliases": [
+        "Standing shoulder circles- arms by the sides"
+      ],
+      "movement_family": "mobility",
+      "description": "Circular scapular warm-up with arms relaxed at sides.",
+      "form_cues": [
+        "Keep arms completely passive",
+        "Trace full smooth circles forward and back",
+        "Move slowly"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "traps",
+        "upper_back"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "shoulders"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 15
+      }
+    },
+    {
+      "slug": "standing-shoulder-retraction-protraction",
+      "name": "Standing Shoulder Retraction and Protraction",
+      "aliases": [
+        "Standing shoulder retraction and protraction- arms by the sides"
+      ],
+      "movement_family": "mobility",
+      "description": "Horizontal scapular glide warming up protraction and retraction.",
+      "form_cues": [
+        "Keep torso still and arms relaxed",
+        "Pinch blades back gently then wrap forward",
+        "Breathe naturally"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "upper_back",
+        "serratus"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "shoulders"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 15
+      }
+    },
+    {
+      "slug": "standing-side-bend-arms-up",
+      "name": "Standing Side Bend Arms Up",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Lateral overhead reach loosening lats, ribs, and side trunk.",
+      "form_cues": [
+        "Keep hips centered without swaying excessively",
+        "Reach long through upper arm",
+        "Alternate smoothly left and right"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "obliques",
+        "lats"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "spine"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 15
+      }
+    },
+    {
+      "slug": "knee-to-elbow-trunk-twists",
+      "name": "Knee to Elbow Trunk Twists",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Standing dynamic cross-body warm-up elevating heart rate lightly.",
+      "form_cues": [
+        "Stand tall between reps",
+        "Bring opposite elbow and knee smoothly together",
+        "Keep rhythm steady"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "obliques",
+        "hip_flexors"
+      ],
+      "secondary_muscles": [
+        "core"
+      ],
+      "joints": [
+        "spine",
+        "hips"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 2,
+        "reps": 30
+      }
+    },
+    {
+      "slug": "trunk-rotation",
+      "name": "Trunk Rotation",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Standing axial torso rotation loosening the thoracic and lumbar spine.",
+      "form_cues": [
+        "Keep knees soft and pelvis relatively quiet",
+        "Move smoothly without forcing end range",
+        "Exhale through rotation"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "obliques",
+        "upper_back"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "spine"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 20
+      }
+    },
+    {
+      "slug": "windmill",
+      "name": "Windmill",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Wide-stance hinge touching opposite hand toward foot.",
+      "form_cues": [
+        "Keep spine long while hinging",
+        "Avoid locking knees painfully",
+        "Alternate smoothly"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "hamstrings",
+        "obliques",
+        "lower_back"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "hips",
+        "spine",
+        "shoulders"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "hips-circles",
+      "name": "Hips Circles",
+      "aliases": [
+        "Hip circles"
+      ],
+      "movement_family": "mobility",
+      "description": "Standing pelvic circles mobilizing hips and lower back.",
+      "form_cues": [
+        "Keep feet planted shoulder-width apart",
+        "Trace wide smooth circles both directions",
+        "Stay relaxed"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "hips",
+        "lower_back"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "hips",
+        "spine"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 15
+      }
+    },
+    {
+      "slug": "touch-sky-and-earth",
+      "name": "Touch Sky and Earth",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Dynamic hinge alternating tall overhead reach with soft forward fold.",
+      "form_cues": [
+        "Reach high without straining lower back",
+        "Fold gently with soft knees",
+        "Breathe steadily"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "hamstrings",
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "spine"
+      ],
+      "joints": [
+        "hips",
+        "spine",
+        "shoulders"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "ostrich-walk",
+      "name": "Ostrich Walk",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Straight-leg forward walk sweeping hands down toward feet.",
+      "form_cues": [
+        "Keep knees extended softly",
+        "Hinge slowly per step",
+        "Relax neck at bottom"
+      ],
+      "measurement_type": "reps",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "hamstrings",
+        "calves"
+      ],
+      "secondary_muscles": [
+        "lower_back"
+      ],
+      "joints": [
+        "hips",
+        "ankles"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "knee-to-wall",
+      "name": "Knee to Wall",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Ankle dorsiflexion mobilization driving knee smoothly over toes toward a wall.",
+      "form_cues": [
+        "Keep heel glued flat to the floor",
+        "Track knee directly over middle toes",
+        "Hold briefly at comfortable end range"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "wall"
+      ],
+      "primary_muscles": [
+        "calves"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "ankles"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "crazy-toy-soldier-front",
+      "name": "Crazy Toy Soldier Front",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Dynamic front leg kick raising straight leg toward opposite hand.",
+      "form_cues": [
+        "Avoid rounding upper back down to leg",
+        "Control swing height within comfort",
+        "Match reps L/R"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "hamstrings",
+        "hip_flexors"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "hips"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "crazy-toy-soldier-side",
+      "name": "Crazy Toy Soldier Side",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Dynamic lateral leg swing mobilizing outer hip and inner thigh.",
+      "form_cues": [
+        "Stay tall through standing leg",
+        "Control momentum cleanly",
+        "Match reps L/R"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "adductors",
+        "glutes"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "hips"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "crazy-toy-soldier-back",
+      "name": "Crazy Toy Soldier Back",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Dynamic backward leg sweep opening front of hip.",
+      "form_cues": [
+        "Keep torso upright without overarching lower back",
+        "Squeeze glute smoothly at end",
+        "Match reps L/R"
+      ],
+      "measurement_type": "reps_unilateral",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "glutes",
+        "hip_flexors"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "hips"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "reps": 12
+      }
+    },
+    {
+      "slug": "wall-pike-stretch",
+      "name": "Wall Pike Stretch",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Supported pike stretch flattening chest gently toward straight legs.",
+      "form_cues": [
+        "Lead with hips rather than rounding neck",
+        "Keep knees straight or slightly soft",
+        "Breathe deeply into stretch"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "wall"
+      ],
+      "primary_muscles": [
+        "hamstrings",
+        "calves"
+      ],
+      "secondary_muscles": [
+        "lower_back"
+      ],
+      "joints": [
+        "hips",
+        "spine"
+      ],
+      "difficulty": 1,
+      "mastery_criteria": {
+        "sets": 1,
+        "duration_seconds": 45
+      }
+    },
+    {
+      "slug": "sitting-pike-toe-pull",
+      "name": "Sitting Pike Toe Pull",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Seated forward fold pulling toes gently toward shins.",
+      "form_cues": [
+        "Sit tall before hinging forward",
+        "Keep knees flat toward floor",
+        "Hold relaxed steady breathing"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "hamstrings",
+        "calves"
+      ],
+      "secondary_muscles": [
+        "lower_back"
+      ],
+      "joints": [
+        "hips",
+        "spine"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 1,
+        "duration_seconds": 60
+      }
+    },
+    {
+      "slug": "sitting-straddle-stretch",
+      "name": "Sitting Straddle Stretch",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Wide-leg seated stretch opening inner thighs and hips.",
+      "form_cues": [
+        "Keep knees and toes pointing upward",
+        "Hinge gently from pelvis",
+        "Stay relaxed without bouncing"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "adductors",
+        "hamstrings"
+      ],
+      "secondary_muscles": [
+        "lower_back"
+      ],
+      "joints": [
+        "hips",
+        "spine"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 1,
+        "duration_seconds": 60
+      }
+    },
+    {
+      "slug": "hip-support-camel-pose",
+      "name": "Hip-Support Camel Pose",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Kneeling gentle backbend supported with hands on lower back/hips.",
+      "form_cues": [
+        "Press hips gently forward over knees",
+        "Lift sternum toward ceiling",
+        "Avoid collapsing into lower back"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "hip_flexors",
+        "abs",
+        "chest"
+      ],
+      "secondary_muscles": [],
+      "joints": [
+        "spine",
+        "hips"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 1,
+        "duration_seconds": 30
+      }
+    },
+    {
+      "slug": "camel-pose",
+      "name": "Camel Pose",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Deep kneeling backbend reaching hands back toward heels.",
+      "form_cues": [
+        "Keep thighs perpendicular to floor",
+        "Open chest smoothly upward",
+        "Exit slowly chin tucked"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "hip_flexors",
+        "abs",
+        "chest"
+      ],
+      "secondary_muscles": [
+        "quads"
+      ],
+      "joints": [
+        "spine",
+        "hips",
+        "shoulders"
+      ],
+      "difficulty": 3,
+      "mastery_criteria": {
+        "sets": 1,
+        "duration_seconds": 30
+      }
+    },
+    {
+      "slug": "bow-pose",
+      "name": "Bow Pose",
+      "aliases": [
+        "Bow Pose"
+      ],
+      "movement_family": "mobility",
+      "description": "Prone backbend grasping ankles and kicking gently upward.",
+      "form_cues": [
+        "Keep knees roughly hip-width apart",
+        "Lift chest with steady breath",
+        "Release gently without snapping"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "hip_flexors",
+        "chest",
+        "quads"
+      ],
+      "secondary_muscles": [
+        "lower_back"
+      ],
+      "joints": [
+        "spine",
+        "hips",
+        "shoulders"
+      ],
+      "difficulty": 3,
+      "mastery_criteria": {
+        "sets": 1,
+        "duration_seconds": 30
+      }
+    },
+    {
+      "slug": "supported-bridge",
+      "name": "Supported Bridge",
+      "aliases": [],
+      "movement_family": "mobility",
+      "description": "Gentle supine hip bridge opening front line and upper chest.",
+      "form_cues": [
+        "Drive gently through heels",
+        "Keep neck relaxed and long",
+        "Hold smooth breathing"
+      ],
+      "measurement_type": "hold_seconds",
+      "default_equipment": [
+        "floor"
+      ],
+      "primary_muscles": [
+        "hip_flexors",
+        "glutes",
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders"
+      ],
+      "joints": [
+        "spine",
+        "hips"
+      ],
+      "difficulty": 2,
+      "mastery_criteria": {
+        "sets": 1,
+        "duration_seconds": 45
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "wall-pushup",
+      "to": "incline-pushup",
+      "type": "progression"
+    },
+    {
+      "from": "incline-pushup",
+      "to": "half-pushup",
+      "type": "progression"
+    },
+    {
+      "from": "half-pushup",
+      "to": "pushup-eccentric",
+      "type": "progression"
+    },
+    {
+      "from": "pushup-eccentric",
+      "to": "pushup",
+      "type": "progression"
+    },
+    {
+      "from": "pushup",
+      "to": "wide-pushup",
+      "type": "variation"
+    },
+    {
+      "from": "pushup",
+      "to": "diamond-pushup",
+      "type": "progression"
+    },
+    {
+      "from": "pushup",
+      "to": "decline-pushup",
+      "type": "progression"
+    },
+    {
+      "from": "wide-pushup",
+      "to": "decline-wide-pushup",
+      "type": "progression"
+    },
+    {
+      "from": "decline-pushup",
+      "to": "decline-wide-pushup",
+      "type": "variation"
+    },
+    {
+      "from": "diamond-pushup",
+      "to": "decline-diamond-pushup",
+      "type": "progression"
+    },
+    {
+      "from": "decline-pushup",
+      "to": "decline-diamond-pushup",
+      "type": "variation"
+    },
+    {
+      "from": "decline-pushup",
+      "to": "pseudo-planche-pushup",
+      "type": "progression"
+    },
+    {
+      "from": "wide-pushup",
+      "to": "archer-pushup",
+      "type": "progression"
+    },
+    {
+      "from": "decline-diamond-pushup",
+      "to": "archer-pushup",
+      "type": "variation"
+    },
+    {
+      "from": "archer-pushup",
+      "to": "half-one-arm-pushup",
+      "type": "progression"
+    },
+    {
+      "from": "half-one-arm-pushup",
+      "to": "one-arm-pushup",
+      "type": "progression"
+    },
+    {
+      "from": "pushup",
+      "to": "clap-pushup",
+      "type": "progression"
+    },
+    {
+      "from": "pushup",
+      "to": "hindu-pushup",
+      "type": "variation"
+    },
+    {
+      "from": "wall-triceps-pushup",
+      "to": "long-sphinx-pushup",
+      "type": "progression"
+    },
+    {
+      "from": "wall-fingertip-pushup",
+      "to": "incline-fingertip-pushup",
+      "type": "progression"
+    },
+    {
+      "from": "straight-legs-bench-dip",
+      "to": "dip",
+      "type": "progression"
+    },
+    {
+      "from": "dip",
+      "to": "single-bar-dip",
+      "type": "progression"
+    },
+    {
+      "from": "dip",
+      "to": "l-sit-dip",
+      "type": "progression"
+    },
+    {
+      "from": "dip",
+      "to": "ring-dip",
+      "type": "progression"
+    },
+    {
+      "from": "pushup",
+      "to": "pike-pushup",
+      "type": "prerequisite"
+    },
+    {
+      "from": "pike-pushup",
+      "to": "deep-pike-pushup",
+      "type": "progression"
+    },
+    {
+      "from": "pike-pushup",
+      "to": "decline-pike-pushup",
+      "type": "progression"
+    },
+    {
+      "from": "decline-pike-pushup",
+      "to": "decline-deep-pike-pushup",
+      "type": "progression"
+    },
+    {
+      "from": "decline-deep-pike-pushup",
+      "to": "wall-headstand-pushup",
+      "type": "progression"
+    },
+    {
+      "from": "wall-headstand-pushup",
+      "to": "wall-handstand-pushup",
+      "type": "progression"
+    },
+    {
+      "from": "dead-hang",
+      "to": "active-hang",
+      "type": "progression"
+    },
+    {
+      "from": "active-hang",
+      "to": "scapular-pull",
+      "type": "progression"
+    },
+    {
+      "from": "scapular-pull",
+      "to": "jackknife-pullup",
+      "type": "progression"
+    },
+    {
+      "from": "jackknife-pullup",
+      "to": "pullup-eccentric",
+      "type": "progression"
+    },
+    {
+      "from": "pullup-eccentric",
+      "to": "chinup",
+      "type": "progression"
+    },
+    {
+      "from": "chinup",
+      "to": "pullup",
+      "type": "progression"
+    },
+    {
+      "from": "pullup",
+      "to": "wide-pullup",
+      "type": "progression"
+    },
+    {
+      "from": "pullup",
+      "to": "behind-the-neck-pullup",
+      "type": "variation"
+    },
+    {
+      "from": "pullup",
+      "to": "l-sit-pullup",
+      "type": "progression"
+    },
+    {
+      "from": "wide-pullup",
+      "to": "archer-pullup",
+      "type": "progression"
+    },
+    {
+      "from": "pullup",
+      "to": "muscle-up",
+      "type": "prerequisite"
+    },
+    {
+      "from": "single-bar-dip",
+      "to": "muscle-up",
+      "type": "prerequisite"
+    },
+    {
+      "from": "active-hang",
+      "to": "l-sit-active-hang",
+      "type": "progression"
+    },
+    {
+      "from": "active-hang",
+      "to": "one-arm-hang",
+      "type": "progression"
+    },
+    {
+      "from": "incline-row",
+      "to": "horizontal-row",
+      "type": "progression"
+    },
+    {
+      "from": "horizontal-row",
+      "to": "supinated-grip-horizontal-row",
+      "type": "variation"
+    },
+    {
+      "from": "horizontal-row",
+      "to": "tuck-front-lever-row",
+      "type": "progression"
+    },
+    {
+      "from": "half-squat",
+      "to": "squat",
+      "type": "progression"
+    },
+    {
+      "from": "squat",
+      "to": "deep-squat",
+      "type": "progression"
+    },
+    {
+      "from": "deep-squat",
+      "to": "half-archer-squat",
+      "type": "progression"
+    },
+    {
+      "from": "half-archer-squat",
+      "to": "archer-squat",
+      "type": "progression"
+    },
+    {
+      "from": "deep-squat",
+      "to": "pigeon-squat",
+      "type": "progression"
+    },
+    {
+      "from": "archer-squat",
+      "to": "pistol-squat",
+      "type": "progression"
+    },
+    {
+      "from": "wall-lunge",
+      "to": "assisted-incline-lunge",
+      "type": "progression"
+    },
+    {
+      "from": "assisted-incline-lunge",
+      "to": "bulgarian-split-squat",
+      "type": "progression"
+    },
+    {
+      "from": "assisted-sitting-leg-extensions",
+      "to": "squat",
+      "type": "prerequisite"
+    },
+    {
+      "from": "low-plank",
+      "to": "wall-plank",
+      "type": "variation"
+    },
+    {
+      "from": "low-plank",
+      "to": "hollow-body-hold",
+      "type": "progression"
+    },
+    {
+      "from": "one-leg-supine-arch-body-hold",
+      "to": "arch-body-hold",
+      "type": "progression"
+    },
+    {
+      "from": "sit-up",
+      "to": "twisting-sit-up",
+      "type": "progression"
+    },
+    {
+      "from": "cross-body-crunch",
+      "to": "double-crunch",
+      "type": "progression"
+    },
+    {
+      "from": "advanced-hanging-knee-raise",
+      "to": "hanging-leg-raises",
+      "type": "progression"
+    },
+    {
+      "from": "advanced-hanging-knee-raise",
+      "to": "hanging-tuck-windshield-wiper",
+      "type": "progression"
+    },
+    {
+      "from": "one-leg-sitting-pike-compression",
+      "to": "sitting-pike-compression",
+      "type": "progression"
+    },
+    {
+      "from": "lying-advanced-tuck-raise",
+      "to": "advanced-tuck-dragon-flag",
+      "type": "progression"
+    },
+    {
+      "from": "advanced-tuck-dragon-flag",
+      "to": "one-leg-dragon-flag",
+      "type": "progression"
+    },
+    {
+      "from": "one-leg-dragon-flag",
+      "to": "dragon-flag",
+      "type": "progression"
+    },
+    {
+      "from": "tuck-l-sit-lift",
+      "to": "parallettes-tuck-l-sit",
+      "type": "progression"
+    },
+    {
+      "from": "parallettes-tuck-l-sit",
+      "to": "parallettes-l-sit",
+      "type": "progression"
+    },
+    {
+      "from": "parallettes-l-sit",
+      "to": "floor-l-sit",
+      "type": "progression"
+    },
+    {
+      "from": "floor-l-sit",
+      "to": "v-sit",
+      "type": "progression"
+    },
+    {
+      "from": "sitting-pike-compression",
+      "to": "parallettes-l-sit",
+      "type": "prerequisite"
+    },
+    {
+      "from": "planche-lean",
+      "to": "frog-stand",
+      "type": "variation"
+    },
+    {
+      "from": "planche-lean",
+      "to": "tuck-planche",
+      "type": "progression"
+    },
+    {
+      "from": "frog-stand",
+      "to": "frog-elbow-lever",
+      "type": "progression"
+    },
+    {
+      "from": "tuck-planche",
+      "to": "advanced-tuck-planche",
+      "type": "progression"
+    },
+    {
+      "from": "advanced-tuck-planche",
+      "to": "straddle-planche",
+      "type": "progression"
+    },
+    {
+      "from": "pseudo-planche-pushup",
+      "to": "tuck-planche",
+      "type": "prerequisite"
+    },
+    {
+      "from": "incline-wall-handstand",
+      "to": "wall-t-handstand",
+      "type": "progression"
+    },
+    {
+      "from": "wall-t-handstand",
+      "to": "chest-to-wall-handstand",
+      "type": "progression"
+    },
+    {
+      "from": "chest-to-wall-handstand",
+      "to": "freestanding-handstand",
+      "type": "progression"
+    },
+    {
+      "from": "hollow-body-hold",
+      "to": "chest-to-wall-handstand",
+      "type": "prerequisite"
+    },
+    {
+      "from": "jumping-jack",
+      "to": "lateral-jumping-jack",
+      "type": "variation"
+    },
+    {
+      "from": "jumping-jack",
+      "to": "frontal-jumping-jack",
+      "type": "variation"
+    },
+    {
+      "from": "jumping-jack",
+      "to": "star-jump",
+      "type": "progression"
+    },
+    {
+      "from": "side-to-side-jump",
+      "to": "tuck-jump",
+      "type": "progression"
+    },
+    {
+      "from": "wall-pike-stretch",
+      "to": "sitting-pike-toe-pull",
+      "type": "progression"
+    },
+    {
+      "from": "hip-support-camel-pose",
+      "to": "camel-pose",
+      "type": "progression"
+    },
+    {
+      "from": "camel-pose",
+      "to": "supported-bridge",
+      "type": "variation"
+    },
+    {
+      "from": "camel-pose",
+      "to": "bow-pose",
+      "type": "variation"
+    }
+  ]
+}

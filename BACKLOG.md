@@ -21,7 +21,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
 
 - [x] **T-006** Implement core DB models and initial Alembic migration (`users`, `exercises`, `exercise_media`, `exercise_relations`, `equipment_profiles`, `routines`, `routine_exercises`, `sessions`, `session_exercises`, `session_sets`).
   - *Acceptance:* Migration upgrades/downgrades cleanly on SQLite; WAL mode and FK constraints enabled; default single user seed works.
-- [ ] **T-007** Author curated calisthenics seed catalog JSON (~100–130 exercises prioritized around core bodyweight/parallettes/bar/mobility movements + progression edges) and idempotent seed script.
+- [x] **T-007** Author curated calisthenics seed catalog JSON (~100–130 exercises prioritized around core bodyweight/parallettes/bar/mobility movements + progression edges) and idempotent seed script.
   - *Acceptance:* Re-running seed script creates zero duplicates; original/public-domain cues; UTF-8 safe; progression/regression edges validated (no broken refs or self-loops).
 - [ ] **T-008** Implement Exercises & Progression Relations API (CRUD, search, filter by movement family / equipment / origin, custom user exercises, media rows).
   - *Acceptance:* Full CRUD + filter tests pass (`>= 85%` coverage); relations endpoint returns ordered regressions/progressions/variations.

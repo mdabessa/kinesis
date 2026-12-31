@@ -23,6 +23,7 @@ RUN pip install --no-cache-dir .
 
 COPY backend/alembic.ini ./
 COPY backend/alembic ./alembic
+COPY backend/data ./data
 COPY --from=frontend-builder /frontend/dist ./static
 
 RUN useradd --create-home --uid 1000 kinesis \
