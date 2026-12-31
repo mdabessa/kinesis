@@ -46,6 +46,11 @@ export type MasterySummaryCounts = components["schemas"]["MasterySummaryCounts"]
 export type MasteryOverviewResponse = components["schemas"]["MasteryOverviewResponse"];
 export type SkillTreeEdge = components["schemas"]["SkillTreeEdge"];
 export type SkillTreeResponse = components["schemas"]["SkillTreeResponse"];
+export type RecoveryStatus = components["schemas"]["RecoveryStatus"];
+export type MuscleVolumeItem = components["schemas"]["MuscleVolumeItem"];
+export type JointRecoveryItem = components["schemas"]["JointRecoveryItem"];
+export type RecoveryOverviewSummary = components["schemas"]["RecoveryOverviewSummary"];
+export type WeeklyRecoveryResponse = components["schemas"]["WeeklyRecoveryResponse"];
 export type MeasurementType = components["schemas"]["MeasurementType"];
 export type ExerciseOrigin = components["schemas"]["ExerciseOrigin"];
 export type MediaType = components["schemas"]["MediaType"];
@@ -761,6 +766,23 @@ export async function fetchSkillTree(
   const errPayload: unknown = result.error;
   throw new ApiError(
     `Failed to load skill tree: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
+}
+
+export async function fetchWeeklyRecovery(
+  params: { days?: number; as_of?: string | null } = {},
+  client: Client<paths> = createApiClient(),
+): Promise<WeeklyRecoveryResponse> {
+  const result = await client.GET("/api/v1/recovery/weekly", {
+    params: { query: params },
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new ApiError(
+    `Failed to load weekly recovery: ${formatError(errPayload, result.response.status)}`,
     result.response.status,
   );
 }

@@ -6,6 +6,7 @@ import {
   type SessionSummary,
 } from "../../api/client";
 import {
+  ActivityIcon,
   ChevronRightIcon,
   CloseIcon,
   DatabaseIcon,
@@ -43,6 +44,7 @@ export interface HistoryViewProps {
   onSelectExerciseId: (id: number | null) => void;
   onOpenSession: (sessionId: number) => void;
   onOpenDataImport: () => void;
+  onOpenRecovery?: () => void;
   onLoadMore: () => void;
   onRetry: () => void;
 }
@@ -58,6 +60,7 @@ export function HistoryView({
   onSelectExerciseId,
   onOpenSession,
   onOpenDataImport,
+  onOpenRecovery,
   onLoadMore,
   onRetry,
 }: HistoryViewProps) {
@@ -133,15 +136,28 @@ export function HistoryView({
           </p>
         </div>
 
-        <Button
-          variant="secondary"
-          size="md"
-          onClick={onOpenDataImport}
-          className="shrink-0"
-        >
-          <DatabaseIcon className="h-4 w-4" />
-          Data / Import
-        </Button>
+        <div className="flex shrink-0 items-center gap-gutter-xs">
+          {onOpenRecovery && (
+            <Button
+              variant="secondary"
+              size="md"
+              onClick={onOpenRecovery}
+              className="shrink-0"
+            >
+              <ActivityIcon className="h-4 w-4" />
+              Recovery
+            </Button>
+          )}
+          <Button
+            variant="secondary"
+            size="md"
+            onClick={onOpenDataImport}
+            className="shrink-0"
+          >
+            <DatabaseIcon className="h-4 w-4" />
+            Data / Import
+          </Button>
+        </div>
       </header>
 
       <SectionHeader

@@ -5,6 +5,7 @@ export type AppRoute =
   | TopLevelTab
   | "exercise_detail"
   | "skill_tree"
+  | "recovery"
   | "routine_new"
   | "routine_detail"
   | "session_detail"
@@ -26,6 +27,7 @@ const ROUTE_PATHS: Record<
   routines: "/routines",
   exercises: "/exercises",
   skill_tree: "/exercises/tree",
+  recovery: "/recovery",
   history: "/history",
   data: "/data",
   player: "/session",
@@ -35,6 +37,9 @@ function parseLocation(pathname: string): ParsedLocation {
   const normalized = pathname.replace(/\/+$/, "") || "/";
   if (normalized === "/exercises/tree") {
     return { route: "skill_tree", exerciseId: null, routineId: null, sessionId: null };
+  }
+  if (normalized === "/recovery") {
+    return { route: "recovery", exerciseId: null, routineId: null, sessionId: null };
   }
   const exerciseMatch = /^\/exercises\/(\d+)$/.exec(normalized);
   if (exerciseMatch && exerciseMatch[1]) {
@@ -83,7 +88,7 @@ function parseLocation(pathname: string): ParsedLocation {
 }
 
 export function routeToTab(route: AppRoute): TopLevelTab {
-  if (route === "data" || route === "session_detail") return "history";
+  if (route === "data" || route === "session_detail" || route === "recovery") return "history";
   if (route === "exercise_detail" || route === "skill_tree") return "exercises";
   if (route === "routine_new" || route === "routine_detail") return "routines";
   if (route === "player") return "home";

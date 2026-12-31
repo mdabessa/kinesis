@@ -39,6 +39,7 @@ export interface HomeViewProps {
   onResumeActive: () => void;
   onOpenRoutines: () => void;
   onOpenHistory: () => void;
+  onOpenRecovery?: () => void;
   onOpenExercise?: (id: number) => void;
 }
 
@@ -57,6 +58,7 @@ export function HomeView({
   onResumeActive,
   onOpenRoutines,
   onOpenHistory,
+  onOpenRecovery,
   onOpenExercise,
 }: HomeViewProps) {
   const now = new Date();
@@ -236,7 +238,20 @@ export function HomeView({
         />
       )}
 
-      <SectionHeader title="Weekly Summary" />
+      <SectionHeader
+        title="Weekly Summary"
+        action={
+          onOpenRecovery ? (
+            <button
+              type="button"
+              onClick={onOpenRecovery}
+              className="font-label text-label-sm text-dark-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary"
+            >
+              Recovery
+            </button>
+          ) : undefined
+        }
+      />
       <MetricStrip
         ariaLabel="Weekly workout summary"
         items={[

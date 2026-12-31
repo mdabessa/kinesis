@@ -272,6 +272,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/recovery/weekly": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Weekly Recovery Endpoint
+         * @description Return weekly muscle set volume, joint/tendon stress, and recovery alerts.
+         */
+        get: operations["get_weekly_recovery_endpoint_api_v1_recovery_weekly_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/routines": {
         parameters: {
             query?: never;
@@ -1447,6 +1467,29 @@ export interface components {
             database: "ok" | "error";
         };
         /**
+         * JointRecoveryItem
+         * @description Weekly joint/tendon load and recovery status for a single joint.
+         */
+        JointRecoveryItem: {
+            /** Joint */
+            joint: string;
+            /** Total Sets */
+            total_sets: number;
+            /** High Load Sets */
+            high_load_sets: number;
+            /** Stress Score */
+            stress_score: number;
+            /** Sessions Count */
+            sessions_count: number;
+            /** Last Loaded At */
+            last_loaded_at: string | null;
+            /** Hours Since Last */
+            hours_since_last: number | null;
+            status: components["schemas"]["RecoveryStatus"];
+            /** Top Exercises */
+            top_exercises: string[];
+        };
+        /**
          * KinesisBackupImportReport
          * @description Summary returned after previewing or applying a backup restore.
          */
@@ -1602,6 +1645,29 @@ export interface components {
          */
         MediaType: "svg_animation" | "lottie" | "static_image" | "video_loop" | "youtube_ref";
         /**
+         * MuscleVolumeItem
+         * @description Weekly set volume and recovery status for a single muscle group.
+         */
+        MuscleVolumeItem: {
+            /** Muscle */
+            muscle: string;
+            /** Primary Sets */
+            primary_sets: number;
+            /** Secondary Sets */
+            secondary_sets: number;
+            /** Effective Sets */
+            effective_sets: number;
+            /** Sessions Count */
+            sessions_count: number;
+            /** Last Trained At */
+            last_trained_at: string | null;
+            /** Hours Since Last */
+            hours_since_last: number | null;
+            status: components["schemas"]["RecoveryStatus"];
+            /** Top Exercises */
+            top_exercises: string[];
+        };
+        /**
          * ProgressionSuggestion
          * @description Conservative, rule-based suggestion to progress from a mastered exercise.
          */
@@ -1621,6 +1687,30 @@ export interface components {
             /** Safety Note */
             safety_note: string;
         };
+        /**
+         * RecoveryOverviewSummary
+         * @description Aggregate overview counts for the selected recovery window.
+         */
+        RecoveryOverviewSummary: {
+            /** Sessions Count */
+            sessions_count: number;
+            /** Total Sets */
+            total_sets: number;
+            /** Active Muscles */
+            active_muscles: number;
+            /** Active Joints */
+            active_joints: number;
+            /** Caution Joints */
+            caution_joints: number;
+            /** Caution Muscles */
+            caution_muscles: number;
+        };
+        /**
+         * RecoveryStatus
+         * @description Recovery readiness state for a muscle group or joint.
+         * @enum {string}
+         */
+        RecoveryStatus: "untrained" | "fresh" | "recovering" | "caution";
         /**
          * RelationType
          * @description Directed relationship between two exercise nodes.
@@ -2153,6 +2243,31 @@ export interface components {
             msg: string;
             /** Error Type */
             type: string;
+        };
+        /**
+         * WeeklyRecoveryResponse
+         * @description Full weekly muscle volume and joint/tendon recovery snapshot.
+         */
+        WeeklyRecoveryResponse: {
+            /** Window Days */
+            window_days: number;
+            /**
+             * Window Start
+             * Format: date-time
+             */
+            window_start: string;
+            /**
+             * Window End
+             * Format: date-time
+             */
+            window_end: string;
+            summary: components["schemas"]["RecoveryOverviewSummary"];
+            /** Alerts */
+            alerts: string[];
+            /** Joints */
+            joints: components["schemas"]["JointRecoveryItem"][];
+            /** Muscles */
+            muscles: components["schemas"]["MuscleVolumeItem"][];
         };
         /**
          * WorkoutSection
@@ -2751,6 +2866,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ExerciseMasteryItem"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_weekly_recovery_endpoint_api_v1_recovery_weekly_get: {
+        parameters: {
+            query?: {
+                days?: number;
+                as_of?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeeklyRecoveryResponse"];
                 };
             };
             /** @description Validation Error */

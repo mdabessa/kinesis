@@ -33,6 +33,7 @@ import { SessionDetailView } from "./features/history/SessionDetailView";
 import { HomeView } from "./features/home/HomeView";
 import { SkillTreeView } from "./features/mastery/SkillTreeView";
 import { ActiveWorkoutPlayer } from "./features/player/ActiveWorkoutPlayer";
+import { RecoveryView } from "./features/recovery/RecoveryView";
 import { RoutineEditorView } from "./features/routines/RoutineEditorView";
 import { RoutinesListView } from "./features/routines/RoutinesListView";
 import { useAppRoute } from "./hooks/useAppRoute";
@@ -887,9 +888,12 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
           onSelectExerciseId={setProgressExerciseId}
           onOpenSession={navigateToSession}
           onOpenDataImport={() => navigate("data")}
+          onOpenRecovery={() => navigate("recovery")}
           onLoadMore={() => void handleLoadMoreSessions()}
           onRetry={() => void loadDashboard(includeArchivedRoutines)}
         />
+      ) : route === "recovery" ? (
+        <RecoveryView onBack={() => navigate("history")} />
       ) : route === "session_detail" && sessionId !== null ? (
         <SessionDetailView
           sessionId={sessionId}
@@ -919,6 +923,7 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
           onResumeActive={() => navigate("player")}
           onOpenRoutines={() => navigate("routines")}
           onOpenHistory={() => navigate("history")}
+          onOpenRecovery={() => navigate("recovery")}
           onOpenExercise={navigateToExercise}
         />
       )}

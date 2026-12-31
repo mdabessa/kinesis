@@ -75,6 +75,24 @@ function mockDashboardFetch(options: {
     if (url.includes("/api/v1/equipment-profiles")) {
       return jsonResponse({ items: [], total: 0 });
     }
+    if (url.includes("/api/v1/recovery/weekly")) {
+      return jsonResponse({
+        window_days: 7,
+        window_start: "2026-12-24T12:00:00Z",
+        window_end: "2026-12-31T12:00:00Z",
+        summary: {
+          sessions_count: 0,
+          total_sets: 0,
+          active_muscles: 0,
+          active_joints: 0,
+          caution_joints: 0,
+          caution_muscles: 0,
+        },
+        alerts: ["No completed workouts logged in this window yet."],
+        joints: [],
+        muscles: [],
+      });
+    }
     if (url.includes("/api/v1/mastery/skill-tree")) {
       return jsonResponse({
         movement_family: "push",
@@ -269,6 +287,24 @@ describe("App shell and Home flow", () => {
       if (url.includes("/api/v1/equipment-profiles")) {
       return jsonResponse({ items: [], total: 0 });
     }
+    if (url.includes("/api/v1/recovery/weekly")) {
+      return jsonResponse({
+        window_days: 7,
+        window_start: "2026-12-24T12:00:00Z",
+        window_end: "2026-12-31T12:00:00Z",
+        summary: {
+          sessions_count: 0,
+          total_sets: 0,
+          active_muscles: 0,
+          active_joints: 0,
+          caution_joints: 0,
+          caution_muscles: 0,
+        },
+        alerts: ["No completed workouts logged in this window yet."],
+        joints: [],
+        muscles: [],
+      });
+    }
     if (url.includes("/api/v1/mastery/skill-tree")) {
       return jsonResponse({
         movement_family: "push",
@@ -347,6 +383,24 @@ describe("App shell and Home flow", () => {
       }
       if (url.includes("/api/v1/equipment-profiles")) {
       return jsonResponse({ items: [], total: 0 });
+    }
+    if (url.includes("/api/v1/recovery/weekly")) {
+      return jsonResponse({
+        window_days: 7,
+        window_start: "2026-12-24T12:00:00Z",
+        window_end: "2026-12-31T12:00:00Z",
+        summary: {
+          sessions_count: 0,
+          total_sets: 0,
+          active_muscles: 0,
+          active_joints: 0,
+          caution_joints: 0,
+          caution_muscles: 0,
+        },
+        alerts: ["No completed workouts logged in this window yet."],
+        joints: [],
+        muscles: [],
+      });
     }
     if (url.includes("/api/v1/mastery/skill-tree")) {
       return jsonResponse({
@@ -481,6 +535,24 @@ describe("App shell and Home flow", () => {
       }
       if (url.includes("/api/v1/equipment-profiles")) {
       return jsonResponse({ items: [], total: 0 });
+    }
+    if (url.includes("/api/v1/recovery/weekly")) {
+      return jsonResponse({
+        window_days: 7,
+        window_start: "2026-12-24T12:00:00Z",
+        window_end: "2026-12-31T12:00:00Z",
+        summary: {
+          sessions_count: 0,
+          total_sets: 0,
+          active_muscles: 0,
+          active_joints: 0,
+          caution_joints: 0,
+          caution_muscles: 0,
+        },
+        alerts: ["No completed workouts logged in this window yet."],
+        joints: [],
+        muscles: [],
+      });
     }
     if (url.includes("/api/v1/mastery/skill-tree")) {
       return jsonResponse({
@@ -656,6 +728,24 @@ describe("App shell and Home flow", () => {
       if (url.includes("/api/v1/equipment-profiles")) {
       return jsonResponse({ items: [], total: 0 });
     }
+    if (url.includes("/api/v1/recovery/weekly")) {
+      return jsonResponse({
+        window_days: 7,
+        window_start: "2026-12-24T12:00:00Z",
+        window_end: "2026-12-31T12:00:00Z",
+        summary: {
+          sessions_count: 0,
+          total_sets: 0,
+          active_muscles: 0,
+          active_joints: 0,
+          caution_joints: 0,
+          caution_muscles: 0,
+        },
+        alerts: ["No completed workouts logged in this window yet."],
+        joints: [],
+        muscles: [],
+      });
+    }
     if (url.includes("/api/v1/mastery/skill-tree")) {
       return jsonResponse({
         movement_family: "push",
@@ -735,6 +825,24 @@ describe("App shell and Home flow", () => {
       }
       if (url.includes("/api/v1/equipment-profiles")) {
       return jsonResponse({ items: [], total: 0 });
+    }
+    if (url.includes("/api/v1/recovery/weekly")) {
+      return jsonResponse({
+        window_days: 7,
+        window_start: "2026-12-24T12:00:00Z",
+        window_end: "2026-12-31T12:00:00Z",
+        summary: {
+          sessions_count: 0,
+          total_sets: 0,
+          active_muscles: 0,
+          active_joints: 0,
+          caution_joints: 0,
+          caution_muscles: 0,
+        },
+        alerts: ["No completed workouts logged in this window yet."],
+        joints: [],
+        muscles: [],
+      });
     }
     if (url.includes("/api/v1/mastery/skill-tree")) {
       return jsonResponse({
