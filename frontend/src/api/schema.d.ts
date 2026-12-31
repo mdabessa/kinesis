@@ -24,6 +24,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/equipment-profiles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Equipment Profiles Endpoint
+         * @description List saved equipment profiles for the current user.
+         */
+        get: operations["list_equipment_profiles_endpoint_api_v1_equipment_profiles_get"];
+        put?: never;
+        /**
+         * Create Equipment Profile Endpoint
+         * @description Create a new equipment profile.
+         */
+        post: operations["create_equipment_profile_endpoint_api_v1_equipment_profiles_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/equipment-profiles/{profile_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Equipment Profile Endpoint
+         * @description Fetch a single equipment profile by ID.
+         */
+        get: operations["get_equipment_profile_endpoint_api_v1_equipment_profiles__profile_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete Equipment Profile Endpoint
+         * @description Delete an equipment profile.
+         */
+        delete: operations["delete_equipment_profile_endpoint_api_v1_equipment_profiles__profile_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Update Equipment Profile Endpoint
+         * @description Partially update an equipment profile.
+         */
+        patch: operations["update_equipment_profile_endpoint_api_v1_equipment_profiles__profile_id__patch"];
+        trace?: never;
+    };
     "/api/v1/exercises": {
         parameters: {
             query?: never;
@@ -924,6 +976,62 @@ export interface components {
             session_count: number;
         };
         /**
+         * EquipmentProfileCreate
+         * @description Payload to create a new equipment profile.
+         */
+        EquipmentProfileCreate: {
+            /** Name */
+            name: string;
+            /** Equipment */
+            equipment?: string[];
+            /**
+             * Is Default
+             * @default false
+             */
+            is_default: boolean;
+        };
+        /**
+         * EquipmentProfileListResponse
+         * @description List wrapper for equipment profiles.
+         */
+        EquipmentProfileListResponse: {
+            /** Items */
+            items: components["schemas"]["EquipmentProfileRead"][];
+            /** Total */
+            total: number;
+        };
+        /**
+         * EquipmentProfileRead
+         * @description Serialized equipment profile.
+         */
+        EquipmentProfileRead: {
+            /** Id */
+            id: number;
+            /** Name */
+            name: string;
+            /** Equipment */
+            equipment: string[];
+            /** Is Default */
+            is_default: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /**
+         * EquipmentProfileUpdate
+         * @description Partial update payload for an existing equipment profile.
+         */
+        EquipmentProfileUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Equipment */
+            equipment?: string[] | null;
+            /** Is Default */
+            is_default?: boolean | null;
+        };
+        /**
          * ExerciseCreate
          * @description Payload to create a user-custom exercise.
          */
@@ -1476,6 +1584,8 @@ export interface components {
             section_counts: {
                 [key: string]: number;
             };
+            /** Required Equipment */
+            required_equipment?: string[];
             /**
              * Created At
              * Format: date-time
@@ -1510,6 +1620,8 @@ export interface components {
             section_counts: {
                 [key: string]: number;
             };
+            /** Required Equipment */
+            required_equipment?: string[];
             /**
              * Created At
              * Format: date-time
@@ -1890,12 +2002,161 @@ export interface operations {
             };
         };
     };
+    list_equipment_profiles_endpoint_api_v1_equipment_profiles_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipmentProfileListResponse"];
+                };
+            };
+        };
+    };
+    create_equipment_profile_endpoint_api_v1_equipment_profiles_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EquipmentProfileCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipmentProfileRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_equipment_profile_endpoint_api_v1_equipment_profiles__profile_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                profile_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipmentProfileRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_equipment_profile_endpoint_api_v1_equipment_profiles__profile_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                profile_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_equipment_profile_endpoint_api_v1_equipment_profiles__profile_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                profile_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EquipmentProfileUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EquipmentProfileRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_exercises_endpoint_api_v1_exercises_get: {
         parameters: {
             query?: {
                 q?: string | null;
                 movement_family?: string | null;
                 equipment?: string | null;
+                equipment_profile_id?: number | null;
                 origin?: components["schemas"]["ExerciseOrigin"] | null;
                 measurement_type?: components["schemas"]["MeasurementType"] | null;
                 min_difficulty?: number | null;
@@ -2223,6 +2484,7 @@ export interface operations {
             query?: {
                 include_archived?: boolean;
                 weekday?: number | null;
+                equipment_profile_id?: number | null;
             };
             header?: never;
             path?: never;

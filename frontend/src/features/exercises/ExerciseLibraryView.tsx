@@ -1,18 +1,29 @@
 import { useMemo, useState } from "react";
-import type { ExerciseOrigin, ExerciseRead, ExerciseSummary } from "../../api/client";
+import type {
+  EquipmentProfileRead,
+  ExerciseOrigin,
+  ExerciseRead,
+  ExerciseSummary,
+} from "../../api/client";
 import { CloseIcon, ExercisesIcon, PlusIcon, SearchIcon } from "../../components/Icons";
 import { Button, Card, EmptyState, ExerciseRow } from "../../components/ui";
+import { exerciseFitsProfile } from "../../utils/equipmentFilter";
 import {
   matchesExerciseQuery,
   MOVEMENT_FAMILIES,
   QUICK_EQUIPMENT_FILTERS,
 } from "../../utils/exerciseLabels";
+import { EquipmentProfileBar } from "../equipment/EquipmentProfileBar";
 import { CustomExerciseSheet } from "./CustomExerciseSheet";
 
 export interface ExerciseLibraryViewProps {
   exercises: readonly ExerciseSummary[];
   loading: boolean;
   error: string | null;
+  equipmentProfiles?: readonly EquipmentProfileRead[];
+  activeProfileId?: number | null;
+  onSelectProfile?: (id: number | null) => void;
+  onManageProfiles?: () => void;
   onRetry: () => void;
   onSelectExercise: (id: number) => void;
   onExerciseCreated: (created: ExerciseRead) => void;
@@ -22,6 +33,10 @@ export function ExerciseLibraryView({
   exercises,
   loading,
   error,
+  equipmentProfiles = [],
+  activeProfileId = null,
+  onSelectProfile,
+  onManageProfiles,
   onRetry,
   onSelectExercise,
   onExerciseCreated,
@@ -32,14 +47,23 @@ export function ExerciseLibraryView({
   const [selectedOrigin, setSelectedOrigin] = useState<ExerciseOrigin | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
 
+  const activeProfile = useMemo(
+    () => equipmentProfiles.find((p) => p.id === activeProfileId) ?? null,
+    [equipmentProfiles, activeProfileId],
+  );
+
   const hasActiveFilters =
     query.trim().length > 0 ||
     selectedFamily !== "all" ||
     selectedEquipment !== null ||
-    selectedOrigin !== null;
+    selectedOrigin !== null ||
+    activeProfile !== null;
 
   const filteredExercises = useMemo(() => {
     return exercises.filter((ex) => {
+      if (!exerciseFitsProfile(ex, activeProfile)) {
+        return false;
+      }
       if (selectedFamily !== "all" && ex.movement_family !== selectedFamily) {
         return false;
       }
@@ -51,13 +75,14 @@ export function ExerciseLibraryView({
       }
       return matchesExerciseQuery(ex, query);
     });
-  }, [exercises, query, selectedFamily, selectedEquipment, selectedOrigin]);
+  }, [exercises, activeProfile, query, selectedFamily, selectedEquipment, selectedOrigin]);
 
   const clearFilters = () => {
     setQuery("");
     setSelectedFamily("all");
     setSelectedEquipment(null);
     setSelectedOrigin(null);
+    onSelectProfile?.(null);
   };
 
   return (
@@ -87,6 +112,15 @@ export function ExerciseLibraryView({
           New Custom
         </Button>
       </header>
+
+      {onManageProfiles && (
+        <EquipmentProfileBar
+          profiles={equipmentProfiles}
+          activeProfileId={activeProfileId}
+          onSelectProfile={(id) => onSelectProfile?.(id)}
+          onManageProfiles={onManageProfiles}
+        />
+      )}
 
       <div className="relative mb-gutter-sm">
         <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-dark-on-surface-variant" />

@@ -17,6 +17,7 @@ from app.schemas.routine import (
     routine_to_read,
     routine_to_summary,
 )
+from app.services import equipment as equipment_service
 from app.services import routines as routine_service
 
 router = APIRouter(prefix="/routines", tags=["routines"])
@@ -31,11 +32,19 @@ def list_routines_endpoint(
     user: CurrentUser,
     include_archived: bool = False,
     weekday: int | None = Query(default=None, ge=0, le=6),
+    equipment_profile_id: int | None = None,
 ) -> RoutineListResponse:
     """List workout routines owned by the current user."""
-    items = routine_service.list_routines(
-        db, user, include_archived=include_archived, weekday=weekday
-    )
+    try:
+        items = routine_service.list_routines(
+            db,
+            user,
+            include_archived=include_archived,
+            weekday=weekday,
+            equipment_profile_id=equipment_profile_id,
+        )
+    except equipment_service.EquipmentProfileNotFoundError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     return RoutineListResponse(
         items=[routine_to_summary(r) for r in items],
         total=len(items),

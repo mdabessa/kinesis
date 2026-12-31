@@ -2,6 +2,10 @@ import createClient, { type Client } from "openapi-fetch";
 import type { components, paths } from "./schema";
 
 export type HealthResponse = components["schemas"]["HealthResponse"];
+export type EquipmentProfileRead = components["schemas"]["EquipmentProfileRead"];
+export type EquipmentProfileCreate = components["schemas"]["EquipmentProfileCreate"];
+export type EquipmentProfileUpdate = components["schemas"]["EquipmentProfileUpdate"];
+export type EquipmentProfileListResponse = components["schemas"]["EquipmentProfileListResponse"];
 export type RoutineListResponse = components["schemas"]["RoutineListResponse"];
 export type RoutineSummary = components["schemas"]["RoutineSummary"];
 export type RoutineRead = components["schemas"]["RoutineRead"];
@@ -86,8 +90,77 @@ export async function fetchHealth(
   );
 }
 
+export async function fetchEquipmentProfiles(
+  client: Client<paths> = createApiClient(),
+): Promise<EquipmentProfileListResponse> {
+  const result = await client.GET("/api/v1/equipment-profiles");
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new ApiError(
+    `Failed to load equipment profiles: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
+}
+
+export async function createEquipmentProfile(
+  body: EquipmentProfileCreate,
+  client: Client<paths> = createApiClient(),
+): Promise<EquipmentProfileRead> {
+  const result = await client.POST("/api/v1/equipment-profiles", { body });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new ApiError(
+    `Failed to create equipment profile: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
+}
+
+export async function updateEquipmentProfile(
+  profileId: number,
+  body: EquipmentProfileUpdate,
+  client: Client<paths> = createApiClient(),
+): Promise<EquipmentProfileRead> {
+  const result = await client.PATCH("/api/v1/equipment-profiles/{profile_id}", {
+    params: { path: { profile_id: profileId } },
+    body,
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new ApiError(
+    `Failed to update equipment profile: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
+}
+
+export async function deleteEquipmentProfile(
+  profileId: number,
+  client: Client<paths> = createApiClient(),
+): Promise<void> {
+  const result = await client.DELETE("/api/v1/equipment-profiles/{profile_id}", {
+    params: { path: { profile_id: profileId } },
+  });
+  if (result.response.ok) {
+    return;
+  }
+  const errPayload: unknown = result.error;
+  throw new ApiError(
+    `Failed to delete equipment profile: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
+}
+
 export async function fetchRoutines(
-  params: { include_archived?: boolean; weekday?: number | null } = {},
+  params: {
+    include_archived?: boolean;
+    weekday?: number | null;
+    equipment_profile_id?: number | null;
+  } = {},
   client: Client<paths> = createApiClient(),
 ): Promise<RoutineListResponse> {
   const result = await client.GET("/api/v1/routines", {
@@ -465,6 +538,7 @@ export async function fetchExercises(
     q?: string | null;
     movement_family?: string | null;
     equipment?: string | null;
+    equipment_profile_id?: number | null;
     origin?: ExerciseOrigin | null;
     measurement_type?: MeasurementType | null;
     min_difficulty?: number | null;

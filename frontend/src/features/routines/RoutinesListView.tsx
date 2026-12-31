@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import type { RoutineSummary } from "../../api/client";
+import type { EquipmentProfileRead, RoutineSummary } from "../../api/client";
 import {
   ArchiveIcon,
   CopyIcon,
@@ -9,8 +9,11 @@ import {
   RoutinesIcon,
 } from "../../components/Icons";
 import { Button, Card, Chip, EmptyState } from "../../components/ui";
+import { routineFitsProfile } from "../../utils/equipmentFilter";
+import { formatEquipment } from "../../utils/exerciseLabels";
 import { formatWeekdays } from "../../utils/format";
 import { WEEKDAY_OPTIONS } from "../../utils/routineFormat";
+import { EquipmentProfileBar } from "../equipment/EquipmentProfileBar";
 
 export interface RoutinesListViewProps {
   routines: readonly RoutineSummary[];
@@ -18,6 +21,10 @@ export interface RoutinesListViewProps {
   loading: boolean;
   error: string | null;
   startingRoutineId: number | null;
+  equipmentProfiles?: readonly EquipmentProfileRead[];
+  activeProfileId?: number | null;
+  onSelectProfile?: (id: number | null) => void;
+  onManageProfiles?: () => void;
   onToggleIncludeArchived: (next: boolean) => void;
   onRetry: () => void;
   onCreateNew: () => void;
@@ -33,6 +40,10 @@ export function RoutinesListView({
   loading,
   error,
   startingRoutineId,
+  equipmentProfiles = [],
+  activeProfileId = null,
+  onSelectProfile,
+  onManageProfiles,
   onToggleIncludeArchived,
   onRetry,
   onCreateNew,
@@ -44,15 +55,23 @@ export function RoutinesListView({
   const [selectedWeekday, setSelectedWeekday] = useState<number | null>(null);
   const [busyId, setBusyId] = useState<number | null>(null);
 
+  const activeProfile = useMemo(
+    () => equipmentProfiles.find((p) => p.id === activeProfileId) ?? null,
+    [equipmentProfiles, activeProfileId],
+  );
+
   const visibleRoutines = useMemo(() => {
     return routines.filter((routine) => {
       if (!includeArchived && routine.is_archived) return false;
       if (selectedWeekday !== null && !routine.scheduled_weekdays.includes(selectedWeekday)) {
         return false;
       }
+      if (!routineFitsProfile(routine, activeProfile)) {
+        return false;
+      }
       return true;
     });
-  }, [routines, includeArchived, selectedWeekday]);
+  }, [routines, includeArchived, selectedWeekday, activeProfile]);
 
   const runAction = async (id: number, fn: () => Promise<void>) => {
     setBusyId(id);
@@ -83,6 +102,15 @@ export function RoutinesListView({
           New Routine
         </Button>
       </header>
+
+      {onManageProfiles && (
+        <EquipmentProfileBar
+          profiles={equipmentProfiles}
+          activeProfileId={activeProfileId}
+          onSelectProfile={(id) => onSelectProfile?.(id)}
+          onManageProfiles={onManageProfiles}
+        />
+      )}
 
       <div
         aria-label="Weekday and archive filters"
@@ -160,14 +188,34 @@ export function RoutinesListView({
       ) : visibleRoutines.length === 0 ? (
         <EmptyState
           icon={<RoutinesIcon className="h-5 w-5" />}
-          title={selectedWeekday !== null ? "No routines on this day" : "No routines yet"}
+          title={
+            activeProfile !== null
+              ? `No routines match ${activeProfile.name}`
+              : selectedWeekday !== null
+                ? "No routines on this day"
+                : "No routines yet"
+          }
           description={
-            selectedWeekday !== null
-              ? "Select another weekday or create a routine scheduled for this day."
-              : "Build a structured warm-up, main, and cooldown routine to reuse every week."
+            activeProfile !== null
+              ? "Try switching to All gear or adding equipment to your active profile."
+              : selectedWeekday !== null
+                ? "Select another weekday or create a routine scheduled for this day."
+                : "Build a structured warm-up, main, and cooldown routine to reuse every week."
           }
           action={
-            selectedWeekday !== null ? (
+            activeProfile !== null ? (
+              <Button
+                variant="secondary"
+                size="md"
+                fullWidth
+                onClick={() => {
+                  setSelectedWeekday(null);
+                  onSelectProfile?.(null);
+                }}
+              >
+                Show all equipment
+              </Button>
+            ) : selectedWeekday !== null ? (
               <Button
                 variant="secondary"
                 size="md"
@@ -217,6 +265,15 @@ export function RoutinesListView({
                   <div className="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
                     Warm-up {warmupCount} · Main {mainCount} · Cooldown {cooldownCount}
                   </div>
+                  {(routine.required_equipment ?? []).length > 0 && (
+                    <div className="flex flex-wrap gap-1 pt-0.5">
+                      {(routine.required_equipment ?? []).map((eq) => (
+                        <Chip key={eq} variant="default">
+                          {formatEquipment(eq)}
+                        </Chip>
+                      ))}
+                    </div>
+                  )}
                 </button>
 
                 <div className="flex items-center justify-between gap-gutter-sm border-t border-dark-outline-variant/60 pt-gutter-sm">

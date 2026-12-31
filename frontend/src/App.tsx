@@ -4,12 +4,14 @@ import {
   createSession,
   duplicateRoutine,
   fetchAllExercises,
+  fetchEquipmentProfiles,
   fetchHealth,
   fetchRoutine,
   fetchRoutines,
   fetchSession,
   fetchSessions,
   updateRoutine,
+  type EquipmentProfileRead,
   type ExerciseRead,
   type ExerciseSummary,
   type HealthResponse,
@@ -20,6 +22,7 @@ import {
 } from "./api/client";
 import { AppShell } from "./components/ui";
 import { DataManagementView } from "./features/data/DataManagementView";
+import { EquipmentProfilesSheet } from "./features/equipment/EquipmentProfilesSheet";
 import { ExerciseDetailView } from "./features/exercises/ExerciseDetailView";
 import { ExerciseLibraryView } from "./features/exercises/ExerciseLibraryView";
 import { HistoryView } from "./features/history/HistoryView";
@@ -89,6 +92,7 @@ function toRoutineSummary(detail: RoutineRead): RoutineSummary {
     is_archived: detail.is_archived,
     exercise_count: detail.exercise_count,
     section_counts: detail.section_counts,
+    required_equipment: detail.required_equipment ?? [],
     created_at: detail.created_at,
     updated_at: detail.updated_at,
   };
@@ -102,6 +106,13 @@ function upsertRoutine(list: RoutineSummary[], summary: RoutineSummary): Routine
   const exists = list.some((r) => r.id === summary.id);
   const next = exists ? list.map((r) => (r.id === summary.id ? summary : r)) : [...list, summary];
   return next.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function sortProfiles(items: EquipmentProfileRead[]): EquipmentProfileRead[] {
+  return [...items].sort((a, b) => {
+    if (a.is_default !== b.is_default) return a.is_default ? -1 : 1;
+    return a.name.localeCompare(b.name);
+  });
 }
 
 export interface AppProps {
@@ -163,6 +174,11 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
   const [exercisesLoading, setExercisesLoading] = useState(false);
   const [exercisesError, setExercisesError] = useState<string | null>(null);
 
+  const [equipmentProfiles, setEquipmentProfiles] = useState<EquipmentProfileRead[]>([]);
+  const [activeProfileId, setActiveProfileId] = useState<number | null>(null);
+  const [profilesSheetOpen, setProfilesSheetOpen] = useState(false);
+  const profileInitializedRef = useRef(false);
+
   const persistDraft = useCallback(
     async (draft: ActiveSessionDraft) => {
       const { session: _s, ...meta } = draft;
@@ -179,16 +195,25 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
       setLoading(true);
       setError(null);
       try {
-        const [healthRes, routinesRes, completedRes, activeRes] = await Promise.all([
+        const [healthRes, routinesRes, completedRes, activeRes, profilesRes] = await Promise.all([
           fetchHealth(),
           fetchRoutines({ include_archived: withArchived }),
           fetchSessions({ status: "completed", limit: 30 }),
           fetchSessions({ status: "active", limit: 1 }),
+          fetchEquipmentProfiles().catch(() => ({ items: [] as EquipmentProfileRead[], total: 0 })),
         ]);
         setHealth(healthRes);
         setRoutines(routinesRes.items);
         setCompletedSessions(completedRes.items);
         setCompletedSessionsTotal(completedRes.total);
+        setEquipmentProfiles(sortProfiles(profilesRes.items));
+        if (!profileInitializedRef.current) {
+          profileInitializedRef.current = true;
+          const defaultProfile = profilesRes.items.find((p) => p.is_default);
+          if (defaultProfile) {
+            setActiveProfileId(defaultProfile.id);
+          }
+        }
 
         const currentMeta = activeDraftMetaRef.current;
         const hasLocalOrDirtyDraft =
@@ -566,6 +591,21 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
     [navigate],
   );
 
+  const handleProfileSaved = useCallback((saved: EquipmentProfileRead) => {
+    setEquipmentProfiles((prev) => {
+      const normalized = saved.is_default
+        ? prev.map((p) => (p.id === saved.id ? saved : { ...p, is_default: false }))
+        : prev.map((p) => (p.id === saved.id ? saved : p));
+      const exists = prev.some((p) => p.id === saved.id);
+      return sortProfiles(exists ? normalized : [...normalized, saved]);
+    });
+  }, []);
+
+  const handleProfileDeleted = useCallback((deletedId: number) => {
+    setEquipmentProfiles((prev) => prev.filter((p) => p.id !== deletedId));
+    setActiveProfileId((prev) => (prev === deletedId ? null : prev));
+  }, []);
+
   const elapsedSeconds = activeSession
     ? computeSessionElapsedSeconds(
         activeSession.started_at,
@@ -735,6 +775,10 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
           loading={loading}
           error={error}
           startingRoutineId={startingRoutineId}
+          equipmentProfiles={equipmentProfiles}
+          activeProfileId={activeProfileId}
+          onSelectProfile={setActiveProfileId}
+          onManageProfiles={() => setProfilesSheetOpen(true)}
           onToggleIncludeArchived={handleToggleIncludeArchived}
           onRetry={() => void loadRoutinesOnly(includeArchivedRoutines)}
           onCreateNew={navigateToNewRoutine}
@@ -768,6 +812,10 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
           exercises={exercises}
           loading={exercisesLoading}
           error={exercisesError}
+          equipmentProfiles={equipmentProfiles}
+          activeProfileId={activeProfileId}
+          onSelectProfile={setActiveProfileId}
+          onManageProfiles={() => setProfilesSheetOpen(true)}
           onRetry={() => void loadExercises()}
           onSelectExercise={navigateToExercise}
           onExerciseCreated={handleExerciseCreated}
@@ -826,6 +874,16 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
           onOpenHistory={() => navigate("history")}
         />
       )}
+
+      <EquipmentProfilesSheet
+        open={profilesSheetOpen}
+        profiles={equipmentProfiles}
+        activeProfileId={activeProfileId}
+        onClose={() => setProfilesSheetOpen(false)}
+        onSelectProfile={setActiveProfileId}
+        onProfileSaved={handleProfileSaved}
+        onProfileDeleted={handleProfileDeleted}
+      />
     </AppShell>
   );
 }

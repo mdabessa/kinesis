@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field, field_validator
 from app.models.enums import WorkoutSection
 from app.models.routine import Routine, RoutineExercise
 from app.schemas.exercise import ExerciseSummary, exercise_to_summary
+from app.services.equipment import routine_required_equipment
 
 SECTION_ORDER: dict[str, int] = {
     WorkoutSection.WARMUP.value: 0,
@@ -129,6 +130,7 @@ class RoutineSummary(BaseModel):
     is_archived: bool
     exercise_count: int
     section_counts: dict[str, int]
+    required_equipment: list[str] = Field(default_factory=list)
     created_at: datetime
     updated_at: datetime
 
@@ -171,6 +173,7 @@ def routine_to_summary(routine: Routine) -> RoutineSummary:
         is_archived=routine.is_archived,
         exercise_count=len(routine.exercises),
         section_counts=_section_counts(routine.exercises),
+        required_equipment=routine_required_equipment(routine),
         created_at=routine.created_at,
         updated_at=routine.updated_at,
     )
@@ -187,6 +190,7 @@ def routine_to_read(routine: Routine) -> RoutineRead:
         is_archived=routine.is_archived,
         exercise_count=len(ordered),
         section_counts=_section_counts(ordered),
+        required_equipment=routine_required_equipment(routine),
         created_at=routine.created_at,
         updated_at=routine.updated_at,
         exercises=[

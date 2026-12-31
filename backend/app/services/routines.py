@@ -8,6 +8,7 @@ from app.models.exercise import Exercise
 from app.models.routine import Routine, RoutineExercise
 from app.models.user import User
 from app.schemas.routine import RoutineCreate, RoutineExerciseInput, RoutineUpdate
+from app.services import equipment as equipment_service
 
 
 class RoutineNotFoundError(LookupError):
@@ -76,11 +77,12 @@ def list_routines(
     *,
     include_archived: bool = False,
     weekday: int | None = None,
+    equipment_profile_id: int | None = None,
 ) -> list[Routine]:
-    """List routines belonging to the user with optional archive and weekday filters."""
+    """List routines belonging to the user with optional archive, weekday, and profile filters."""
     stmt = (
         select(Routine)
-        .options(selectinload(Routine.exercises))
+        .options(selectinload(Routine.exercises).selectinload(RoutineExercise.exercise))
         .where(Routine.user_id == user.id)
     )
     if not include_archived:
@@ -89,6 +91,11 @@ def list_routines(
     rows = list(db.scalars(stmt).all())
     if weekday is not None:
         rows = [r for r in rows if weekday in r.scheduled_weekdays_json]
+
+    if equipment_profile_id is not None:
+        profile = equipment_service.get_equipment_profile(db, user, equipment_profile_id)
+        available = equipment_service.normalize_equipment_set(profile.equipment_json)
+        rows = [r for r in rows if equipment_service.routine_matches_equipment(r, available)]
 
     rows.sort(key=lambda r: (r.is_archived, r.name.casefold()))
     return rows
