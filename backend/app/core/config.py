@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     debug: bool = False
     database_url: str = "sqlite:///./data/kinesis.db"
     api_v1_prefix: str = "/api/v1"
+    static_dir: str | None = None
     log_level: str = "INFO"
 
 

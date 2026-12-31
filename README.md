@@ -14,4 +14,20 @@ A personal-first calisthenics & bodyweight workout tracker inspired by Calistree
 - **Frontend:** TypeScript, React, Vite PWA, Tailwind CSS, `vitest`, OpenAPI-generated TS types (`openapi-typescript`)
 - **Deployment:** Single multi-stage Docker container (1 Uvicorn worker serving static PWA + `/api/v1/*`) + `cloudflared` tunnel & Cloudflare Access
 
-> **Status:** Repository initialized with governance, architecture, and backlog docs (`T-001`). No application code has been written yet.
+## Local Development & Docker
+
+```bash
+# Start FastAPI backend + Vite PWA dev server together
+./scripts/dev.sh
+
+# Run full verification suite (pytest + coverage, ruff, mypy, tsc, vitest, build)
+./scripts/test-all.sh
+
+# Regenerate TypeScript API types from FastAPI OpenAPI schema
+cd frontend && npm run gen:api
+
+# Run single-container production-like image locally on http://localhost:8000
+docker compose up --build
+```
+
+> **Status:** M0 bootstrap complete (`T-001`–`T-005`). Ready for M1 domain models, seed catalog, and Calistree importer.

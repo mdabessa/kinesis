@@ -1,0 +1,33 @@
+# Git & docs
+.git/
+docs/
+
+# Backend dev & artifacts
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/.ruff_cache/
+backend/htmlcov/
+backend/.coverage
+backend/data/
+backend/tests/
+
+# Frontend dev & artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+
+# Databases, secrets, personal exports
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.env
+.env.*
+data/private/
+calistree-sessions-export.json
+*export*.json

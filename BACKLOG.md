@@ -14,7 +14,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
   - *Acceptance:* Tests run and pass with coverage output; health endpoint responds `200 OK`; dev dependencies pinned.
 - [x] **T-004** Bootstrap React + TypeScript + Vite PWA frontend (Tailwind tokens from `DESIGN_SYSTEM.md`, `vitest`, OpenAPI typegen script).
   - *Acceptance:* Production build succeeds; sample component test passes in `vitest`; `openapi-typescript` script configured.
-- [ ] **T-005** Add multi-stage `Dockerfile`, `docker-compose.yml` (local dev), and helper scripts (`scripts/`).
+- [x] **T-005** Add multi-stage `Dockerfile`, `docker-compose.yml` (local dev), and helper scripts (`scripts/`).
   - *Acceptance:* Single container serves both built PWA assets and `/api/v1/health` locally on one port.
 
 ## M1 — Backend Core, Seed Catalog & Calistree Importer

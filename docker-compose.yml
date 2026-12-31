@@ -1,0 +1,15 @@
+services:
+  kinesis:
+    build: .
+    ports:
+      - "${KINESIS_PORT:-8000}:8000"
+    environment:
+      KINESIS_ENV: development
+      KINESIS_DATABASE_URL: sqlite:////data/kinesis.db
+      KINESIS_STATIC_DIR: /app/static
+    volumes:
+      - kinesis_data:/data
+    restart: unless-stopped
+
+volumes:
+  kinesis_data:
