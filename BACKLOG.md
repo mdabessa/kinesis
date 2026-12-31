@@ -36,7 +36,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
 
 ## M2 — MVP PWA Frontend
 
-- [ ] **T-013** Build app shell, bottom navigation, theme tokens, shared UI primitives, and PWA manifest/service worker.
+- [x] **T-013** Build app shell, bottom navigation, theme tokens, shared UI primitives, and PWA manifest/service worker.
   - *Acceptance:* Matches `docs/DESIGN_SYSTEM.md`; installable PWA; app shell loads offline.
 - [ ] **T-014** Build Exercise Library & Exercise Detail views (search, filters, form cues, progression/regression links, media slot + non-publishable personal reference link, custom exercise creation).
   - *Acceptance:* Fast filtering; displays UTF-8 names/aliases and `imported_placeholder` badge when applicable.

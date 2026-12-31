@@ -1,73 +1,243 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
+import { toBackendWeekday } from "./utils/format";
+
+function jsonResponse(payload: unknown, status = 200): Response {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
+function makeRoutine(overrides: Partial<Record<string, unknown>> = {}) {
+  const today = toBackendWeekday(new Date());
+  return {
+    id: 1,
+    name: "Upper Pull & Dips",
+    description: "",
+    scheduled_weekdays: [today],
+    is_archived: false,
+    exercise_count: 5,
+    section_counts: { warmup: 1, main: 3, cooldown: 1 },
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+    exercises: [],
+    ...overrides,
+  };
+}
+
+function makeSessionSummary(overrides: Partial<Record<string, unknown>> = {}) {
+  return {
+    id: 10,
+    routine_id: 1,
+    name: "Push & Skills",
+    started_at: new Date().toISOString(),
+    ended_at: new Date().toISOString(),
+    paused_duration_seconds: 0,
+    active_duration_seconds: 3240,
+    notes: "",
+    exercise_count: 4,
+    total_sets: 12,
+    completed_sets: 12,
+    is_completed: true,
+    ...overrides,
+  };
+}
+
+function mockDashboardFetch(options: {
+  routines?: unknown[];
+  completed?: unknown[];
+  active?: unknown[];
+  createdSession?: unknown;
+  failHealth?: boolean;
+}) {
+  return vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+    const url = typeof input === "string" ? input : input instanceof Request ? input.url : String(input);
+    const method = init?.method ?? (input instanceof Request ? input.method : "GET");
+
+    if (url.includes("/api/v1/health")) {
+      if (options.failHealth) {
+        throw new Error("Network down");
+      }
+      return jsonResponse({
+        status: "ok",
+        app: "Kinesis",
+        version: "0.1.0",
+        database: "ok",
+      });
+    }
+    if (url.includes("/api/v1/routines")) {
+      return jsonResponse({ items: options.routines ?? [], total: (options.routines ?? []).length });
+    }
+    if (url.includes("/api/v1/sessions") && method === "POST") {
+      return jsonResponse(
+        options.createdSession ??
+          makeSessionSummary({
+            id: 99,
+            name: "Upper Pull & Dips",
+            ended_at: null,
+            active_duration_seconds: null,
+            is_completed: false,
+            exercises: [],
+          }),
+        201,
+      );
+    }
+    if (url.includes("/api/v1/sessions") && url.includes("status=active")) {
+      return jsonResponse({
+        items: options.active ?? [],
+        total: (options.active ?? []).length,
+        limit: 1,
+        offset: 0,
+      });
+    }
+    if (url.includes("/api/v1/sessions")) {
+      return jsonResponse({
+        items: options.completed ?? [],
+        total: (options.completed ?? []).length,
+        limit: 30,
+        offset: 0,
+      });
+    }
+    return jsonResponse({}, 404);
+  });
+}
+
+beforeEach(() => {
+  window.history.replaceState({}, "", "/");
+});
 
 afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("App bootstrap", () => {
-  it("renders Kinesis header and healthy API status", async () => {
-    vi.spyOn(globalThis, "fetch").mockResolvedValue(
-      new Response(
-        JSON.stringify({
-          status: "ok",
-          app: "Kinesis",
-          version: "0.1.0",
-          database: "ok",
-        }),
-        {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        },
-      ),
-    );
+describe("App shell and Home flow", () => {
+  it("renders Home summary with routine, weekly metrics, last session, and API footer", async () => {
+    mockDashboardFetch({
+      routines: [makeRoutine()],
+      completed: [makeSessionSummary()],
+      active: [],
+    });
 
     render(<App />);
 
     expect(screen.getByRole("heading", { name: "Kinesis" })).toBeInTheDocument();
     await waitFor(() => {
-      expect(screen.getByText("v0.1.0")).toBeInTheDocument();
+      expect(screen.getByText("Upper Pull & Dips")).toBeInTheDocument();
     });
-    expect(screen.getAllByText("ok")).toHaveLength(2);
-    expect(
-      screen.getByRole("button", { name: "Refresh Status" }),
-    ).toHaveClass("min-h-12");
+
+    expect(screen.getByText("5 exercises")).toBeInTheDocument();
+    expect(screen.getByLabelText("Weekly workout summary")).toHaveTextContent("1");
+    expect(screen.getByLabelText("Weekly workout summary")).toHaveTextContent("12");
+    expect(screen.getByLabelText("Weekly workout summary")).toHaveTextContent("54m");
+    expect(screen.getByText("Push & Skills")).toBeInTheDocument();
+    expect(screen.getByText("API ok · v0.1.0")).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Primary navigation" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Resume / })).not.toBeInTheDocument();
   });
 
-  it("renders offline state and retries when health endpoint fails", async () => {
-    const fetchMock = vi
-      .spyOn(globalThis, "fetch")
-      .mockRejectedValueOnce(new Error("Network down"))
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            status: "ok",
-            app: "Kinesis",
-            version: "0.1.0",
-            database: "ok",
-          }),
-          {
-            status: 200,
-            headers: { "Content-Type": "application/json" },
-          },
-        ),
-      );
+  it("docks ActiveSessionMiniBar, expands to focused player without bottom nav, and minimizes back to last tab", async () => {
+    const activeStartedAt = new Date(Date.now() - 125_000).toISOString();
+    mockDashboardFetch({
+      routines: [makeRoutine()],
+      completed: [],
+      active: [
+        makeSessionSummary({
+          id: 42,
+          routine_id: 2,
+          name: "Park Pull Day",
+          started_at: activeStartedAt,
+          ended_at: null,
+          active_duration_seconds: null,
+          is_completed: false,
+          completed_sets: 3,
+          total_sets: 9,
+        }),
+      ],
+    });
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "Resume Park Pull Day" })).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Routines" }));
+    expect(screen.getByRole("heading", { name: "Routines" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Resume Park Pull Day" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Resume Park Pull Day" }));
+    expect(screen.getByRole("heading", { name: "Park Pull Day" })).toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "Primary navigation" })).not.toBeInTheDocument();
+    expect(screen.getByText("3/9")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Minimize workout player" }));
+    expect(screen.getByRole("heading", { name: "Routines" })).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Primary navigation" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Resume Park Pull Day" })).toBeInTheDocument();
+  });
+
+  it("starts a session from Today's Routine card and opens focused workout shell", async () => {
+    const fetchMock = mockDashboardFetch({
+      routines: [makeRoutine()],
+      completed: [],
+      active: [],
+    });
+
+    render(<App />);
+
+    const startBtn = await screen.findByRole("button", { name: "Start Session" });
+    expect(startBtn).toHaveClass("min-h-12");
+    fireEvent.click(startBtn);
+
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: "Upper Pull & Dips" })).toBeInTheDocument();
+      expect(screen.queryByRole("navigation", { name: "Primary navigation" })).not.toBeInTheDocument();
+    });
+
+    const postCall = fetchMock.mock.calls.find(
+      ([input, init]) =>
+        String(input instanceof Request ? input.url : input).includes("/api/v1/sessions") &&
+        (init?.method ?? (input instanceof Request ? input.method : "GET")) === "POST",
+    );
+    expect(postCall).toBeDefined();
+  });
+
+  it("navigates across History and Data / Import placeholders and recovers from API error", async () => {
+    let fail = true;
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = typeof input === "string" ? input : input instanceof Request ? input.url : String(input);
+      if (url.includes("/api/v1/health")) {
+        if (fail) throw new Error("Network down");
+        return jsonResponse({ status: "ok", app: "Kinesis", version: "0.1.0", database: "ok" });
+      }
+      if (url.includes("/api/v1/routines")) {
+        return jsonResponse({ items: [], total: 0 });
+      }
+      return jsonResponse({ items: [], total: 0, limit: 30, offset: 0 });
+    });
 
     render(<App />);
 
     await waitFor(() => {
       expect(screen.getByRole("alert")).toHaveTextContent("Network down");
     });
-    expect(screen.getByText("offline")).toBeInTheDocument();
 
-    const retryBtn = screen.getByRole("button", { name: "Retry Connection" });
-    expect(retryBtn).toHaveClass("min-h-12");
-    fireEvent.click(retryBtn);
-
+    fail = false;
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
     await waitFor(() => {
-      expect(screen.getByText("v0.1.0")).toBeInTheDocument();
+      expect(screen.getByText("No routines yet")).toBeInTheDocument();
+      expect(screen.getByText("API ok · v0.1.0")).toBeInTheDocument();
     });
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    fireEvent.click(screen.getByRole("button", { name: "History" }));
+    expect(screen.getByRole("heading", { name: "History" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Data / Import" }));
+    expect(screen.getByRole("heading", { name: "Data & Import" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Back to History" }));
+    expect(screen.getByRole("heading", { name: "History" })).toBeInTheDocument();
   });
 });

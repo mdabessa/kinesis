@@ -1,0 +1,163 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import {
+  ActiveSessionMiniBar,
+  AppShell,
+  BottomNav,
+  BottomSheet,
+  Button,
+  Chip,
+  MetricStrip,
+} from "./index";
+
+describe("UI primitives", () => {
+  it("renders Button variants with thumb-safe touch targets", () => {
+    const onClick = vi.fn();
+    render(
+      <>
+        <Button variant="primary" size="lg" onClick={onClick}>
+          Start Session
+        </Button>
+        <Button variant="icon" size="md" aria-label="Close">
+          ×
+        </Button>
+      </>,
+    );
+
+    const primary = screen.getByRole("button", { name: "Start Session" });
+    expect(primary).toHaveClass("min-h-12", "bg-dark-primary", "text-dark-on-primary");
+    fireEvent.click(primary);
+    expect(onClick).toHaveBeenCalledTimes(1);
+
+    const icon = screen.getByRole("button", { name: "Close" });
+    expect(icon).toHaveClass("min-h-11", "min-w-11");
+  });
+
+  it("renders Chip semantic variants including PR gold and placeholder", () => {
+    render(
+      <>
+        <Chip variant="pr" uppercase>
+          PR
+        </Chip>
+        <Chip variant="placeholder">imported_placeholder</Chip>
+      </>,
+    );
+
+    expect(screen.getByText("PR")).toHaveClass("bg-pr-gold", "text-on-pr-gold", "uppercase");
+    expect(screen.getByText("imported_placeholder")).toHaveClass("bg-dark-tertiary-container");
+  });
+
+  it("renders MetricStrip with tabular-nums values", () => {
+    render(
+      <MetricStrip
+        ariaLabel="Stats"
+        items={[
+          { label: "Sessions", value: 3, tone: "primary" },
+          { label: "Sets", value: 48 },
+          { label: "Time", value: "2h 15m", tone: "secondary" },
+        ]}
+      />,
+    );
+
+    expect(screen.getByLabelText("Stats")).toBeInTheDocument();
+    expect(screen.getByText("48")).toHaveClass("font-mono", "tabular-nums");
+    expect(screen.getByText("2h 15m")).toHaveClass("text-dark-secondary");
+  });
+
+  it("renders BottomNav with 4 tabs and active aria-current", () => {
+    const onSelectTab = vi.fn();
+    render(<BottomNav activeTab="routines" onSelectTab={onSelectTab} />);
+
+    const routinesBtn = screen.getByRole("button", { name: "Routines" });
+    const exercisesBtn = screen.getByRole("button", { name: "Exercises" });
+    expect(routinesBtn).toHaveAttribute("aria-current", "page");
+    expect(routinesBtn).toHaveClass("min-h-12");
+    expect(exercisesBtn).not.toHaveAttribute("aria-current");
+
+    fireEvent.click(exercisesBtn);
+    expect(onSelectTab).toHaveBeenCalledWith("exercises");
+  });
+
+  it("renders ActiveSessionMiniBar with elapsed time, rest pill, and expand action", () => {
+    const onExpand = vi.fn();
+    render(
+      <ActiveSessionMiniBar
+        sessionTitle="Push & Skills"
+        currentExercise="Archer Pushup"
+        elapsedSeconds={2052}
+        restRemainingSeconds={105}
+        onExpand={onExpand}
+      />,
+    );
+
+    const bar = screen.getByRole("button", { name: "Resume Push & Skills" });
+    expect(bar).toHaveClass("min-h-12", "bg-dark-surface-container-high");
+    expect(bar).toHaveTextContent("Push & Skills");
+    expect(bar).toHaveTextContent("Archer Pushup");
+    expect(bar).toHaveTextContent("34:12");
+    expect(bar).toHaveTextContent("01:45");
+
+    fireEvent.click(bar);
+    expect(onExpand).toHaveBeenCalledTimes(1);
+  });
+
+  it("opens and closes BottomSheet via close button, backdrop, and Escape", () => {
+    const onClose = vi.fn();
+    const { rerender } = render(
+      <BottomSheet open={false} onClose={onClose} title="Swap progression">
+        <p>Sheet content</p>
+      </BottomSheet>,
+    );
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    rerender(
+      <BottomSheet open onClose={onClose} title="Swap progression">
+        <p>Sheet content</p>
+      </BottomSheet>,
+    );
+
+    const dialog = screen.getByRole("dialog", { name: "Swap progression" });
+    expect(dialog).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(onClose).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole("button", { name: "Close Swap progression" }));
+    expect(onClose).toHaveBeenCalledTimes(2);
+
+    fireEvent.click(dialog);
+    expect(onClose).toHaveBeenCalledTimes(3);
+  });
+
+  it("shows offline pill and adjusts bottom scroll clearance when mini-bar is mounted", () => {
+    const { container, rerender } = render(
+      <AppShell activeTab="home" onSelectTab={vi.fn()} isOnline={false}>
+        <p>Content</p>
+      </AppShell>,
+    );
+
+    expect(screen.getByRole("status")).toHaveTextContent("Offline · Drafts safe");
+    const wrapperWithoutMini = container.querySelector(".pb-20");
+    expect(wrapperWithoutMini).toBeInTheDocument();
+
+    rerender(
+      <AppShell
+        activeTab="home"
+        onSelectTab={vi.fn()}
+        isOnline
+        activeSession={{
+          sessionTitle: "Upper Pull",
+          elapsedSeconds: 120,
+          onExpand: vi.fn(),
+        }}
+      >
+        <p>Content</p>
+      </AppShell>,
+    );
+
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    const wrapperWithMini = container.querySelector(".pb-36");
+    expect(wrapperWithMini).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Resume Upper Pull" })).toBeInTheDocument();
+  });
+});

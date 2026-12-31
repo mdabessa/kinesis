@@ -26,6 +26,26 @@ export default defineConfig({
           },
         ],
       },
+      workbox: {
+        navigateFallback: "/index.html",
+        navigateFallbackDenylist: [/^\/api\//],
+        runtimeCaching: [
+          {
+            urlPattern: /^\/api\/v1\/(exercises|routines)/,
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "kinesis-api-cache",
+              expiration: {
+                maxEntries: 50,
+                maxAgeSeconds: 60 * 60 * 24,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
+        ],
+      },
     }),
   ],
   server: {
