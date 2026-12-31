@@ -232,6 +232,206 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Sessions Endpoint
+         * @description List workout sessions for the current user.
+         */
+        get: operations["list_sessions_endpoint_api_v1_sessions_get"];
+        put?: never;
+        /**
+         * Create Session Endpoint
+         * @description Start a new session from a routine template or ad-hoc.
+         */
+        post: operations["create_session_endpoint_api_v1_sessions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sessions/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Session Endpoint
+         * @description Retrieve a single workout session with ordered exercises and sets.
+         */
+        get: operations["get_session_endpoint_api_v1_sessions__session_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete Session Endpoint
+         * @description Delete a workout session and all nested exercises/sets.
+         */
+        delete: operations["delete_session_endpoint_api_v1_sessions__session_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Update Session Endpoint
+         * @description Update session metadata such as notes, pause duration, or timestamps.
+         */
+        patch: operations["update_session_endpoint_api_v1_sessions__session_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/sessions/{session_id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Complete Session Endpoint
+         * @description Mark a session as completed.
+         */
+        post: operations["complete_session_endpoint_api_v1_sessions__session_id__complete_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sessions/{session_id}/exercises": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add Session Exercise Endpoint
+         * @description Add an exercise (e.g., extra ad-hoc movement) to a session.
+         */
+        post: operations["add_session_exercise_endpoint_api_v1_sessions__session_id__exercises_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sessions/{session_id}/exercises/{session_exercise_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Session Exercise Endpoint
+         * @description Remove an exercise from a session.
+         */
+        delete: operations["delete_session_exercise_endpoint_api_v1_sessions__session_id__exercises__session_exercise_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Update Session Exercise Endpoint
+         * @description Update a session exercise (supports mid-workout progression swap).
+         */
+        patch: operations["update_session_exercise_endpoint_api_v1_sessions__session_id__exercises__session_exercise_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/sessions/{session_id}/exercises/{session_exercise_id}/sets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add Session Set Endpoint
+         * @description Append a set to a session exercise.
+         */
+        post: operations["add_session_set_endpoint_api_v1_sessions__session_id__exercises__session_exercise_id__sets_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sessions/{session_id}/exercises/{session_exercise_id}/sets/{set_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Session Set Endpoint
+         * @description Delete a logged set.
+         */
+        delete: operations["delete_session_set_endpoint_api_v1_sessions__session_id__exercises__session_exercise_id__sets__set_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Update Session Set Endpoint
+         * @description Update a logged set.
+         */
+        patch: operations["update_session_set_endpoint_api_v1_sessions__session_id__exercises__session_exercise_id__sets__set_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/exercises/{exercise_id}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Exercise History Endpoint
+         * @description Retrieve per-exercise history and best non-skipped metrics.
+         */
+        get: operations["get_exercise_history_endpoint_api_v1_exercises__exercise_id__history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exercises/{exercise_id}/last-performed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Exercise Last Performed Endpoint
+         * @description Retrieve the most recent performed sets for an exercise.
+         */
+        get: operations["get_exercise_last_performed_endpoint_api_v1_exercises__exercise_id__last_performed_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -277,6 +477,48 @@ export interface components {
             } | null;
             /** Media */
             media?: components["schemas"]["ExerciseMediaCreate"][];
+        };
+        /**
+         * ExerciseHistoryEntry
+         * @description One historical session occurrence for a specific exercise.
+         */
+        ExerciseHistoryEntry: {
+            /** Session Id */
+            session_id: number;
+            /** Session Name */
+            session_name: string;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Ended At */
+            ended_at: string | null;
+            /** Session Exercise Id */
+            session_exercise_id: number;
+            /** Notes */
+            notes: string;
+            /** Sets */
+            sets: components["schemas"]["SessionSetRead"][];
+        };
+        /**
+         * ExerciseHistoryResponse
+         * @description Paginated per-exercise history along with personal best highlights.
+         */
+        ExerciseHistoryResponse: {
+            /** Exercise Id */
+            exercise_id: number;
+            exercise: components["schemas"]["ExerciseSummary"];
+            /** Entries */
+            entries: components["schemas"]["ExerciseHistoryEntry"][];
+            /** Total */
+            total: number;
+            /** Best Reps */
+            best_reps: number | null;
+            /** Best Duration Seconds */
+            best_duration_seconds: number | null;
+            /** Best Weight Kg */
+            best_weight_kg: number | null;
         };
         /**
          * ExerciseListResponse
@@ -524,6 +766,15 @@ export interface components {
             database: "ok" | "error";
         };
         /**
+         * LastPerformedResponse
+         * @description Most recent performed sets for an exercise (for active workout cues).
+         */
+        LastPerformedResponse: {
+            /** Exercise Id */
+            exercise_id: number;
+            entry: components["schemas"]["ExerciseHistoryEntry"] | null;
+        };
+        /**
          * MeasurementType
          * @description How an exercise set is primarily measured.
          * @enum {string}
@@ -717,6 +968,315 @@ export interface components {
             is_archived?: boolean | null;
             /** Exercises */
             exercises?: components["schemas"]["RoutineExerciseInput"][] | null;
+        };
+        /**
+         * SessionCompleteRequest
+         * @description Optional overrides when marking a session completed.
+         */
+        SessionCompleteRequest: {
+            /** Ended At */
+            ended_at?: string | null;
+            /** Paused Duration Seconds */
+            paused_duration_seconds?: number | null;
+            /** Notes */
+            notes?: string | null;
+        };
+        /**
+         * SessionCreate
+         * @description Payload to start an active session or record a completed/synced session.
+         */
+        SessionCreate: {
+            /** Routine Id */
+            routine_id?: number | null;
+            /** Name */
+            name?: string | null;
+            /** Started At */
+            started_at?: string | null;
+            /** Ended At */
+            ended_at?: string | null;
+            /**
+             * Paused Duration Seconds
+             * @default 0
+             */
+            paused_duration_seconds: number;
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+            /** External Source */
+            external_source?: string | null;
+            /** External Id */
+            external_id?: string | null;
+            /**
+             * Prefill Sets
+             * @default false
+             */
+            prefill_sets: boolean;
+            /** Exercises */
+            exercises?: components["schemas"]["SessionExerciseCreate"][] | null;
+        };
+        /**
+         * SessionExerciseCreate
+         * @description Payload to add an exercise entry (planned or ad-hoc extra) to a session.
+         */
+        SessionExerciseCreate: {
+            /** Exercise Id */
+            exercise_id: number;
+            /** Routine Exercise Id */
+            routine_exercise_id?: number | null;
+            /** @default main */
+            section: components["schemas"]["WorkoutSection"];
+            /** Sort Order */
+            sort_order?: number | null;
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+            /** Sets */
+            sets?: components["schemas"]["SessionSetCreate"][];
+        };
+        /**
+         * SessionExerciseRead
+         * @description Serialized exercise performed in a session along with its sets.
+         */
+        SessionExerciseRead: {
+            /** Id */
+            id: number;
+            /** Exercise Id */
+            exercise_id: number;
+            exercise: components["schemas"]["ExerciseSummary"];
+            /** Routine Exercise Id */
+            routine_exercise_id: number | null;
+            section: components["schemas"]["WorkoutSection"];
+            /** Sort Order */
+            sort_order: number;
+            /** Notes */
+            notes: string;
+            /** Sets */
+            sets: components["schemas"]["SessionSetRead"][];
+        };
+        /**
+         * SessionExerciseUpdate
+         * @description Partial update payload for a session exercise (supports mid-workout progression swap).
+         */
+        SessionExerciseUpdate: {
+            /** Exercise Id */
+            exercise_id?: number | null;
+            section?: components["schemas"]["WorkoutSection"] | null;
+            /** Sort Order */
+            sort_order?: number | null;
+            /** Notes */
+            notes?: string | null;
+        };
+        /**
+         * SessionListResponse
+         * @description Paginated list of workout sessions.
+         */
+        SessionListResponse: {
+            /** Items */
+            items: components["schemas"]["SessionSummary"][];
+            /** Total */
+            total: number;
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+        };
+        /**
+         * SessionRead
+         * @description Full workout session detail including ordered exercises and sets.
+         */
+        SessionRead: {
+            /** Id */
+            id: number;
+            /** Routine Id */
+            routine_id: number | null;
+            /** Name */
+            name: string;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Ended At */
+            ended_at: string | null;
+            /** Paused Duration Seconds */
+            paused_duration_seconds: number;
+            /** Active Duration Seconds */
+            active_duration_seconds: number | null;
+            /** Notes */
+            notes: string;
+            /** Exercise Count */
+            exercise_count: number;
+            /** Total Sets */
+            total_sets: number;
+            /** Completed Sets */
+            completed_sets: number;
+            /** Is Completed */
+            is_completed: boolean;
+            /** Exercises */
+            exercises: components["schemas"]["SessionExerciseRead"][];
+        };
+        /**
+         * SessionSetCreate
+         * @description Payload to record a single set within a session exercise.
+         */
+        SessionSetCreate: {
+            /** Set Order */
+            set_order?: number | null;
+            /** Reps */
+            reps?: number | null;
+            /** Reps Other Side */
+            reps_other_side?: number | null;
+            /** Duration Seconds */
+            duration_seconds?: number | null;
+            /** Duration Other Side */
+            duration_other_side?: number | null;
+            /** Weight Kg */
+            weight_kg?: number | null;
+            /** Weight Other Side */
+            weight_other_side?: number | null;
+            /** Length M */
+            length_m?: number | null;
+            /** Band Assistance */
+            band_assistance?: string | null;
+            /** Tempo */
+            tempo?: string | null;
+            /** Rpe */
+            rpe?: number | null;
+            /**
+             * Is Eccentric
+             * @default false
+             */
+            is_eccentric: boolean;
+            /**
+             * Is Skipped
+             * @default false
+             */
+            is_skipped: boolean;
+            /** Completed At */
+            completed_at?: string | null;
+        };
+        /**
+         * SessionSetRead
+         * @description Serialized workout set row.
+         */
+        SessionSetRead: {
+            /** Id */
+            id: number;
+            /** Set Order */
+            set_order: number;
+            /** Reps */
+            reps: number | null;
+            /** Reps Other Side */
+            reps_other_side: number | null;
+            /** Duration Seconds */
+            duration_seconds: number | null;
+            /** Duration Other Side */
+            duration_other_side: number | null;
+            /** Weight Kg */
+            weight_kg: number | null;
+            /** Weight Other Side */
+            weight_other_side: number | null;
+            /** Length M */
+            length_m: number | null;
+            /** Band Assistance */
+            band_assistance: string | null;
+            /** Tempo */
+            tempo: string | null;
+            /** Rpe */
+            rpe: number | null;
+            /** Is Eccentric */
+            is_eccentric: boolean;
+            /** Is Skipped */
+            is_skipped: boolean;
+            /** Completed At */
+            completed_at: string | null;
+        };
+        /**
+         * SessionSetUpdate
+         * @description Partial update payload for a logged set.
+         */
+        SessionSetUpdate: {
+            /** Set Order */
+            set_order?: number | null;
+            /** Reps */
+            reps?: number | null;
+            /** Reps Other Side */
+            reps_other_side?: number | null;
+            /** Duration Seconds */
+            duration_seconds?: number | null;
+            /** Duration Other Side */
+            duration_other_side?: number | null;
+            /** Weight Kg */
+            weight_kg?: number | null;
+            /** Weight Other Side */
+            weight_other_side?: number | null;
+            /** Length M */
+            length_m?: number | null;
+            /** Band Assistance */
+            band_assistance?: string | null;
+            /** Tempo */
+            tempo?: string | null;
+            /** Rpe */
+            rpe?: number | null;
+            /** Is Eccentric */
+            is_eccentric?: boolean | null;
+            /** Is Skipped */
+            is_skipped?: boolean | null;
+            /** Completed At */
+            completed_at?: string | null;
+        };
+        /**
+         * SessionSummary
+         * @description Compact workout session summary for history lists.
+         */
+        SessionSummary: {
+            /** Id */
+            id: number;
+            /** Routine Id */
+            routine_id: number | null;
+            /** Name */
+            name: string;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Ended At */
+            ended_at: string | null;
+            /** Paused Duration Seconds */
+            paused_duration_seconds: number;
+            /** Active Duration Seconds */
+            active_duration_seconds: number | null;
+            /** Notes */
+            notes: string;
+            /** Exercise Count */
+            exercise_count: number;
+            /** Total Sets */
+            total_sets: number;
+            /** Completed Sets */
+            completed_sets: number;
+            /** Is Completed */
+            is_completed: boolean;
+        };
+        /**
+         * SessionUpdate
+         * @description Partial update payload for session metadata.
+         */
+        SessionUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Started At */
+            started_at?: string | null;
+            /** Ended At */
+            ended_at?: string | null;
+            /** Paused Duration Seconds */
+            paused_duration_seconds?: number | null;
+            /** Notes */
+            notes?: string | null;
         };
         /** ValidationError */
         ValidationError: {
@@ -1272,6 +1832,477 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RoutineRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_sessions_endpoint_api_v1_sessions_get: {
+        parameters: {
+            query?: {
+                routine_id?: number | null;
+                status?: ("active" | "completed") | null;
+                date_from?: string | null;
+                date_to?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_session_endpoint_api_v1_sessions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SessionCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_session_endpoint_api_v1_sessions__session_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_session_endpoint_api_v1_sessions__session_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_session_endpoint_api_v1_sessions__session_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SessionUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    complete_session_endpoint_api_v1_sessions__session_id__complete_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SessionCompleteRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_session_exercise_endpoint_api_v1_sessions__session_id__exercises_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SessionExerciseCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionExerciseRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_session_exercise_endpoint_api_v1_sessions__session_id__exercises__session_exercise_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+                session_exercise_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_session_exercise_endpoint_api_v1_sessions__session_id__exercises__session_exercise_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+                session_exercise_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SessionExerciseUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionExerciseRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_session_set_endpoint_api_v1_sessions__session_id__exercises__session_exercise_id__sets_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+                session_exercise_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SessionSetCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionSetRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_session_set_endpoint_api_v1_sessions__session_id__exercises__session_exercise_id__sets__set_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+                session_exercise_id: number;
+                set_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_session_set_endpoint_api_v1_sessions__session_id__exercises__session_exercise_id__sets__set_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                session_id: number;
+                session_exercise_id: number;
+                set_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SessionSetUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessionSetRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_exercise_history_endpoint_api_v1_exercises__exercise_id__history_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                exercise_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExerciseHistoryResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_exercise_last_performed_endpoint_api_v1_exercises__exercise_id__last_performed_get: {
+        parameters: {
+            query?: {
+                exclude_session_id?: number | null;
+            };
+            header?: never;
+            path: {
+                exercise_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LastPerformedResponse"];
                 };
             };
             /** @description Validation Error */

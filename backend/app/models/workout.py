@@ -16,6 +16,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 from app.models.enums import WorkoutSection
+from app.models.exercise import Exercise
 
 
 def _utcnow() -> datetime:
@@ -81,6 +82,7 @@ class SessionExercise(Base):
     notes: Mapped[str] = mapped_column(Text, default="", nullable=False)
 
     session: Mapped[WorkoutSession] = relationship(back_populates="exercises")
+    exercise: Mapped[Exercise] = relationship()
     sets: Mapped[list["SessionSet"]] = relationship(
         back_populates="session_exercise",
         cascade="all, delete-orphan",

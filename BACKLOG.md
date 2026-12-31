@@ -27,7 +27,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
   - *Acceptance:* Full CRUD + filter tests pass (`>= 85%` coverage); relations endpoint returns ordered regressions/progressions/variations.
 - [x] **T-009** Implement Routines API (CRUD, archive, ordered sections `warmup`/`main`/`cooldown`, weekday schedule, targets for reps/seconds/minutes/weight/rest).
   - *Acceptance:* Tests cover ordering, section updates, validation, and non-destructive editing relative to past sessions.
-- [ ] **T-010** Implement Sessions & History API (start from routine or ad-hoc, log/update/delete sets & extra exercises, pause duration, complete session, history listing, per-exercise history & last-performed lookup).
+- [x] **T-010** Implement Sessions & History API (start from routine or ad-hoc, log/update/delete sets & extra exercises, pause duration, complete session, history listing, per-exercise history & last-performed lookup).
   - *Acceptance:* Supports unilateral L/R, holds, duration, weight, length, band assistance, tempo, RPE, eccentric, and skipped sets; modifying a session never mutates its routine template.
 - [ ] **T-011** Implement Calistree JSON Importer (CLI + API endpoint).
   - *Acceptance:* Dry-run preview with unmapped warnings; skips empty `recordedSets: []` by default; maps `repsOS`/`timeOS`/`weightOS`, `length`, `isEccentric`, `isSkipped`; alias/normalization map (e.g., `Weighted pullup` → `Pullup` keeping weight); creates `imported_placeholder` for unmapped UTF-8 names; idempotent on `(user_id, external_source, external_id)`; tested with small synthetic fixtures only.
