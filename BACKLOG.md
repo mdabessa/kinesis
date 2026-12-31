@@ -12,7 +12,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
   - *Acceptance:* Color tokens (dark-mode default, outdoor high contrast), typography, spacing, `>= 48px` touch-target rules, core primitives, and key screen flows (Library, Routine Builder, Active Workout Player, History) documented.
 - [x] **T-003** Bootstrap Python FastAPI backend (`pyproject.toml`, SQLAlchemy 2, Alembic, `/api/v1/health`, `pytest` + `pytest-cov`, `ruff`/`mypy`).
   - *Acceptance:* Tests run and pass with coverage output; health endpoint responds `200 OK`; dev dependencies pinned.
-- [ ] **T-004** Bootstrap React + TypeScript + Vite PWA frontend (Tailwind tokens from `DESIGN_SYSTEM.md`, `vitest`, OpenAPI typegen script).
+- [x] **T-004** Bootstrap React + TypeScript + Vite PWA frontend (Tailwind tokens from `DESIGN_SYSTEM.md`, `vitest`, OpenAPI typegen script).
   - *Acceptance:* Production build succeeds; sample component test passes in `vitest`; `openapi-typescript` script configured.
 - [ ] **T-005** Add multi-stage `Dockerfile`, `docker-compose.yml` (local dev), and helper scripts (`scripts/`).
   - *Acceptance:* Single container serves both built PWA assets and `/api/v1/health` locally on one port.
