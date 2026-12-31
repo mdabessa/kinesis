@@ -173,7 +173,8 @@ Reuse these shared primitives across all screens in `frontend/src/components/` r
 
 | Primitive | Purpose & Required States |
 | :--- | :--- |
-| **`AppShell` / `BottomNav`** | Single-column `max-w-md` centered shell (`bg-surface`), optional sticky header, optional offline status banner, and fixed 4-tab bottom nav (`Home`, `Routines`, `Exercises`, `History`; `min-h-11`/`min-h-12` each, solid `surface-container-low` surface, top `1px` border). |
+| **`AppShell` / `BottomNav`** | Single-column `max-w-md` centered shell (`bg-surface`), optional sticky header, optional offline status banner, optional docked `ActiveSessionMiniBar` (when a session is active), and fixed 4-tab bottom nav (`Home`, `Routines`, `Exercises`, `History`; `min-h-11`/`min-h-12` each, solid `surface-container-low` surface, top `1px` border). Add extra bottom scroll padding whenever `ActiveSessionMiniBar` is mounted so the last card clears both bars. |
+| **`ActiveSessionMiniBar`** | Slim sticky bar (`min-h-12` / `48px`, solid `surface-container-high`, Electric Cyan live dot + accent border, no backdrop blur) docked directly above `BottomNav` across all 4 top-level tabs whenever a workout session is active. Displays live indicator dot, session title + current exercise (`Push & Skills · Archer Pushup`), wall-clock elapsed time (`34:12`), live rest countdown pill (`01:45`), and an expand chevron (`expand_less`) to reopen the focused player. |
 | **`Button`** | Variants: `primary` (Electric Cyan, `#00363E` ink), `secondary` (`surface-container-high` + `outline-variant`), `ghost`, `destructive` (`error`), `icon` (`>= 44–48px`). Tactile `90ms` active scale/tint feedback. |
 | **`Chip` / `FilterPill`** | Full pill (`rounded-full`) for movement-family/equipment filters, weekday tags (`Mon`, `Thu`), measurement badges (`Reps`, `Hold`, `L/R`), and modifier chips (`+Weight`, `+6 kg`, `Band`, `Ecc`, `Skipped`). Active state uses `primary-container` / `primary` border. |
 | **`SectionHeader`** | Uppercase compact section label (`WARM-UP`, `MAIN`, `COOLDOWN`) with optional item count or action button; consistent `16px` top spacing. |
@@ -189,7 +190,7 @@ Reuse these shared primitives across all screens in `frontend/src/components/` r
 
 ## 5. Key Screen Flows & Wireframe Specs
 
-All 5 primary screens share the persistent 4-tab bottom navigation bar (`Home` · `Routines` · `Exercises` · `History`) and adhere to compact `390×844` mobile-first ergonomics (centered on desktop/tablet viewports).
+The 4 top-level tabs (`Home` · `Routines` · `Exercises` · `History`) share the persistent bottom navigation bar and show `ActiveSessionMiniBar` docked directly above it whenever a session is active. `Active Workout Player` opens as a focused full-screen view (no bottom nav) and minimizes back into the mini-bar via its top-left chevron. All screens adhere to compact `390×844` mobile-first ergonomics (centered on desktop/tablet viewports).
 
 ### 5.1 Home — Main Summary (`Home` tab — default landing screen)
 - **Header:** Brand title `Kinesis`, current week badge, and compact 7-day consistency dots (`M T W T F S S` showing completed days).
@@ -197,9 +198,11 @@ All 5 primary screens share the persistent 4-tab bottom navigation bar (`Home` �
 - **Weekly Summary (`MetricStrip`):** Compact 3-metric overview (`3` Sessions · `48` Sets · `2h 15m` Time, `tabular-nums`).
 - **Active Skills / Key Progressions:** Compact summary list showing top movements in progress (`Tuck Planche · 15s hold`, `Archer Pushup · 3×11 L/R`, `Weighted Chinup · 3×10 · +6 kg`).
 - **Last Session Card:** Compact recap of the most recent completed workout (`Push & Skills · Yesterday · 54m · 1 PR`) linking to session detail in History.
+- **Active Session State:** When a session is running in the background, `ActiveSessionMiniBar` docks above the 4-tab bottom nav (with bottom scroll clearance).
 
-### 5.2 Active Workout Player (launched from `Home` / `Routines`)
-- **Header:** Session title (`Push & Skills`), live wall-clock elapsed time (`34:12`, `mono-md`), pause toggle, offline draft indicator, and `Finish` action.
+### 5.2 Active Workout Player (Focused Full-Screen View — launched from `Home` / `Routines` / `ActiveSessionMiniBar`)
+- **Navigation Pattern:** No bottom navigation bar (reclaims ~64px of vertical space for sets, rest timer, and `Add extra exercise`). Top-left **minimize chevron** (`expand_more`, `>= 44×44px`) collapses the player back into `ActiveSessionMiniBar` without ending or pausing the session.
+- **Header:** Minimize chevron, session title (`Push & Skills`), live wall-clock elapsed time (`34:12`, `mono-md`), pause toggle, offline draft indicator, and `Finish` action.
 - **Focus Card (`MAIN`):** Section badge (`MAIN`), current exercise name (`Archer Pushup`), `Swap progression` trigger (opens bottom sheet with regressions/progressions for 1-tap mid-workout swap without mutating the routine), and `Last time: 3×11 L/R` cue.
 - **Set List:** Compact `SetRow` cards showing completed sets (Electric Cyan toggle check) vs. pending sets, unilateral `11 L` / `11 R` inputs, optional `+Weight` modifier chip, and tap-to-edit extras (band, tempo, RPE, eccentric, skip).
 - **Rest Timer Bar:** Sticky prominent countdown (`01:45`, `tabular-nums`) with `+15s` and `Skip` controls (`44px–48px`).
