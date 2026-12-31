@@ -7,6 +7,7 @@ A personal-first calisthenics & bodyweight workout tracker inspired by Calistree
 - [PLAN.md](./PLAN.md) — Architecture, data model, deployment strategy, Calistree importer spec, UX principles, and roadmap.
 - [BACKLOG.md](./BACKLOG.md) — Prioritized milestone & task checklist (`T-001`–`T-033`).
 - [AGENTS.md](./AGENTS.md) — Mandatory workflow rules for LLM agents (git flow, testing/coverage, UX consistency, resource discipline).
+- [deploy/README.md](./deploy/README.md) — Oracle Cloud VPS deployment runbook (`cloudflared`, Cloudflare Access, 1 GB swap, daily backups).
 
 ## Planned Stack
 
@@ -40,4 +41,4 @@ GitHub Actions ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)) runs a
 
 Images are always built in CI — **never** on the 500 MB RAM Oracle Cloud VPS.
 
-> **Status:** M0–M2 complete (`T-001`–`T-020`), production container tuned (`T-021`), and CI/GHCR pipeline added (`T-022`). Next: Oracle Cloud VPS deployment runbook (`T-023`).
+> **Status:** M0–M2 complete (`T-001`–`T-020`), container tuned (`T-021`), CI/GHCR pipeline added (`T-022`), and Oracle Cloud VPS runbook ready (`T-023`). Next: live VPS smoke test & Calistree import (`T-024`).

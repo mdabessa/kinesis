@@ -65,7 +65,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
   - *Acceptance:* Runs smoothly within ~70–120 MB RSS; DB persists across container restarts.
 - [x] **T-022** Add GitHub Actions CI workflow (run full backend + frontend tests, coverage report, build & push multi-arch/VPS-matching Docker image to GHCR).
   - *Acceptance:* Image builds in CI — never on the 500 MB VPS.
-- [ ] **T-023** Write Oracle Cloud VPS deployment runbook (`deploy/README.md`, `docker-compose.prod.yml`, `cloudflared` + Cloudflare Access setup, 1 GB swap & SQLite `.backup` cron script).
+- [x] **T-023** Write Oracle Cloud VPS deployment runbook (`deploy/README.md`, `docker-compose.prod.yml`, `cloudflared` + Cloudflare Access setup, 1 GB swap & SQLite `.backup` cron script).
   - *Acceptance:* Reproducible step-by-step setup with zero open inbound ports.
 - [ ] **T-024** Smoke-test live deployment on Oracle Cloud VPS behind Cloudflare Access and import real Calistree history.
   - *Acceptance:* PWA installs on phone, verifies edge auth, imports full personal history cleanly, and persists after restart.
