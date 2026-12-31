@@ -27,7 +27,7 @@
 | **M0** | Governance, UX Design System & Bootstrap | Repo rules (`AGENTS.md`), `docs/DESIGN_SYSTEM.md` (Mobbin patterns + Stitch Design canvas), FastAPI & React/Vite PWA skeletons, Docker dev setup. |
 | **M1** | Backend Core, Seed Catalog & Importer | Core SQLAlchemy schema & Alembic migration, curated ~100–130 exercise seed JSON with progression edges, REST APIs (exercises, routines, sessions/history), Calistree JSON importer (dry-run + placeholders + idempotent), full JSON backup/restore. |
 | **M2** | MVP PWA Frontend | App shell & PWA manifest/SW, Exercise Library & Detail, Routine Builder (sections + weekly schedule), Active Workout Player (1-tap logging, unilateral L/R, modifiers, quick progression swap, extra exercises), drift-safe Rest/Hold timers, `IndexedDB` draft & offline write queue, History & Progress charts, Data Management UI. |
-| **M3** | Containerization & Oracle Cloud Deploy | Production single-container image (1 Uvicorn worker, SQLite WAL volume), GitHub Actions CI build & GHCR push, Oracle Cloud VPS + `cloudflared` + Cloudflare Access runbook, 1 GB swap + backup cron, live smoke test & real Calistree import. |
+| **M3** | Containerization & AWS (Free Plan) Deploy | Production single-container image (1 Uvicorn worker, SQLite WAL volume), GitHub Actions CI multi-arch GHCR build, AWS EC2 Graviton (`t4g.micro`, Arm64) CLI provisioning + SSM Session Manager + `cloudflared` + Cloudflare Access runbook, 1 GB swap + backup cron (optional S3), live smoke test & real Calistree import. |
 | **M4** | Calistree Magic | Equipment profiles, mastery tracking & conservative rule-based auto-progression suggestions (tendon/joint-safe), interactive Skill Tree / Progression DAG, weekly muscle & joint volume/recovery view, imported placeholder merge workflow. |
 | **M5** | Publish-Ready Media & Public Web | Offline minimalist SVG/Lottie pose illustrations + public-domain static fallbacks, `publishable` media filter & attribution, multi-user auth (`Cf-Access-Authenticated-User-Email` or OAuth/OIDC) + PostgreSQL migration check, disclaimers & privacy policy. |
 
@@ -35,36 +35,40 @@
 
 ## 3. System Architecture & Infrastructure
 
-Designed for an **Oracle Cloud VPS with 500 MB RAM / 1 vCPU**:
+Designed for an **AWS Free Plan EC2 Graviton (`t4g.micro`, Arm64, 1 GB RAM / 2 vCPU)** host:
 
 ```text
 [Phone / Desktop Browser (PWA)]
        │  HTTPS (automatic, Cloudflare Edge)
        ▼
 [Cloudflare Access (Email / Google Auth)]
-       │  Zero open inbound ports on VPS
+       │  Zero open inbound ports on EC2 Security Group
        ▼
 [cloudflared Tunnel (~25 MB RAM)]
-       │  localhost
+       │  private Docker bridge network
        ▼
-[Single Docker Container (~70–120 MB RAM)]
+[Single Docker Container (~55 MB RAM)]
   ├── FastAPI + 1 Uvicorn worker
   │     ├── /api/v1/*  ──► SQLite (WAL mode) on persistent Docker volume
   │     └── /*         ──► Pre-built Vite React PWA static bundle
   └── Healthcheck: GET /api/v1/health
+
+Management: AWS SSM Session Manager (keyless, zero port 22)
+Backups:    Daily SQLite .backup + JSON export (+ optional S3 SSE-AES256)
 ```
 
 ### Stack Decisions
 - **Backend:** Python 3.12+, **FastAPI**, **SQLAlchemy 2**, **Alembic**, **SQLite (WAL mode)**, **`pytest` + `pytest-cov`**. Plays to the owner's Python proficiency and keeps migration to PostgreSQL clean later.
 - **Frontend:** **TypeScript**, **React**, **Vite PWA**, **Tailwind CSS**, **`vitest`**. API types generated automatically from FastAPI's OpenAPI schema via **`openapi-typescript`** to prevent frontend/backend drift.
-- **Deployment:** Single multi-stage `Dockerfile` serving static PWA assets and `/api/v1/*` from a single Uvicorn worker.
-- **Access Protection:** **Cloudflare Tunnel + Cloudflare Access** at the edge — zero open inbound ports on the Oracle Cloud firewall, free HTTPS, and no custom auth system needed in v1.
+- **Deployment:** Single multi-stage `Dockerfile` (multi-arch `linux/amd64,linux/arm64`) serving static PWA assets and `/api/v1/*` from a single Uvicorn worker on Amazon Linux 2023 (`t4g.micro`, `CpuCredits=standard`, IMDSv2 hop limit 2).
+- **Access Protection:** **Cloudflare Tunnel + Cloudflare Access** at the edge + **AWS SSM Session Manager** for ops — zero open inbound ports on the EC2 Security Group, free HTTPS, and no custom auth system needed in v1.
 
-### Hard Operational Constraints (500 MB RAM VPS)
-1. **Never build on the VPS:** Running `npm run build` / Vite or compiling Python wheels on 500 MB RAM risks OOM-killing the host. Always build images locally or in **GitHub Actions** (pushing to GHCR) and only `docker pull` + run on the VPS.
-2. **Add 1 GB swap** on the VPS as OOM safety headroom.
-3. **1 Uvicorn worker only** in production to stay comfortably inside 70–120 MB RAM.
-4. **Automated backups:** Periodic SQLite `.backup` snapshots plus schema-versioned JSON export downloads.
+### Hard Operational Constraints (Lean `t4g.micro` / AWS Free Plan)
+1. **Never build on the EC2 host:** Running `npm run build` / Vite or compiling Python wheels on `t4g.micro` burns burst CPU credits and risks OOM. Always build images locally or in **GitHub Actions** (pushing to GHCR) and only `docker pull` + run on EC2.
+2. **Enforce `CpuCredits=standard`:** Prevents silent T4g unlimited surplus CPU credit billing if anything spikes.
+3. **Add 1 GB swap** on the host as OOM safety headroom, and set an AWS Budget alert in `us-east-1`.
+4. **1 Uvicorn worker only** in production to stay comfortably inside ~55–80 MB RSS (total with `cloudflared`).
+5. **Automated backups:** Periodic SQLite `.backup` snapshots plus schema-versioned JSON export downloads (with optional encrypted S3 upload via IAM instance profile).
 
 ### Offline Strategy (v1)
 - Service worker caches the app shell and exercise catalog for fast offline startup at parks or gyms.
@@ -176,7 +180,7 @@ kinesis/
 
 | Risk | Mitigation |
 | :--- | :--- |
-| **500 MB VPS OOM crash** | Build images off-VPS (local/CI → GHCR), run 1 Uvicorn worker, add 1 GB swap, set container memory limits. |
+| **Unexpected AWS charges / OOM on `t4g.micro`** | Build images off-host (CI → GHCR), set `CpuCredits=standard`, run 1 Uvicorn worker, add 1 GB swap, avoid Elastic IPs/ALBs/NAT, and configure a monthly AWS Budget alert in `us-east-1`. |
 | **Losing real workout history** | Schema-versioned JSON export/import from M1, periodic SQLite `.backup` cron, idempotent importer, never mutate history destructively. |
 | **Public exposure of single-user API** | Put container behind Cloudflare Tunnel + Cloudflare Access with zero open inbound ports. |
 | **Tendon/joint overload from naive progressions** | Include warmup/cooldown sections, track joint stress tags, and require conservative multi-session mastery thresholds (with form/RPE) before suggesting level-ups. |

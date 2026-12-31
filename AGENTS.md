@@ -34,10 +34,10 @@ Every LLM agent and contributor working in this repository MUST follow these rul
   - Minimal typing during active sessions (prefer 1-tap `+`/`-` and pre-filled last-session values).
   - Rest/hold timers MUST use wall-clock timestamps (`Date.now()`), never naive tick counters.
 
-## 5. Architecture & Resource Discipline (500 MB RAM VPS)
+## 5. Architecture & Resource Discipline (Lean EC2 `t4g.micro`, AWS Free Plan)
 - Keep runtime footprint minimal: single Docker container, **1 Uvicorn worker**, **SQLite (WAL mode)**.
 - Do not add extra background services, databases, or heavy runtime dependencies without explicit user approval.
-- Never build Docker images or run `npm run build` on the Oracle Cloud VPS — builds run locally or in CI.
+- Never build Docker images or run `npm run build` on the AWS EC2 `t4g.micro` host — builds run locally or in CI.
 - Respect the **Variants vs. Modifiers** rule in `PLAN.md` §4 (biomechanical variations = separate `exercises`; weight/bands/tempo/RPE/equipment overrides = set/routine modifiers).
 - Tag all exercise media with `license`, `attribution`, and `publishable`.
 

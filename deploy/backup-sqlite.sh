@@ -2,7 +2,8 @@
 set -euo pipefail
 
 # Online WAL-safe SQLite snapshot + portable JSON export backup for Kinesis.
-# Designed for cron on the Oracle Cloud VPS (e.g., 0 3 * * *).
+# Designed for cron on the AWS EC2 t4g.micro host (e.g., 0 3 * * *).
+# Optionally uploads encrypted copies to S3 when S3_BACKUP_BUCKET is set (uses IAM instance profile).
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 COMPOSE_FILE="${COMPOSE_FILE:-${SCRIPT_DIR}/docker-compose.prod.yml}"
@@ -55,6 +56,19 @@ if command -v curl >/dev/null 2>&1; then
   fi
 else
   echo "==> curl not installed; skipped optional JSON export."
+fi
+
+if [ -n "${S3_BACKUP_BUCKET:-}" ]; then
+  if command -v aws >/dev/null 2>&1; then
+    S3_PREFIX="${S3_BACKUP_PREFIX:-backups}"
+    echo "==> Uploading backups to s3://${S3_BACKUP_BUCKET}/${S3_PREFIX}/"
+    aws s3 cp "${DB_OUT}" "s3://${S3_BACKUP_BUCKET}/${S3_PREFIX}/$(basename "${DB_OUT}")" --sse AES256
+    if [ -f "${JSON_OUT}" ]; then
+      aws s3 cp "${JSON_OUT}" "s3://${S3_BACKUP_BUCKET}/${S3_PREFIX}/$(basename "${JSON_OUT}")" --sse AES256
+    fi
+  else
+    echo "    WARNING: S3_BACKUP_BUCKET is set, but aws CLI is not installed." >&2
+  fi
 fi
 
 echo "==> Pruning backups older than ${RETENTION_DAYS} days in ${BACKUP_DIR}"

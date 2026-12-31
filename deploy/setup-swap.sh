@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Provision idempotent swap space + conservative swappiness for a 500 MB RAM VPS.
+# Provision idempotent swap space + conservative swappiness for a low-RAM host (e.g., AWS EC2 t4g.micro).
 # Usage: sudo ./deploy/setup-swap.sh [size_in_mb]
 
 SWAP_SIZE_MB="${1:-1024}"

@@ -59,15 +59,15 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
 - [x] **T-020** Build Data Management screen (Calistree JSON import UI with dry-run & unmapped review + Kinesis JSON backup export/restore).
   - *Acceptance:* Clear preview summary before commit; one-click backup download.
 
-## M3 — Containerization & Oracle Cloud Deployment
+## M3 — Containerization & AWS (Free Plan) Deployment
 
-- [x] **T-021** Tune production single-container image (1 Uvicorn worker, SQLite WAL persistent volume, container memory limit & healthcheck for 500 MB RAM).
+- [x] **T-021** Tune production single-container image (1 Uvicorn worker, SQLite WAL persistent volume, container memory limit & healthcheck for lean `t4g.micro` hosting).
   - *Acceptance:* Runs smoothly within ~70–120 MB RSS; DB persists across container restarts.
-- [x] **T-022** Add GitHub Actions CI workflow (run full backend + frontend tests, coverage report, build & push multi-arch/VPS-matching Docker image to GHCR).
-  - *Acceptance:* Image builds in CI — never on the 500 MB VPS.
-- [x] **T-023** Write Oracle Cloud VPS deployment runbook (`deploy/README.md`, `docker-compose.prod.yml`, `cloudflared` + Cloudflare Access setup, 1 GB swap & SQLite `.backup` cron script).
-  - *Acceptance:* Reproducible step-by-step setup with zero open inbound ports.
-- [ ] **T-024** Smoke-test live deployment on Oracle Cloud VPS behind Cloudflare Access and import real Calistree history.
+- [x] **T-022** Add GitHub Actions CI workflow (run full backend + frontend tests, coverage report, build & push multi-arch `linux/amd64,linux/arm64` Docker image to GHCR).
+  - *Acceptance:* Image builds in CI — never on the EC2 `t4g.micro` host.
+- [x] **T-023** Write AWS (Free Plan) EC2 Graviton deployment runbook & CLI scripts (`deploy/README.md`, `deploy/aws-provision.sh`, `docker-compose.prod.yml`, `cloudflared` + Cloudflare Access, SSM Session Manager, 1 GB swap & SQLite `.backup` + optional S3 cron script).
+  - *Acceptance:* Reproducible step-by-step setup with zero open inbound ports and `CpuCredits=standard`.
+- [ ] **T-024** Provision EC2 `t4g.micro` via AWS CLI, smoke-test live deployment behind Cloudflare Access, and import real Calistree history.
   - *Acceptance:* PWA installs on phone, verifies edge auth, imports full personal history cleanly, and persists after restart.
 
 ## M4 — Calistree Magic (Progressions, Skill Tree & Recovery)
