@@ -53,13 +53,13 @@ Preview planned resources without mutating AWS:
 
 ```bash
 chmod +x deploy/aws-provision.sh deploy/setup-swap.sh deploy/backup-sqlite.sh
-AWS_REGION=us-east-1 ./deploy/aws-provision.sh --dry-run
+AWS_REGION=us-east-2 ./deploy/aws-provision.sh --dry-run
 ```
 
 Run idempotent provisioning (optionally include a globally unique `S3_BACKUP_BUCKET` for encrypted off-host backups with 30-day expiry):
 
 ```bash
-AWS_REGION=us-east-1 \
+AWS_REGION=us-east-2 \
   S3_BACKUP_BUCKET="kinesis-backups-<your-account-id>" \
   ./deploy/aws-provision.sh
 ```
@@ -97,7 +97,7 @@ What `deploy/aws-provision.sh` configures:
 5. Store the Tunnel Token securely in **AWS SSM Parameter Store** (`SecureString` — never in user-data or git):
    ```bash
    aws ssm put-parameter \
-     --region us-east-1 \
+     --region us-east-2 \
      --name /kinesis/cloudflare-tunnel-token \
      --type SecureString \
      --overwrite \
@@ -111,7 +111,7 @@ What `deploy/aws-provision.sh` configures:
 Connect via **SSM Session Manager** (wait ~1–2 minutes after launch for cloud-init and SSM Agent to report `Online`):
 
 ```bash
-aws ssm start-session --region us-east-1 --target <INSTANCE_ID>
+aws ssm start-session --region us-east-2 --target <INSTANCE_ID>
 ```
 
 Inside the EC2 session:
@@ -123,7 +123,7 @@ git clone --depth 1 https://github.com/mdabessa/kinesis.git repo
 cd repo/deploy
 
 # Create .env pulling the Cloudflare Tunnel token from SSM Parameter Store
-TUNNEL_TOKEN="$(aws ssm get-parameter --region us-east-1 --name /kinesis/cloudflare-tunnel-token --with-decryption --query Parameter.Value --output text)"
+TUNNEL_TOKEN="$(aws ssm get-parameter --region us-east-2 --name /kinesis/cloudflare-tunnel-token --with-decryption --query Parameter.Value --output text)"
 cp .env.example .env
 chmod 600 .env
 sed -i "s|CLOUDFLARE_TUNNEL_TOKEN=.*|CLOUDFLARE_TUNNEL_TOKEN=${TUNNEL_TOKEN}|" .env
@@ -241,9 +241,9 @@ docker compose -f docker-compose.prod.yml up -d kinesis
 ### Clean Teardown (if retiring the AWS host)
 
 ```bash
-aws ec2 terminate-instances --region us-east-1 --instance-ids <INSTANCE_ID>
-aws ec2 wait instance-terminated --region us-east-1 --instance-ids <INSTANCE_ID>
-aws ec2 delete-launch-template --region us-east-1 --launch-template-name kinesis-ec2-lt
-aws ec2 delete-security-group --region us-east-1 --group-id <SG_ID>
-aws ssm delete-parameter --region us-east-1 --name /kinesis/cloudflare-tunnel-token
+aws ec2 terminate-instances --region us-east-2 --instance-ids <INSTANCE_ID>
+aws ec2 wait instance-terminated --region us-east-2 --instance-ids <INSTANCE_ID>
+aws ec2 delete-launch-template --region us-east-2 --launch-template-name kinesis-ec2-lt
+aws ec2 delete-security-group --region us-east-2 --group-id <SG_ID>
+aws ssm delete-parameter --region us-east-2 --name /kinesis/cloudflare-tunnel-token
 ```

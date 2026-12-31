@@ -12,9 +12,9 @@ set -euo pipefail
 #
 # Usage:
 #   ./deploy/aws-provision.sh --dry-run
-#   AWS_REGION=us-east-1 S3_BACKUP_BUCKET=my-kinesis-backups ./deploy/aws-provision.sh
+#   AWS_REGION=us-east-2 S3_BACKUP_BUCKET=my-kinesis-backups ./deploy/aws-provision.sh
 
-AWS_REGION="${AWS_REGION:-us-east-1}"
+AWS_REGION="${AWS_REGION:-us-east-2}"
 APP_NAME="${APP_NAME:-kinesis}"
 INSTANCE_TYPE="${INSTANCE_TYPE:-t4g.micro}"
 VOLUME_SIZE_GB="${VOLUME_SIZE_GB:-10}"
@@ -236,7 +236,7 @@ USER_DATA_RAW="$(cat <<'EOF'
 set -euo pipefail
 
 dnf update -y
-dnf install -y docker git curl gzip
+dnf install -y docker git gzip
 systemctl enable --now docker
 usermod -aG docker ec2-user || true
 
