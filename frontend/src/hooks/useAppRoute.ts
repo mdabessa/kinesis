@@ -4,6 +4,7 @@ import type { TopLevelTab } from "../components/ui/BottomNav";
 export type AppRoute =
   | TopLevelTab
   | "exercise_detail"
+  | "skill_tree"
   | "routine_new"
   | "routine_detail"
   | "session_detail"
@@ -24,6 +25,7 @@ const ROUTE_PATHS: Record<
   home: "/",
   routines: "/routines",
   exercises: "/exercises",
+  skill_tree: "/exercises/tree",
   history: "/history",
   data: "/data",
   player: "/session",
@@ -31,6 +33,9 @@ const ROUTE_PATHS: Record<
 
 function parseLocation(pathname: string): ParsedLocation {
   const normalized = pathname.replace(/\/+$/, "") || "/";
+  if (normalized === "/exercises/tree") {
+    return { route: "skill_tree", exerciseId: null, routineId: null, sessionId: null };
+  }
   const exerciseMatch = /^\/exercises\/(\d+)$/.exec(normalized);
   if (exerciseMatch && exerciseMatch[1]) {
     return {
@@ -79,7 +84,7 @@ function parseLocation(pathname: string): ParsedLocation {
 
 export function routeToTab(route: AppRoute): TopLevelTab {
   if (route === "data" || route === "session_detail") return "history";
-  if (route === "exercise_detail") return "exercises";
+  if (route === "exercise_detail" || route === "skill_tree") return "exercises";
   if (route === "routine_new" || route === "routine_detail") return "routines";
   if (route === "player") return "home";
   return route;
@@ -103,6 +108,7 @@ export function useAppRoute() {
           };
     return routeToTab(initial.route);
   });
+  const [skillTreeFamily, setSkillTreeFamily] = useState<string>("push");
 
   useEffect(() => {
     const handlePopState = () => {
@@ -141,6 +147,17 @@ export function useAppRoute() {
     const targetPath = `/exercises/${exerciseId}`;
     if (typeof window !== "undefined" && window.location.pathname !== targetPath) {
       window.history.pushState({}, "", targetPath);
+    }
+  }, []);
+
+  const navigateToSkillTree = useCallback((family?: string | null) => {
+    if (family && family.trim()) {
+      setSkillTreeFamily(family.trim().toLowerCase());
+    }
+    setLocation({ route: "skill_tree", exerciseId: null, routineId: null, sessionId: null });
+    setLastTab("exercises");
+    if (typeof window !== "undefined" && window.location.pathname !== "/exercises/tree") {
+      window.history.pushState({}, "", "/exercises/tree");
     }
   }, []);
 
@@ -184,8 +201,10 @@ export function useAppRoute() {
     routineId: location.routineId,
     sessionId: location.sessionId,
     activeTab: location.route === "player" ? lastTab : routeToTab(location.route),
+    skillTreeFamily,
     navigate,
     navigateToExercise,
+    navigateToSkillTree,
     navigateToNewRoutine,
     navigateToRoutine,
     navigateToSession,

@@ -12,6 +12,7 @@ from app.schemas.mastery import (
     ExerciseMasteryItem,
     MasteryOverviewResponse,
     MasteryStatus,
+    SkillTreeResponse,
 )
 from app.services import equipment as equipment_service
 from app.services import mastery as mastery_service
@@ -39,6 +40,25 @@ def get_mastery_overview_endpoint(
             user,
             movement_family=movement_family,
             status=mastery_status,
+            equipment_profile_id=equipment_profile_id,
+        )
+    except equipment_service.EquipmentProfileNotFoundError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+
+
+@router.get("/skill-tree", response_model=SkillTreeResponse)
+def get_skill_tree_endpoint(
+    db: DbSession,
+    user: CurrentUser,
+    movement_family: str | None = None,
+    equipment_profile_id: int | None = None,
+) -> SkillTreeResponse:
+    """Return skill tree nodes and intra-branch edges for a movement family."""
+    try:
+        return mastery_service.get_skill_tree(
+            db,
+            user,
+            movement_family=movement_family,
             equipment_profile_id=equipment_profile_id,
         )
     except equipment_service.EquipmentProfileNotFoundError as exc:

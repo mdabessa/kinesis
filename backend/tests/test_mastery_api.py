@@ -267,3 +267,73 @@ def test_equipment_profile_filter_and_not_found(seeded_client: TestClient) -> No
         ).status_code
         == 404
     )
+
+
+def test_skill_tree_endpoint_branch_edges_and_equipment_filter(
+    seeded_client: TestClient,
+) -> None:
+    pushup_id = _exercise_id(seeded_client, "pushup")
+    base = datetime(2026, 12, 1, 9, 0, tzinfo=UTC)
+    for day in (0, 2, 4):
+        _log_session(
+            seeded_client,
+            pushup_id,
+            [{"reps": 12, "rpe": 7.0} for _ in range(3)],
+            started_at=base + timedelta(days=day),
+        )
+
+    resp = seeded_client.get("/api/v1/mastery/skill-tree", params={"movement_family": "push"})
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["movement_family"] == "push"
+    assert "push" in body["available_families"]
+    assert "pull" in body["available_families"]
+    assert "skills" in body["available_families"]
+
+    node_ids = {n["exercise_id"] for n in body["nodes"]}
+    assert body["summary"]["total_exercises"] == len(body["nodes"])
+    assert body["summary"]["mastered_count"] == 1
+    assert all(n["exercise"]["movement_family"] == "push" for n in body["nodes"])
+    pushup_node = next(n for n in body["nodes"] if n["exercise_id"] == pushup_id)
+    assert pushup_node["status"] == "mastered"
+
+    assert len(body["edges"]) > 0
+    for edge in body["edges"]:
+        assert edge["from_exercise_id"] in node_ids
+        assert edge["to_exercise_id"] in node_ids
+        assert edge["relation_type"] in {"progression", "prerequisite", "variation"}
+
+    # Confirm wall-pushup -> incline-pushup progression edge is present
+    wall_id = _exercise_id(seeded_client, "wall-pushup")
+    incline_id = _exercise_id(seeded_client, "incline-pushup")
+    assert any(
+        e["from_exercise_id"] == wall_id
+        and e["to_exercise_id"] == incline_id
+        and e["relation_type"] == "progression"
+        for e in body["edges"]
+    )
+
+    # Filter by floor-only equipment profile -> zero dangling edges
+    floor_profile = seeded_client.post(
+        "/api/v1/equipment-profiles",
+        json={"name": "Floor Only", "equipment": ["floor"]},
+    ).json()
+    filtered = seeded_client.get(
+        "/api/v1/mastery/skill-tree",
+        params={"movement_family": "push", "equipment_profile_id": floor_profile["id"]},
+    ).json()
+    filtered_ids = {n["exercise_id"] for n in filtered["nodes"]}
+    assert len(filtered_ids) < len(node_ids)
+    for node in filtered["nodes"]:
+        assert set(node["exercise"]["default_equipment"]).issubset({"floor"})
+    for edge in filtered["edges"]:
+        assert edge["from_exercise_id"] in filtered_ids
+        assert edge["to_exercise_id"] in filtered_ids
+
+    assert (
+        seeded_client.get(
+            "/api/v1/mastery/skill-tree",
+            params={"movement_family": "push", "equipment_profile_id": 999999},
+        ).status_code
+        == 404
+    )

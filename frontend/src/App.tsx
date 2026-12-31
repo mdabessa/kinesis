@@ -31,6 +31,7 @@ import { ExerciseLibraryView } from "./features/exercises/ExerciseLibraryView";
 import { HistoryView } from "./features/history/HistoryView";
 import { SessionDetailView } from "./features/history/SessionDetailView";
 import { HomeView } from "./features/home/HomeView";
+import { SkillTreeView } from "./features/mastery/SkillTreeView";
 import { ActiveWorkoutPlayer } from "./features/player/ActiveWorkoutPlayer";
 import { RoutineEditorView } from "./features/routines/RoutineEditorView";
 import { RoutinesListView } from "./features/routines/RoutinesListView";
@@ -130,8 +131,10 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
     routineId,
     sessionId,
     activeTab,
+    skillTreeFamily,
     navigate,
     navigateToExercise,
+    navigateToSkillTree,
     navigateToNewRoutine,
     navigateToRoutine,
     navigateToSession,
@@ -849,6 +852,17 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
           onRetry={() => void loadExercises()}
           onSelectExercise={navigateToExercise}
           onExerciseCreated={handleExerciseCreated}
+          onOpenSkillTree={() => navigateToSkillTree()}
+        />
+      ) : route === "skill_tree" ? (
+        <SkillTreeView
+          initialFamily={skillTreeFamily}
+          equipmentProfiles={equipmentProfiles}
+          activeProfileId={activeProfileId}
+          onSelectProfile={setActiveProfileId}
+          onManageProfiles={() => setProfilesSheetOpen(true)}
+          onBack={() => navigate("exercises")}
+          onSelectExercise={navigateToExercise}
         />
       ) : route === "exercise_detail" && exerciseId !== null ? (
         <ExerciseDetailView
@@ -856,6 +870,7 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
           activeProfileId={activeProfileId}
           onBack={() => navigate("exercises")}
           onSelectExercise={navigateToExercise}
+          onOpenSkillTree={(family) => navigateToSkillTree(family)}
           onOpenHistory={() => handleOpenExerciseHistory(exerciseId)}
           onExerciseUpdated={handleExerciseUpdated}
           onExerciseDeleted={handleExerciseDeleted}

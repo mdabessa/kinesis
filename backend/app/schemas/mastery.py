@@ -5,6 +5,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
+from app.models.enums import RelationType
 from app.schemas.exercise import ExerciseSummary
 
 
@@ -75,3 +76,22 @@ class MasteryOverviewResponse(BaseModel):
     summary: MasterySummaryCounts
     suggestions: list[ProgressionSuggestion]
     items: list[ExerciseMasteryItem]
+
+
+class SkillTreeEdge(BaseModel):
+    """Directed or variation relation edge inside a skill tree branch."""
+
+    id: int
+    from_exercise_id: int
+    to_exercise_id: int
+    relation_type: RelationType
+
+
+class SkillTreeResponse(BaseModel):
+    """Skill tree subgraph of mastery nodes and relation edges for a movement branch."""
+
+    movement_family: str | None
+    available_families: list[str]
+    summary: MasterySummaryCounts
+    nodes: list[ExerciseMasteryItem]
+    edges: list[SkillTreeEdge]

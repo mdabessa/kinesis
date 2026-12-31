@@ -232,6 +232,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mastery/skill-tree": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Skill Tree Endpoint
+         * @description Return skill tree nodes and intra-branch edges for a movement family.
+         */
+        get: operations["get_skill_tree_endpoint_api_v1_mastery_skill_tree_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/exercises/{exercise_id}/mastery": {
         parameters: {
             query?: never;
@@ -2097,6 +2117,34 @@ export interface components {
             /** Notes */
             notes?: string | null;
         };
+        /**
+         * SkillTreeEdge
+         * @description Directed or variation relation edge inside a skill tree branch.
+         */
+        SkillTreeEdge: {
+            /** Id */
+            id: number;
+            /** From Exercise Id */
+            from_exercise_id: number;
+            /** To Exercise Id */
+            to_exercise_id: number;
+            relation_type: components["schemas"]["RelationType"];
+        };
+        /**
+         * SkillTreeResponse
+         * @description Skill tree subgraph of mastery nodes and relation edges for a movement branch.
+         */
+        SkillTreeResponse: {
+            /** Movement Family */
+            movement_family: string | null;
+            /** Available Families */
+            available_families: string[];
+            summary: components["schemas"]["MasterySummaryCounts"];
+            /** Nodes */
+            nodes: components["schemas"]["ExerciseMasteryItem"][];
+            /** Edges */
+            edges: components["schemas"]["SkillTreeEdge"][];
+        };
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -2638,6 +2686,38 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MasteryOverviewResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_skill_tree_endpoint_api_v1_mastery_skill_tree_get: {
+        parameters: {
+            query?: {
+                movement_family?: string | null;
+                equipment_profile_id?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SkillTreeResponse"];
                 };
             };
             /** @description Validation Error */

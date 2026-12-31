@@ -75,6 +75,21 @@ function mockDashboardFetch(options: {
     if (url.includes("/api/v1/equipment-profiles")) {
       return jsonResponse({ items: [], total: 0 });
     }
+    if (url.includes("/api/v1/mastery/skill-tree")) {
+      return jsonResponse({
+        movement_family: "push",
+        available_families: ["push"],
+        summary: {
+          mastered_count: 0,
+          working_on_count: 0,
+          available_count: 0,
+          locked_count: 0,
+          total_exercises: 0,
+        },
+        nodes: [],
+        edges: [],
+      });
+    }
     if (url.includes("/api/v1/mastery")) {
       return jsonResponse({
         summary: {
@@ -254,6 +269,21 @@ describe("App shell and Home flow", () => {
       if (url.includes("/api/v1/equipment-profiles")) {
       return jsonResponse({ items: [], total: 0 });
     }
+    if (url.includes("/api/v1/mastery/skill-tree")) {
+      return jsonResponse({
+        movement_family: "push",
+        available_families: ["push"],
+        summary: {
+          mastered_count: 0,
+          working_on_count: 0,
+          available_count: 0,
+          locked_count: 0,
+          total_exercises: 0,
+        },
+        nodes: [],
+        edges: [],
+      });
+    }
     if (url.includes("/api/v1/mastery")) {
       return jsonResponse({
         summary: {
@@ -317,6 +347,21 @@ describe("App shell and Home flow", () => {
       }
       if (url.includes("/api/v1/equipment-profiles")) {
       return jsonResponse({ items: [], total: 0 });
+    }
+    if (url.includes("/api/v1/mastery/skill-tree")) {
+      return jsonResponse({
+        movement_family: "push",
+        available_families: ["push"],
+        summary: {
+          mastered_count: 0,
+          working_on_count: 0,
+          available_count: 0,
+          locked_count: 0,
+          total_exercises: 0,
+        },
+        nodes: [],
+        edges: [],
+      });
     }
     if (url.includes("/api/v1/mastery")) {
       return jsonResponse({
@@ -436,6 +481,21 @@ describe("App shell and Home flow", () => {
       }
       if (url.includes("/api/v1/equipment-profiles")) {
       return jsonResponse({ items: [], total: 0 });
+    }
+    if (url.includes("/api/v1/mastery/skill-tree")) {
+      return jsonResponse({
+        movement_family: "push",
+        available_families: ["push"],
+        summary: {
+          mastered_count: 0,
+          working_on_count: 0,
+          available_count: 0,
+          locked_count: 0,
+          total_exercises: 0,
+        },
+        nodes: [],
+        edges: [],
+      });
     }
     if (url.includes("/api/v1/mastery")) {
       return jsonResponse({
@@ -596,6 +656,21 @@ describe("App shell and Home flow", () => {
       if (url.includes("/api/v1/equipment-profiles")) {
       return jsonResponse({ items: [], total: 0 });
     }
+    if (url.includes("/api/v1/mastery/skill-tree")) {
+      return jsonResponse({
+        movement_family: "push",
+        available_families: ["push"],
+        summary: {
+          mastered_count: 0,
+          working_on_count: 0,
+          available_count: 0,
+          locked_count: 0,
+          total_exercises: 0,
+        },
+        nodes: [],
+        edges: [],
+      });
+    }
     if (url.includes("/api/v1/mastery")) {
       return jsonResponse({
         summary: {
@@ -660,6 +735,21 @@ describe("App shell and Home flow", () => {
       }
       if (url.includes("/api/v1/equipment-profiles")) {
       return jsonResponse({ items: [], total: 0 });
+    }
+    if (url.includes("/api/v1/mastery/skill-tree")) {
+      return jsonResponse({
+        movement_family: "push",
+        available_families: ["push"],
+        summary: {
+          mastered_count: 0,
+          working_on_count: 0,
+          available_count: 0,
+          locked_count: 0,
+          total_exercises: 0,
+        },
+        nodes: [],
+        edges: [],
+      });
     }
     if (url.includes("/api/v1/mastery")) {
       return jsonResponse({

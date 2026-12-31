@@ -19,9 +19,21 @@ from app.schemas.mastery import (
     MasteryStatus,
     MasterySummaryCounts,
     ProgressionSuggestion,
+    SkillTreeEdge,
+    SkillTreeResponse,
 )
 from app.services import equipment as equipment_service
 from app.services.exercises import ExerciseNotFoundError
+
+CANONICAL_FAMILY_ORDER: tuple[str, ...] = (
+    "push",
+    "pull",
+    "legs",
+    "core",
+    "skills",
+    "cardio",
+    "mobility",
+)
 
 
 def _as_utc(dt: datetime) -> datetime:
@@ -521,3 +533,89 @@ def get_exercise_mastery(
         if item.exercise_id == exercise_id:
             return item
     raise ExerciseNotFoundError(f"Exercise {exercise_id} not found")
+
+
+def get_skill_tree(
+    db: Session,
+    user: User,
+    *,
+    movement_family: str | None = None,
+    equipment_profile_id: int | None = None,
+) -> SkillTreeResponse:
+    """Return mastery nodes and intra-branch progression/prerequisite/variation edges."""
+    available_equipment = _resolve_available_equipment(db, user, equipment_profile_id)
+    all_items = _compute_all_mastery(db, user, available_equipment=available_equipment)
+
+    present_families = {
+        item.exercise.movement_family.strip().lower()
+        for item in all_items
+        if item.exercise.movement_family and item.exercise.movement_family.strip()
+    }
+    ordered_families = [f for f in CANONICAL_FAMILY_ORDER if f in present_families]
+    extra_families = sorted(present_families - set(CANONICAL_FAMILY_ORDER))
+    available_families = ordered_families + extra_families
+
+    scoped = all_items
+    normalized_family: str | None = None
+    if movement_family and movement_family.strip():
+        normalized_family = movement_family.strip().lower()
+        scoped = [
+            item
+            for item in scoped
+            if (item.exercise.movement_family or "").strip().lower() == normalized_family
+        ]
+    if available_equipment is not None:
+        scoped = [
+            item
+            for item in scoped
+            if equipment_service.exercise_matches_equipment(
+                item.exercise.default_equipment, available_equipment
+            )
+        ]
+
+    node_ids = {item.exercise_id for item in scoped}
+    summary = MasterySummaryCounts(
+        mastered_count=sum(1 for item in scoped if item.status == MasteryStatus.MASTERED),
+        working_on_count=sum(1 for item in scoped if item.status == MasteryStatus.WORKING_ON),
+        available_count=sum(1 for item in scoped if item.status == MasteryStatus.AVAILABLE),
+        locked_count=sum(1 for item in scoped if item.status == MasteryStatus.LOCKED),
+        total_exercises=len(scoped),
+    )
+
+    allowed_types = (
+        RelationType.PROGRESSION.value,
+        RelationType.PREREQUISITE.value,
+        RelationType.VARIATION.value,
+    )
+    edges: list[SkillTreeEdge] = []
+    if node_ids:
+        raw_relations = db.scalars(
+            select(ExerciseRelation).where(
+                ExerciseRelation.relation_type.in_(allowed_types),
+                ExerciseRelation.from_exercise_id.in_(node_ids),
+                ExerciseRelation.to_exercise_id.in_(node_ids),
+            )
+        ).all()
+        seen_edges: set[tuple[int, int, str]] = set()
+        for rel in raw_relations:
+            key = (rel.from_exercise_id, rel.to_exercise_id, rel.relation_type)
+            if key in seen_edges:
+                continue
+            seen_edges.add(key)
+            edges.append(
+                SkillTreeEdge(
+                    id=rel.id,
+                    from_exercise_id=rel.from_exercise_id,
+                    to_exercise_id=rel.to_exercise_id,
+                    relation_type=RelationType(rel.relation_type),
+                )
+            )
+        edges.sort(key=lambda e: (e.relation_type.value, e.from_exercise_id, e.to_exercise_id))
+
+    return SkillTreeResponse(
+        movement_family=normalized_family,
+        available_families=available_families,
+        summary=summary,
+        nodes=scoped,
+        edges=edges,
+    )

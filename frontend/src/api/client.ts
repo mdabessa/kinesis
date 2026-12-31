@@ -44,6 +44,8 @@ export type ProgressionSuggestion = components["schemas"]["ProgressionSuggestion
 export type ExerciseMasteryItem = components["schemas"]["ExerciseMasteryItem"];
 export type MasterySummaryCounts = components["schemas"]["MasterySummaryCounts"];
 export type MasteryOverviewResponse = components["schemas"]["MasteryOverviewResponse"];
+export type SkillTreeEdge = components["schemas"]["SkillTreeEdge"];
+export type SkillTreeResponse = components["schemas"]["SkillTreeResponse"];
 export type MeasurementType = components["schemas"]["MeasurementType"];
 export type ExerciseOrigin = components["schemas"]["ExerciseOrigin"];
 export type MediaType = components["schemas"]["MediaType"];
@@ -742,6 +744,23 @@ export async function fetchExerciseMastery(
   const errPayload: unknown = result.error;
   throw new ApiError(
     `Failed to load exercise mastery: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
+}
+
+export async function fetchSkillTree(
+  params: { movement_family?: string | null; equipment_profile_id?: number | null } = {},
+  client: Client<paths> = createApiClient(),
+): Promise<SkillTreeResponse> {
+  const result = await client.GET("/api/v1/mastery/skill-tree", {
+    params: { query: params },
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new ApiError(
+    `Failed to load skill tree: ${formatError(errPayload, result.response.status)}`,
     result.response.status,
   );
 }

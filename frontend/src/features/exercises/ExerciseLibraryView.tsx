@@ -6,7 +6,7 @@ import type {
   ExerciseRead,
   ExerciseSummary,
 } from "../../api/client";
-import { CloseIcon, ExercisesIcon, PlusIcon, SearchIcon } from "../../components/Icons";
+import { CloseIcon, ExercisesIcon, GitBranchIcon, PlusIcon, SearchIcon } from "../../components/Icons";
 import { Button, Card, EmptyState, ExerciseRow } from "../../components/ui";
 import { exerciseFitsProfile } from "../../utils/equipmentFilter";
 import {
@@ -29,6 +29,7 @@ export interface ExerciseLibraryViewProps {
   onRetry: () => void;
   onSelectExercise: (id: number) => void;
   onExerciseCreated: (created: ExerciseRead) => void;
+  onOpenSkillTree?: () => void;
 }
 
 export function ExerciseLibraryView({
@@ -43,6 +44,7 @@ export function ExerciseLibraryView({
   onRetry,
   onSelectExercise,
   onExerciseCreated,
+  onOpenSkillTree,
 }: ExerciseLibraryViewProps) {
   const [query, setQuery] = useState("");
   const [selectedFamily, setSelectedFamily] = useState<string>("all");
@@ -120,15 +122,28 @@ export function ExerciseLibraryView({
           </p>
         </div>
 
-        <Button
-          variant="primary"
-          size="md"
-          onClick={() => setCreateOpen(true)}
-          className="shrink-0"
-        >
-          <PlusIcon className="h-4 w-4" />
-          New Custom
-        </Button>
+        <div className="flex shrink-0 items-center gap-gutter-xs">
+          {onOpenSkillTree && (
+            <Button
+              variant="secondary"
+              size="md"
+              onClick={onOpenSkillTree}
+              className="shrink-0"
+            >
+              <GitBranchIcon className="h-4 w-4" />
+              Skill Tree
+            </Button>
+          )}
+          <Button
+            variant="primary"
+            size="md"
+            onClick={() => setCreateOpen(true)}
+            className="shrink-0"
+          >
+            <PlusIcon className="h-4 w-4" />
+            New Custom
+          </Button>
+        </div>
       </header>
 
       {onManageProfiles && (

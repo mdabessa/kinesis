@@ -46,6 +46,7 @@ export interface ExerciseDetailViewProps {
   activeProfileId?: number | null;
   onBack: () => void;
   onSelectExercise: (id: number) => void;
+  onOpenSkillTree?: (family?: string | null) => void;
   onOpenHistory: () => void;
   onExerciseUpdated: (updated: ExerciseRead) => void;
   onExerciseDeleted: (deletedId: number) => void;
@@ -56,6 +57,7 @@ export function ExerciseDetailView({
   activeProfileId = null,
   onBack,
   onSelectExercise,
+  onOpenSkillTree,
   onOpenHistory,
   onExerciseUpdated,
   onExerciseDeleted,
@@ -578,7 +580,20 @@ export function ExerciseDetailView({
         </>
       )}
 
-      <SectionHeader title="Progressions & Regressions" />
+      <SectionHeader
+        title="Progressions & Regressions"
+        action={
+          onOpenSkillTree ? (
+            <button
+              type="button"
+              onClick={() => onOpenSkillTree(exercise.movement_family)}
+              className="font-label text-label-sm text-dark-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary"
+            >
+              Skill Tree
+            </button>
+          ) : undefined
+        }
+      />
       {hasAnyRelation ? (
         <div className="flex flex-col gap-gutter-md">
           <ProgressionStrip
