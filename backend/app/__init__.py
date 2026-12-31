@@ -1,0 +1,1 @@
+"""Kinesis backend application package."""
