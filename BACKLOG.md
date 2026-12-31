@@ -8,7 +8,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
 
 - [x] **T-001** Initialize repository with `PLAN.md`, `BACKLOG.md`, `AGENTS.md`, `README.md`, and `.gitignore`.
   - *Acceptance:* Docs reflect all agreed architecture/workflow decisions; clean initial commit on `main`.
-- [ ] **T-002** Define UX wireframes and `docs/DESIGN_SYSTEM.md` (referencing Mobbin patterns & Stitch Design canvas).
+- [x] **T-002** Define UX wireframes and `docs/DESIGN_SYSTEM.md` (referencing Mobbin patterns & Stitch Design canvas).
   - *Acceptance:* Color tokens (dark-mode default, outdoor high contrast), typography, spacing, `>= 48px` touch-target rules, core primitives, and key screen flows (Library, Routine Builder, Active Workout Player, History) documented.
 - [ ] **T-003** Bootstrap Python FastAPI backend (`pyproject.toml`, SQLAlchemy 2, Alembic, `/api/v1/health`, `pytest` + `pytest-cov`, `ruff`/`mypy`).
   - *Acceptance:* Tests run and pass with coverage output; health endpoint responds `200 OK`; dev dependencies pinned.
