@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     api_v1_prefix: str = "/api/v1"
     static_dir: str | None = None
     log_level: str = "INFO"
+    default_user_email: str = "athlete@kinesis.local"
+    default_user_name: str = "Athlete"
 
 
 @lru_cache
