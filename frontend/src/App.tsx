@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ApiError,
   createSession,
@@ -6,15 +6,18 @@ import {
   fetchAllExercises,
   fetchEquipmentProfiles,
   fetchHealth,
+  fetchMasteryOverview,
   fetchRoutine,
   fetchRoutines,
   fetchSession,
   fetchSessions,
   updateRoutine,
   type EquipmentProfileRead,
+  type ExerciseMasteryItem,
   type ExerciseRead,
   type ExerciseSummary,
   type HealthResponse,
+  type MasteryOverviewResponse,
   type RoutineRead,
   type RoutineSummary,
   type SessionRead,
@@ -178,6 +181,22 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
   const [activeProfileId, setActiveProfileId] = useState<number | null>(null);
   const [profilesSheetOpen, setProfilesSheetOpen] = useState(false);
   const profileInitializedRef = useRef(false);
+  const [masteryOverview, setMasteryOverview] = useState<MasteryOverviewResponse | null>(null);
+
+  const loadMastery = useCallback(async (profileId: number | null) => {
+    const res = await fetchMasteryOverview({ equipment_profile_id: profileId }).catch(() => null);
+    if (res && typeof res === "object" && "suggestions" in res && "items" in res) {
+      setMasteryOverview(res);
+    }
+  }, []);
+
+  const masteryByExerciseId = useMemo(() => {
+    const map = new Map<number, ExerciseMasteryItem>();
+    for (const item of masteryOverview?.items ?? []) {
+      map.set(item.exercise_id, item);
+    }
+    return map;
+  }, [masteryOverview]);
 
   const persistDraft = useCallback(
     async (draft: ActiveSessionDraft) => {
@@ -319,6 +338,11 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
     void loadDashboard(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [draftHydrated]);
+
+  useEffect(() => {
+    if (!draftHydrated) return;
+    void loadMastery(activeProfileId);
+  }, [draftHydrated, activeProfileId, loadMastery]);
 
   useEffect(() => {
     if (draftHydrated && isOnline && queuedSessions.length > 0) {
@@ -580,8 +604,12 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
   );
 
   const handleDataMutated = useCallback(async () => {
-    await Promise.all([loadDashboard(includeArchivedRoutines), loadExercises()]);
-  }, [includeArchivedRoutines, loadDashboard, loadExercises]);
+    await Promise.all([
+      loadDashboard(includeArchivedRoutines),
+      loadExercises(),
+      loadMastery(activeProfileId),
+    ]);
+  }, [includeArchivedRoutines, loadDashboard, loadExercises, loadMastery, activeProfileId]);
 
   const handleExerciseDeleted = useCallback(
     (deletedId: number) => {
@@ -659,9 +687,10 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
       setActiveDraftMeta(null);
       void offlineStore.clearActiveDraft().catch(() => {});
       setCompletedSessions((prev) => [toSessionSummary(completed), ...prev]);
+      void loadMastery(activeProfileId);
       navigate("home");
     },
-    [navigate, offlineStore, restTimer],
+    [navigate, offlineStore, restTimer, loadMastery, activeProfileId],
   );
 
   const handleSessionDiscarded = useCallback(() => {
@@ -814,6 +843,7 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
           error={exercisesError}
           equipmentProfiles={equipmentProfiles}
           activeProfileId={activeProfileId}
+          masteryByExerciseId={masteryByExerciseId}
           onSelectProfile={setActiveProfileId}
           onManageProfiles={() => setProfilesSheetOpen(true)}
           onRetry={() => void loadExercises()}
@@ -823,6 +853,7 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
       ) : route === "exercise_detail" && exerciseId !== null ? (
         <ExerciseDetailView
           exerciseId={exerciseId}
+          activeProfileId={activeProfileId}
           onBack={() => navigate("exercises")}
           onSelectExercise={navigateToExercise}
           onOpenHistory={() => handleOpenExerciseHistory(exerciseId)}
@@ -866,12 +897,14 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
           loading={loading}
           error={error}
           startingSession={startingSession}
+          progressionSuggestions={masteryOverview?.suggestions ?? []}
           onRetry={() => void loadDashboard(includeArchivedRoutines)}
           onStartRoutine={(routine) => void handleStartRoutine(routine)}
           onStartAdHoc={() => void handleStartAdHoc()}
           onResumeActive={() => navigate("player")}
           onOpenRoutines={() => navigate("routines")}
           onOpenHistory={() => navigate("history")}
+          onOpenExercise={navigateToExercise}
         />
       )}
 

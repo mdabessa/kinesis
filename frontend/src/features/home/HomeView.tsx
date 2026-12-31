@@ -1,5 +1,6 @@
 import {
   type HealthResponse,
+  type ProgressionSuggestion,
   type RoutineSummary,
   type SessionSummary,
 } from "../../api/client";
@@ -12,6 +13,7 @@ import {
   MetricStrip,
   SectionHeader,
 } from "../../components/ui";
+import { ProgressionSuggestionsSection } from "../mastery/ProgressionSuggestionsSection";
 import {
   formatDurationCompact,
   formatRelativeDate,
@@ -30,12 +32,14 @@ export interface HomeViewProps {
   loading: boolean;
   error: string | null;
   startingSession: boolean;
+  progressionSuggestions?: readonly ProgressionSuggestion[];
   onRetry: () => void;
   onStartRoutine: (routine: RoutineSummary) => void;
   onStartAdHoc: () => void;
   onResumeActive: () => void;
   onOpenRoutines: () => void;
   onOpenHistory: () => void;
+  onOpenExercise?: (id: number) => void;
 }
 
 export function HomeView({
@@ -46,12 +50,14 @@ export function HomeView({
   loading,
   error,
   startingSession,
+  progressionSuggestions = [],
   onRetry,
   onStartRoutine,
   onStartAdHoc,
   onResumeActive,
   onOpenRoutines,
   onOpenHistory,
+  onOpenExercise,
 }: HomeViewProps) {
   const now = new Date();
   const todayWeekday = toBackendWeekday(now);
@@ -239,6 +245,13 @@ export function HomeView({
           { label: "Time", value: formatDurationCompact(weeklyDurationSeconds), tone: "secondary" },
         ]}
       />
+
+      {onOpenExercise && progressionSuggestions.length > 0 && (
+        <ProgressionSuggestionsSection
+          suggestions={progressionSuggestions}
+          onOpenExercise={onOpenExercise}
+        />
+      )}
 
       <SectionHeader
         title="Last Session"

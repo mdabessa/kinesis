@@ -212,6 +212,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mastery": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Mastery Overview Endpoint
+         * @description Return mastery overview, status counts, and ready-to-progress suggestions.
+         */
+        get: operations["get_mastery_overview_endpoint_api_v1_mastery_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exercises/{exercise_id}/mastery": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Exercise Mastery Endpoint
+         * @description Return mastery state and conservative progression guidance for an exercise.
+         */
+        get: operations["get_exercise_mastery_endpoint_api_v1_exercises__exercise_id__mastery_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/routines": {
         parameters: {
             query?: never;
@@ -1130,6 +1170,32 @@ export interface components {
             offset: number;
         };
         /**
+         * ExerciseMasteryItem
+         * @description Computed mastery state and coaching guidance for a single exercise.
+         */
+        ExerciseMasteryItem: {
+            /** Exercise Id */
+            exercise_id: number;
+            exercise: components["schemas"]["ExerciseSummary"];
+            status: components["schemas"]["MasteryStatus"];
+            criteria: components["schemas"]["MasteryCriteria"];
+            /** Qualifying Sessions */
+            qualifying_sessions: number;
+            /** Total Sessions */
+            total_sessions: number;
+            /** Progress Percent */
+            progress_percent: number;
+            /** High Rpe Blocked Sessions */
+            high_rpe_blocked_sessions: number;
+            /** Assisted Blocked Sessions */
+            assisted_blocked_sessions: number;
+            /** Last Qualifying At */
+            last_qualifying_at: string | null;
+            /** Guidance */
+            guidance: string;
+            suggestion?: components["schemas"]["ProgressionSuggestion"] | null;
+        };
+        /**
          * ExerciseMediaCreate
          * @description Payload to attach a media asset or personal reference link to an exercise.
          */
@@ -1451,6 +1517,59 @@ export interface components {
             entry: components["schemas"]["ExerciseHistoryEntry"] | null;
         };
         /**
+         * MasteryCriteria
+         * @description Resolved mastery target and tendon-safety guards for an exercise.
+         */
+        MasteryCriteria: {
+            /** Target Sets */
+            target_sets: number;
+            /** Target Reps */
+            target_reps?: number | null;
+            /** Target Duration Seconds */
+            target_duration_seconds?: number | null;
+            /** Required Sessions */
+            required_sessions: number;
+            /** Max Rpe */
+            max_rpe: number;
+            /** Tendon Protective */
+            tendon_protective: boolean;
+            /** Is Unilateral */
+            is_unilateral: boolean;
+        };
+        /**
+         * MasteryOverviewResponse
+         * @description Overview of exercise mastery states and ready-to-progress suggestions.
+         */
+        MasteryOverviewResponse: {
+            summary: components["schemas"]["MasterySummaryCounts"];
+            /** Suggestions */
+            suggestions: components["schemas"]["ProgressionSuggestion"][];
+            /** Items */
+            items: components["schemas"]["ExerciseMasteryItem"][];
+        };
+        /**
+         * MasteryStatus
+         * @description Progression readiness state for an exercise node.
+         * @enum {string}
+         */
+        MasteryStatus: "locked" | "available" | "working_on" | "mastered";
+        /**
+         * MasterySummaryCounts
+         * @description Aggregate counts by mastery status across the scoped catalog.
+         */
+        MasterySummaryCounts: {
+            /** Mastered Count */
+            mastered_count: number;
+            /** Working On Count */
+            working_on_count: number;
+            /** Available Count */
+            available_count: number;
+            /** Locked Count */
+            locked_count: number;
+            /** Total Exercises */
+            total_exercises: number;
+        };
+        /**
          * MeasurementType
          * @description How an exercise set is primarily measured.
          * @enum {string}
@@ -1462,6 +1581,26 @@ export interface components {
          * @enum {string}
          */
         MediaType: "svg_animation" | "lottie" | "static_image" | "video_loop" | "youtube_ref";
+        /**
+         * ProgressionSuggestion
+         * @description Conservative, rule-based suggestion to progress from a mastered exercise.
+         */
+        ProgressionSuggestion: {
+            from_exercise: components["schemas"]["ExerciseSummary"];
+            to_exercise: components["schemas"]["ExerciseSummary"];
+            /** Qualifying Sessions */
+            qualifying_sessions: number;
+            /** Required Sessions */
+            required_sessions: number;
+            /** Max Rpe */
+            max_rpe: number;
+            /** Tendon Protective */
+            tendon_protective: boolean;
+            /** Reason */
+            reason: string;
+            /** Safety Note */
+            safety_note: string;
+        };
         /**
          * RelationType
          * @description Directed relationship between two exercise nodes.
@@ -2467,6 +2606,72 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_mastery_overview_endpoint_api_v1_mastery_get: {
+        parameters: {
+            query?: {
+                movement_family?: string | null;
+                status?: components["schemas"]["MasteryStatus"] | null;
+                equipment_profile_id?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MasteryOverviewResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_exercise_mastery_endpoint_api_v1_exercises__exercise_id__mastery_get: {
+        parameters: {
+            query?: {
+                equipment_profile_id?: number | null;
+            };
+            header?: never;
+            path: {
+                exercise_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExerciseMasteryItem"];
+                };
             };
             /** @description Validation Error */
             422: {

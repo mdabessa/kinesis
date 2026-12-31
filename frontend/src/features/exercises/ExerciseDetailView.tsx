@@ -5,8 +5,10 @@ import {
   deleteExerciseMedia,
   fetchExercise,
   fetchExerciseHistory,
+  fetchExerciseMastery,
   fetchExerciseRelations,
   type ExerciseHistoryResponse,
+  type ExerciseMasteryItem,
   type ExerciseRead,
   type ExerciseRelationItem,
   type ExerciseRelationsResponse,
@@ -36,10 +38,12 @@ import {
   formatMovementFamily,
   isSafeHttpUrl,
 } from "../../utils/exerciseLabels";
+import { MasteryCard } from "../mastery/MasteryCard";
 import { CustomExerciseSheet } from "./CustomExerciseSheet";
 
 export interface ExerciseDetailViewProps {
   exerciseId: number;
+  activeProfileId?: number | null;
   onBack: () => void;
   onSelectExercise: (id: number) => void;
   onOpenHistory: () => void;
@@ -49,6 +53,7 @@ export interface ExerciseDetailViewProps {
 
 export function ExerciseDetailView({
   exerciseId,
+  activeProfileId = null,
   onBack,
   onSelectExercise,
   onOpenHistory,
@@ -58,6 +63,7 @@ export function ExerciseDetailView({
   const [exercise, setExercise] = useState<ExerciseRead | null>(null);
   const [relations, setRelations] = useState<ExerciseRelationsResponse | null>(null);
   const [history, setHistory] = useState<ExerciseHistoryResponse | null>(null);
+  const [mastery, setMastery] = useState<ExerciseMasteryItem | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -76,20 +82,28 @@ export function ExerciseDetailView({
     setLoading(true);
     setError(null);
     try {
-      const [detailRes, relationsRes, historyRes] = await Promise.all([
+      const [detailRes, relationsRes, historyRes, masteryRes] = await Promise.all([
         fetchExercise(exerciseId),
         fetchExerciseRelations(exerciseId),
         fetchExerciseHistory(exerciseId, { limit: 1 }).catch(() => null),
+        fetchExerciseMastery(exerciseId, { equipment_profile_id: activeProfileId }).catch(
+          () => null,
+        ),
       ]);
       setExercise(detailRes);
       setRelations(relationsRes);
       setHistory(historyRes);
+      setMastery(
+        masteryRes && typeof masteryRes === "object" && "status" in masteryRes && "criteria" in masteryRes
+          ? masteryRes
+          : null,
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load exercise.");
     } finally {
       setLoading(false);
     }
-  }, [exerciseId]);
+  }, [exerciseId, activeProfileId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -106,12 +120,20 @@ export function ExerciseDetailView({
       fetchExercise(exerciseId),
       fetchExerciseRelations(exerciseId),
       fetchExerciseHistory(exerciseId, { limit: 1 }).catch(() => null),
+      fetchExerciseMastery(exerciseId, { equipment_profile_id: activeProfileId }).catch(
+        () => null,
+      ),
     ])
-      .then(([detailRes, relationsRes, historyRes]) => {
+      .then(([detailRes, relationsRes, historyRes, masteryRes]) => {
         if (cancelled) return;
         setExercise(detailRes);
         setRelations(relationsRes);
         setHistory(historyRes);
+        setMastery(
+          masteryRes && typeof masteryRes === "object" && "status" in masteryRes && "criteria" in masteryRes
+            ? masteryRes
+            : null,
+        );
       })
       .catch((err) => {
         if (cancelled) return;
@@ -547,6 +569,13 @@ export function ExerciseDetailView({
             No form cues added yet.
           </p>
         </Card>
+      )}
+
+      {mastery && (
+        <>
+          <SectionHeader title="Mastery & Progression" />
+          <MasteryCard mastery={mastery} onSelectExercise={onSelectExercise} />
+        </>
       )}
 
       <SectionHeader title="Progressions & Regressions" />

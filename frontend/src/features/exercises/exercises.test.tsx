@@ -246,6 +246,9 @@ describe("ExerciseDetailView", () => {
           best_weight_kg: 6,
         });
       }
+      if (url.includes("/mastery")) {
+        return jsonResponse({ detail: "Not found" }, 404);
+      }
       if (url.includes("/media") && method === "POST" && input instanceof Request) {
         mediaPostPayload = (await input.json()) as Record<string, unknown>;
         return jsonResponse(
@@ -354,6 +357,9 @@ describe("ExerciseDetailView", () => {
           best_duration_seconds: null,
           best_weight_kg: null,
         });
+      }
+      if (url.includes("/mastery")) {
+        return jsonResponse({ detail: "Not found" }, 404);
       }
       if (method === "PATCH") {
         return jsonResponse({ ...DETAIL_EXERCISE, name: "Chin-up (edited)" });

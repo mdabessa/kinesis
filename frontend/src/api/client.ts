@@ -38,6 +38,12 @@ export type ExerciseMediaRead = components["schemas"]["ExerciseMediaRead"];
 export type ExerciseRelationsResponse = components["schemas"]["ExerciseRelationsResponse"];
 export type ExerciseRelationItem = components["schemas"]["ExerciseRelationItem"];
 export type ExerciseHistoryResponse = components["schemas"]["ExerciseHistoryResponse"];
+export type MasteryStatus = components["schemas"]["MasteryStatus"];
+export type MasteryCriteria = components["schemas"]["MasteryCriteria"];
+export type ProgressionSuggestion = components["schemas"]["ProgressionSuggestion"];
+export type ExerciseMasteryItem = components["schemas"]["ExerciseMasteryItem"];
+export type MasterySummaryCounts = components["schemas"]["MasterySummaryCounts"];
+export type MasteryOverviewResponse = components["schemas"]["MasteryOverviewResponse"];
 export type MeasurementType = components["schemas"]["MeasurementType"];
 export type ExerciseOrigin = components["schemas"]["ExerciseOrigin"];
 export type MediaType = components["schemas"]["MediaType"];
@@ -697,6 +703,45 @@ export async function fetchExerciseHistory(
   const errPayload: unknown = result.error;
   throw new ApiError(
     `Failed to load exercise history: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
+}
+
+export async function fetchMasteryOverview(
+  params: {
+    movement_family?: string | null;
+    status?: MasteryStatus | null;
+    equipment_profile_id?: number | null;
+  } = {},
+  client: Client<paths> = createApiClient(),
+): Promise<MasteryOverviewResponse> {
+  const result = await client.GET("/api/v1/mastery", {
+    params: { query: params },
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new ApiError(
+    `Failed to load mastery overview: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
+}
+
+export async function fetchExerciseMastery(
+  exerciseId: number,
+  params: { equipment_profile_id?: number | null } = {},
+  client: Client<paths> = createApiClient(),
+): Promise<ExerciseMasteryItem> {
+  const result = await client.GET("/api/v1/exercises/{exercise_id}/mastery", {
+    params: { path: { exercise_id: exerciseId }, query: params },
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new ApiError(
+    `Failed to load exercise mastery: ${formatError(errPayload, result.response.status)}`,
     result.response.status,
   );
 }

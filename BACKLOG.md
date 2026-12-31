@@ -73,7 +73,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
 ## M4 — Calistree Magic (Progressions, Skill Tree & Recovery)
 
 - [x] **T-025** Implement Equipment Profiles (CRUD + filter catalog/routines by active profile).
-- [ ] **T-026** Implement Exercise Mastery tracking & conservative rule-based Auto-Progression suggestions (respects RPE/form quality and multi-session thresholds for tendon/joint safety).
+- [x] **T-026** Implement Exercise Mastery tracking & conservative rule-based Auto-Progression suggestions (respects RPE/form quality and multi-session thresholds for tendon/joint safety).
 - [ ] **T-027** Build interactive Skill Tree / Progression DAG visualization per movement branch (*Locked → Working On → Mastered*).
 - [ ] **T-028** Build Weekly Muscle & Joint Volume / Recovery view.
 - [ ] **T-029** Add Placeholder Exercise Merge/Cleanup workflow (re-link `imported_placeholder` history to canonical exercises cleanly).

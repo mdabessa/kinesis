@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type {
   EquipmentProfileRead,
+  ExerciseMasteryItem,
   ExerciseOrigin,
   ExerciseRead,
   ExerciseSummary,
@@ -22,6 +23,7 @@ export interface ExerciseLibraryViewProps {
   error: string | null;
   equipmentProfiles?: readonly EquipmentProfileRead[];
   activeProfileId?: number | null;
+  masteryByExerciseId?: ReadonlyMap<number, ExerciseMasteryItem>;
   onSelectProfile?: (id: number | null) => void;
   onManageProfiles?: () => void;
   onRetry: () => void;
@@ -35,6 +37,7 @@ export function ExerciseLibraryView({
   error,
   equipmentProfiles = [],
   activeProfileId = null,
+  masteryByExerciseId,
   onSelectProfile,
   onManageProfiles,
   onRetry,
@@ -45,6 +48,7 @@ export function ExerciseLibraryView({
   const [selectedFamily, setSelectedFamily] = useState<string>("all");
   const [selectedEquipment, setSelectedEquipment] = useState<string | null>(null);
   const [selectedOrigin, setSelectedOrigin] = useState<ExerciseOrigin | null>(null);
+  const [masteredOnly, setMasteredOnly] = useState(false);
   const [createOpen, setCreateOpen] = useState(false);
 
   const activeProfile = useMemo(
@@ -57,6 +61,7 @@ export function ExerciseLibraryView({
     selectedFamily !== "all" ||
     selectedEquipment !== null ||
     selectedOrigin !== null ||
+    masteredOnly ||
     activeProfile !== null;
 
   const filteredExercises = useMemo(() => {
@@ -73,15 +78,28 @@ export function ExerciseLibraryView({
       if (selectedOrigin && ex.origin !== selectedOrigin) {
         return false;
       }
+      if (masteredOnly && masteryByExerciseId?.get(ex.id)?.status !== "mastered") {
+        return false;
+      }
       return matchesExerciseQuery(ex, query);
     });
-  }, [exercises, activeProfile, query, selectedFamily, selectedEquipment, selectedOrigin]);
+  }, [
+    exercises,
+    activeProfile,
+    query,
+    selectedFamily,
+    selectedEquipment,
+    selectedOrigin,
+    masteredOnly,
+    masteryByExerciseId,
+  ]);
 
   const clearFilters = () => {
     setQuery("");
     setSelectedFamily("all");
     setSelectedEquipment(null);
     setSelectedOrigin(null);
+    setMasteredOnly(false);
     onSelectProfile?.(null);
   };
 
@@ -245,6 +263,23 @@ export function ExerciseLibraryView({
         >
           Custom
         </button>
+
+        {masteryByExerciseId && (
+          <button
+            type="button"
+            aria-pressed={masteredOnly}
+            onClick={() => setMasteredOnly((prev) => !prev)}
+            className={[
+              "min-h-11 shrink-0 rounded-full border px-gutter-md font-label text-label-sm transition-colors duration-tap-feedback ease-tap-feedback whitespace-nowrap",
+              "focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary",
+              masteredOnly
+                ? "border-pr-gold bg-pr-gold text-on-pr-gold"
+                : "border-dark-outline-variant bg-dark-surface-container-low text-dark-on-surface-variant hover:text-dark-on-surface",
+            ].join(" ")}
+          >
+            Mastered
+          </button>
+        )}
       </div>
 
       {error && (
@@ -297,6 +332,7 @@ export function ExerciseLibraryView({
             <ExerciseRow
               key={exercise.id}
               exercise={exercise}
+              masteryStatus={masteryByExerciseId?.get(exercise.id)?.status}
               onClick={() => onSelectExercise(exercise.id)}
             />
           ))}

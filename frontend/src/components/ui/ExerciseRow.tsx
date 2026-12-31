@@ -1,14 +1,16 @@
 import type { ReactNode } from "react";
-import type { ExerciseSummary } from "../../api/client";
+import type { ExerciseSummary, MasteryStatus } from "../../api/client";
 import {
   formatMeasurementType,
   formatMovementFamily,
 } from "../../utils/exerciseLabels";
+import { formatMasteryStatus, masteryChipVariant } from "../../utils/masteryFormat";
 import { ChevronRightIcon } from "../Icons";
 import { Chip } from "./Chip";
 
 export interface ExerciseRowProps {
   exercise: ExerciseSummary;
+  masteryStatus?: MasteryStatus;
   onClick: () => void;
   trailing?: ReactNode;
   className?: string;
@@ -16,6 +18,7 @@ export interface ExerciseRowProps {
 
 export function ExerciseRow({
   exercise,
+  masteryStatus,
   onClick,
   trailing,
   className = "",
@@ -63,6 +66,11 @@ export function ExerciseRow({
             <Chip variant="placeholder">imported_placeholder</Chip>
           )}
           {isCustom && <Chip variant="primary">Custom</Chip>}
+          {(masteryStatus === "mastered" || masteryStatus === "working_on") && (
+            <Chip variant={masteryChipVariant(masteryStatus)}>
+              {formatMasteryStatus(masteryStatus)}
+            </Chip>
+          )}
         </div>
       </div>
 
