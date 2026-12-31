@@ -5,7 +5,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
 ---
 
 ## MX — Live Tasks
-- [ ] In the AGENTS.md, add a new behavior for creating migration scripts for schema changes. Alembic migrations should be generated whenever a schema change is made to the SQLAlchemy models. 
+- [x] In the AGENTS.md, add a new behavior for creating migration scripts for schema changes. Alembic migrations should be generated whenever a schema change is made to the SQLAlchemy models. 
 
 
 ---
