@@ -24,10 +24,413 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/exercises": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Exercises Endpoint
+         * @description List and filter exercises visible to the current user.
+         */
+        get: operations["list_exercises_endpoint_api_v1_exercises_get"];
+        put?: never;
+        /**
+         * Create Exercise Endpoint
+         * @description Create a custom user exercise.
+         */
+        post: operations["create_exercise_endpoint_api_v1_exercises_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exercises/{exercise_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Exercise Endpoint
+         * @description Retrieve full details for a single exercise.
+         */
+        get: operations["get_exercise_endpoint_api_v1_exercises__exercise_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete Exercise Endpoint
+         * @description Delete a custom exercise owned by the current user.
+         */
+        delete: operations["delete_exercise_endpoint_api_v1_exercises__exercise_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Update Exercise Endpoint
+         * @description Update a custom exercise owned by the current user.
+         */
+        patch: operations["update_exercise_endpoint_api_v1_exercises__exercise_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/exercises/{exercise_id}/relations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Exercise Relations Endpoint
+         * @description Return ordered regressions, progressions, variations, and prerequisites.
+         */
+        get: operations["get_exercise_relations_endpoint_api_v1_exercises__exercise_id__relations_get"];
+        put?: never;
+        /**
+         * Create Exercise Relation Endpoint
+         * @description Create a relation edge from this exercise to another.
+         */
+        post: operations["create_exercise_relation_endpoint_api_v1_exercises__exercise_id__relations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exercises/{exercise_id}/relations/{relation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Exercise Relation Endpoint
+         * @description Delete a relation edge originating from this exercise.
+         */
+        delete: operations["delete_exercise_relation_endpoint_api_v1_exercises__exercise_id__relations__relation_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exercises/{exercise_id}/media": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add Exercise Media Endpoint
+         * @description Attach a media asset or personal reference link to an exercise.
+         */
+        post: operations["add_exercise_media_endpoint_api_v1_exercises__exercise_id__media_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exercises/{exercise_id}/media/{media_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Exercise Media Endpoint
+         * @description Delete a media asset attached to an exercise.
+         */
+        delete: operations["delete_exercise_media_endpoint_api_v1_exercises__exercise_id__media__media_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * ExerciseCreate
+         * @description Payload to create a user-custom exercise.
+         */
+        ExerciseCreate: {
+            /** Name */
+            name: string;
+            /** Slug */
+            slug?: string | null;
+            /** Aliases */
+            aliases?: string[];
+            /** Movement Family */
+            movement_family?: string | null;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /** Form Cues */
+            form_cues?: string[];
+            /** @default reps */
+            measurement_type: components["schemas"]["MeasurementType"];
+            /** Default Equipment */
+            default_equipment?: string[];
+            /** Primary Muscles */
+            primary_muscles?: string[];
+            /** Secondary Muscles */
+            secondary_muscles?: string[];
+            /** Joints */
+            joints?: string[];
+            /**
+             * Difficulty
+             * @default 3
+             */
+            difficulty: number;
+            /** Mastery Criteria */
+            mastery_criteria?: {
+                [key: string]: number;
+            } | null;
+            /** Media */
+            media?: components["schemas"]["ExerciseMediaCreate"][];
+        };
+        /**
+         * ExerciseListResponse
+         * @description Paginated list of exercises.
+         */
+        ExerciseListResponse: {
+            /** Items */
+            items: components["schemas"]["ExerciseSummary"][];
+            /** Total */
+            total: number;
+            /** Limit */
+            limit: number;
+            /** Offset */
+            offset: number;
+        };
+        /**
+         * ExerciseMediaCreate
+         * @description Payload to attach a media asset or personal reference link to an exercise.
+         */
+        ExerciseMediaCreate: {
+            media_type: components["schemas"]["MediaType"];
+            /** Url Or Path */
+            url_or_path: string;
+            /**
+             * License
+             * @default
+             */
+            license: string;
+            /**
+             * Attribution
+             * @default
+             */
+            attribution: string;
+            /**
+             * Publishable
+             * @default false
+             */
+            publishable: boolean;
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
+        };
+        /**
+         * ExerciseMediaRead
+         * @description Serialized media asset row.
+         */
+        ExerciseMediaRead: {
+            media_type: components["schemas"]["MediaType"];
+            /** Url Or Path */
+            url_or_path: string;
+            /**
+             * License
+             * @default
+             */
+            license: string;
+            /**
+             * Attribution
+             * @default
+             */
+            attribution: string;
+            /**
+             * Publishable
+             * @default false
+             */
+            publishable: boolean;
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
+            /** Id */
+            id: number;
+        };
+        /**
+         * ExerciseOrigin
+         * @description Provenance of an exercise definition.
+         * @enum {string}
+         */
+        ExerciseOrigin: "system" | "imported_placeholder" | "user_custom";
+        /**
+         * ExerciseRead
+         * @description Detailed exercise representation including cues, muscles, and media.
+         */
+        ExerciseRead: {
+            /** Id */
+            id: number;
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Aliases */
+            aliases: string[];
+            /** Movement Family */
+            movement_family: string | null;
+            measurement_type: components["schemas"]["MeasurementType"];
+            /** Default Equipment */
+            default_equipment: string[];
+            /** Difficulty */
+            difficulty: number;
+            origin: components["schemas"]["ExerciseOrigin"];
+            /** Owner User Id */
+            owner_user_id: number | null;
+            /** Description */
+            description: string;
+            /** Form Cues */
+            form_cues: string[];
+            /** Primary Muscles */
+            primary_muscles: string[];
+            /** Secondary Muscles */
+            secondary_muscles: string[];
+            /** Joints */
+            joints: string[];
+            /** Mastery Criteria */
+            mastery_criteria: {
+                [key: string]: number;
+            } | null;
+            /** Media */
+            media: components["schemas"]["ExerciseMediaRead"][];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+        };
+        /**
+         * ExerciseRelationCreate
+         * @description Payload to link an exercise to another exercise.
+         */
+        ExerciseRelationCreate: {
+            /** To Exercise Id */
+            to_exercise_id: number;
+            relation_type: components["schemas"]["RelationType"];
+        };
+        /**
+         * ExerciseRelationItem
+         * @description Single directed relation link pointing at a related exercise summary.
+         */
+        ExerciseRelationItem: {
+            /** Id */
+            id: number;
+            relation_type: components["schemas"]["RelationType"];
+            exercise: components["schemas"]["ExerciseSummary"];
+        };
+        /**
+         * ExerciseRelationsResponse
+         * @description Grouped progression/regression/variation/prerequisite links for an exercise.
+         */
+        ExerciseRelationsResponse: {
+            /** Exercise Id */
+            exercise_id: number;
+            /** Regressions */
+            regressions: components["schemas"]["ExerciseRelationItem"][];
+            /** Progressions */
+            progressions: components["schemas"]["ExerciseRelationItem"][];
+            /** Variations */
+            variations: components["schemas"]["ExerciseRelationItem"][];
+            /** Prerequisites */
+            prerequisites: components["schemas"]["ExerciseRelationItem"][];
+        };
+        /**
+         * ExerciseSummary
+         * @description Compact exercise representation for lists and relation links.
+         */
+        ExerciseSummary: {
+            /** Id */
+            id: number;
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Aliases */
+            aliases: string[];
+            /** Movement Family */
+            movement_family: string | null;
+            measurement_type: components["schemas"]["MeasurementType"];
+            /** Default Equipment */
+            default_equipment: string[];
+            /** Difficulty */
+            difficulty: number;
+            origin: components["schemas"]["ExerciseOrigin"];
+            /** Owner User Id */
+            owner_user_id: number | null;
+        };
+        /**
+         * ExerciseUpdate
+         * @description Partial update payload for a user-owned exercise.
+         */
+        ExerciseUpdate: {
+            /** Name */
+            name?: string | null;
+            /** Aliases */
+            aliases?: string[] | null;
+            /** Movement Family */
+            movement_family?: string | null;
+            /** Description */
+            description?: string | null;
+            /** Form Cues */
+            form_cues?: string[] | null;
+            measurement_type?: components["schemas"]["MeasurementType"] | null;
+            /** Default Equipment */
+            default_equipment?: string[] | null;
+            /** Primary Muscles */
+            primary_muscles?: string[] | null;
+            /** Secondary Muscles */
+            secondary_muscles?: string[] | null;
+            /** Joints */
+            joints?: string[] | null;
+            /** Difficulty */
+            difficulty?: number | null;
+            /** Mastery Criteria */
+            mastery_criteria?: {
+                [key: string]: number;
+            } | null;
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
+        };
         /**
          * HealthResponse
          * @description Service and database health status payload.
@@ -47,6 +450,33 @@ export interface components {
              * @enum {string}
              */
             database: "ok" | "error";
+        };
+        /**
+         * MeasurementType
+         * @description How an exercise set is primarily measured.
+         * @enum {string}
+         */
+        MeasurementType: "reps" | "hold_seconds" | "duration_seconds" | "reps_unilateral" | "hold_unilateral";
+        /**
+         * MediaType
+         * @description Type of media attached to an exercise.
+         * @enum {string}
+         */
+        MediaType: "svg_animation" | "lottie" | "static_image" | "video_loop" | "youtube_ref";
+        /**
+         * RelationType
+         * @description Directed relationship between two exercise nodes.
+         * @enum {string}
+         */
+        RelationType: "progression" | "regression" | "variation" | "prerequisite";
+        /** ValidationError */
+        ValidationError: {
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
         };
     };
     responses: never;
@@ -73,6 +503,334 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    list_exercises_endpoint_api_v1_exercises_get: {
+        parameters: {
+            query?: {
+                q?: string | null;
+                movement_family?: string | null;
+                equipment?: string | null;
+                origin?: components["schemas"]["ExerciseOrigin"] | null;
+                measurement_type?: components["schemas"]["MeasurementType"] | null;
+                min_difficulty?: number | null;
+                max_difficulty?: number | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExerciseListResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_exercise_endpoint_api_v1_exercises_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExerciseCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExerciseRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_exercise_endpoint_api_v1_exercises__exercise_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exercise_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExerciseRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_exercise_endpoint_api_v1_exercises__exercise_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exercise_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_exercise_endpoint_api_v1_exercises__exercise_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exercise_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExerciseUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExerciseRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_exercise_relations_endpoint_api_v1_exercises__exercise_id__relations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exercise_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExerciseRelationsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_exercise_relation_endpoint_api_v1_exercises__exercise_id__relations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exercise_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExerciseRelationCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExerciseRelationItem"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_exercise_relation_endpoint_api_v1_exercises__exercise_id__relations__relation_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exercise_id: number;
+                relation_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_exercise_media_endpoint_api_v1_exercises__exercise_id__media_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exercise_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExerciseMediaCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExerciseMediaRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_exercise_media_endpoint_api_v1_exercises__exercise_id__media__media_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exercise_id: number;
+                media_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

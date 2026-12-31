@@ -23,7 +23,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
   - *Acceptance:* Migration upgrades/downgrades cleanly on SQLite; WAL mode and FK constraints enabled; default single user seed works.
 - [x] **T-007** Author curated calisthenics seed catalog JSON (~100–130 exercises prioritized around core bodyweight/parallettes/bar/mobility movements + progression edges) and idempotent seed script.
   - *Acceptance:* Re-running seed script creates zero duplicates; original/public-domain cues; UTF-8 safe; progression/regression edges validated (no broken refs or self-loops).
-- [ ] **T-008** Implement Exercises & Progression Relations API (CRUD, search, filter by movement family / equipment / origin, custom user exercises, media rows).
+- [x] **T-008** Implement Exercises & Progression Relations API (CRUD, search, filter by movement family / equipment / origin, custom user exercises, media rows).
   - *Acceptance:* Full CRUD + filter tests pass (`>= 85%` coverage); relations endpoint returns ordered regressions/progressions/variations.
 - [ ] **T-009** Implement Routines API (CRUD, archive, ordered sections `warmup`/`main`/`cooldown`, weekday schedule, targets for reps/seconds/minutes/weight/rest).
   - *Acceptance:* Tests cover ordering, section updates, validation, and non-destructive editing relative to past sessions.
