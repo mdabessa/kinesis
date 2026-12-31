@@ -56,7 +56,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
   - *Acceptance:* Reloading mid-workout restores draft intact; completing a session offline queues and syncs idempotently when back online.
 - [x] **T-019** Build Workout History & Per-Exercise Progress Charts (session log, PR badges, reps/hold/weight/volume trends).
   - *Acceptance:* Handles both rep-based and time-based exercises plus unilateral sets accurately.
-- [ ] **T-020** Build Data Management screen (Calistree JSON import UI with dry-run & unmapped review + Kinesis JSON backup export/restore).
+- [x] **T-020** Build Data Management screen (Calistree JSON import UI with dry-run & unmapped review + Kinesis JSON backup export/restore).
   - *Acceptance:* Clear preview summary before commit; one-click backup download.
 
 ## M3 — Containerization & Oracle Cloud Deployment

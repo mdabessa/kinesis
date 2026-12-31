@@ -18,14 +18,13 @@ import {
   type SessionRead,
   type SessionSummary,
 } from "./api/client";
-import { DatabaseIcon } from "./components/Icons";
-import { AppShell, Button } from "./components/ui";
+import { AppShell } from "./components/ui";
+import { DataManagementView } from "./features/data/DataManagementView";
 import { ExerciseDetailView } from "./features/exercises/ExerciseDetailView";
 import { ExerciseLibraryView } from "./features/exercises/ExerciseLibraryView";
 import { HistoryView } from "./features/history/HistoryView";
 import { SessionDetailView } from "./features/history/SessionDetailView";
 import { HomeView } from "./features/home/HomeView";
-import { SectionPlaceholder } from "./features/placeholders/SectionPlaceholder";
 import { ActiveWorkoutPlayer } from "./features/player/ActiveWorkoutPlayer";
 import { RoutineEditorView } from "./features/routines/RoutineEditorView";
 import { RoutinesListView } from "./features/routines/RoutinesListView";
@@ -308,7 +307,8 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
         route === "routine_new" ||
         route === "routine_detail" ||
         route === "player" ||
-        route === "history") &&
+        route === "history" ||
+        route === "data") &&
       !exercisesLoaded &&
       !exercisesLoading
     ) {
@@ -553,6 +553,10 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
     },
     [navigate],
   );
+
+  const handleDataMutated = useCallback(async () => {
+    await Promise.all([loadDashboard(includeArchivedRoutines), loadExercises()]);
+  }, [includeArchivedRoutines, loadDashboard, loadExercises]);
 
   const handleExerciseDeleted = useCallback(
     (deletedId: number) => {
@@ -800,17 +804,10 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
           onDeleted={handleSessionDeletedFromHistory}
         />
       ) : route === "data" ? (
-        <SectionPlaceholder
-          title="Data & Import"
-          subtitle="Calistree import & Kinesis backups"
-          taskId="T-020"
-          description="Preview and import Calistree JSON exports with unmapped warnings, or export and restore full Kinesis backups."
-          icon={<DatabaseIcon className="h-5 w-5" />}
-          headerAction={
-            <Button variant="secondary" size="md" onClick={() => navigate("history")}>
-              Back to History
-            </Button>
-          }
+        <DataManagementView
+          exercises={exercises}
+          onBack={() => navigate("history")}
+          onDataMutated={handleDataMutated}
         />
       ) : (
         <HomeView

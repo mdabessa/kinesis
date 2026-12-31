@@ -37,6 +37,14 @@ export type ExerciseHistoryResponse = components["schemas"]["ExerciseHistoryResp
 export type MeasurementType = components["schemas"]["MeasurementType"];
 export type ExerciseOrigin = components["schemas"]["ExerciseOrigin"];
 export type MediaType = components["schemas"]["MediaType"];
+export type CalistreeExportPayload = components["schemas"]["CalistreeExportPayload"];
+export type CalistreeImportRequest = components["schemas"]["CalistreeImportRequest"];
+export type CalistreeImportReport = components["schemas"]["CalistreeImportReport"];
+export type CalistreeMappedExercise = components["schemas"]["CalistreeMappedExercise"];
+export type CalistreeUnmappedExercise = components["schemas"]["CalistreeUnmappedExercise"];
+export type KinesisBackupPayload = components["schemas"]["KinesisBackupPayload"];
+export type KinesisBackupImportRequest = components["schemas"]["KinesisBackupImportRequest"];
+export type KinesisBackupImportReport = components["schemas"]["KinesisBackupImportReport"];
 
 export class ApiError extends Error {
   readonly status: number;
@@ -613,7 +621,55 @@ export async function fetchExerciseHistory(
     return result.data;
   }
   const errPayload: unknown = result.error;
-  throw new Error(
+  throw new ApiError(
     `Failed to load exercise history: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
+}
+
+export async function importCalistree(
+  body: CalistreeImportRequest,
+  client: Client<paths> = createApiClient(),
+): Promise<CalistreeImportReport> {
+  const result = await client.POST("/api/v1/imports/calistree", { body });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new ApiError(
+    `Failed to import Calistree export: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
+}
+
+export async function exportKinesisBackup(
+  download: boolean = false,
+  client: Client<paths> = createApiClient(),
+): Promise<KinesisBackupPayload> {
+  const result = await client.GET("/api/v1/backup/export", {
+    params: { query: { download } },
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new ApiError(
+    `Failed to export backup: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
+}
+
+export async function importKinesisBackup(
+  body: KinesisBackupImportRequest,
+  client: Client<paths> = createApiClient(),
+): Promise<KinesisBackupImportReport> {
+  const result = await client.POST("/api/v1/backup/import", { body });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new ApiError(
+    `Failed to restore backup: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
   );
 }
