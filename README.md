@@ -30,4 +30,14 @@ cd frontend && npm run gen:api
 docker compose up --build
 ```
 
-> **Status:** M0 bootstrap complete (`T-001`–`T-005`). Ready for M1 domain models, seed catalog, and Calistree importer.
+## CI & Container Images
+
+GitHub Actions ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)) runs automatically on pull requests, pushes to `main`, and `v*` tags:
+
+- **Pull requests:** Runs backend checks (`pytest` with coverage report + `85%` floor, `ruff`, `mypy --strict`), frontend checks (`tsc`, `vitest`, Vite PWA build + artifact verification), and an `amd64` container smoke test (startup auto-migrate/seed, healthcheck, `Cache-Control: no-cache`).
+- **Pushes to `main` & `v*` tags:** Also builds and pushes a multi-arch (`linux/amd64,linux/arm64`) image to GitHub Container Registry:
+  `ghcr.io/mdabessa/kinesis:latest` (plus `sha-<commit>` and semver tags).
+
+Images are always built in CI — **never** on the 500 MB RAM Oracle Cloud VPS.
+
+> **Status:** M0–M2 complete (`T-001`–`T-020`), production container tuned (`T-021`), and CI/GHCR pipeline added (`T-022`). Next: Oracle Cloud VPS deployment runbook (`T-023`).
