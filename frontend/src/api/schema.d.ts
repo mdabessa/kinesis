@@ -452,10 +452,307 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/backup/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export Backup Endpoint
+         * @description Export all user training data as a schema-versioned JSON backup.
+         */
+        get: operations["export_backup_endpoint_api_v1_backup_export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backup/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Import Backup Endpoint
+         * @description Preview or idempotently restore a Kinesis JSON backup.
+         */
+        post: operations["import_backup_endpoint_api_v1_backup_import_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * BackupEquipmentProfile
+         * @description Portable equipment profile snapshot.
+         */
+        BackupEquipmentProfile: {
+            /** Name */
+            name: string;
+            /** Equipment */
+            equipment?: string[];
+            /**
+             * Is Default
+             * @default false
+             */
+            is_default: boolean;
+        };
+        /**
+         * BackupExercise
+         * @description Portable custom, placeholder, or media-annotated exercise snapshot.
+         */
+        BackupExercise: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Aliases */
+            aliases?: string[];
+            /** Movement Family */
+            movement_family?: string | null;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /** Form Cues */
+            form_cues?: string[];
+            /** @default reps */
+            measurement_type: components["schemas"]["MeasurementType"];
+            /** Default Equipment */
+            default_equipment?: string[];
+            /** Primary Muscles */
+            primary_muscles?: string[];
+            /** Secondary Muscles */
+            secondary_muscles?: string[];
+            /** Joints */
+            joints?: string[];
+            /**
+             * Difficulty
+             * @default 3
+             */
+            difficulty: number;
+            /** Mastery Criteria */
+            mastery_criteria?: {
+                [key: string]: number;
+            } | null;
+            /** @default user_custom */
+            origin: components["schemas"]["ExerciseOrigin"];
+            /** Media */
+            media?: components["schemas"]["BackupMedia"][];
+        };
+        /**
+         * BackupMedia
+         * @description Portable exercise media snapshot.
+         */
+        BackupMedia: {
+            media_type: components["schemas"]["MediaType"];
+            /** Url Or Path */
+            url_or_path: string;
+            /**
+             * License
+             * @default
+             */
+            license: string;
+            /**
+             * Attribution
+             * @default
+             */
+            attribution: string;
+            /**
+             * Publishable
+             * @default false
+             */
+            publishable: boolean;
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
+        };
+        /**
+         * BackupRelation
+         * @description Portable directed exercise relation using exercise slugs.
+         */
+        BackupRelation: {
+            /** From Slug */
+            from_slug: string;
+            /** To Slug */
+            to_slug: string;
+            relation_type: components["schemas"]["RelationType"];
+        };
+        /**
+         * BackupRoutine
+         * @description Portable workout routine snapshot.
+         */
+        BackupRoutine: {
+            /** Name */
+            name: string;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /** Scheduled Weekdays */
+            scheduled_weekdays?: number[];
+            /**
+             * Is Archived
+             * @default false
+             */
+            is_archived: boolean;
+            /** Exercises */
+            exercises?: components["schemas"]["BackupRoutineExercise"][];
+        };
+        /**
+         * BackupRoutineExercise
+         * @description Portable planned exercise row inside a routine.
+         */
+        BackupRoutineExercise: {
+            /** Exercise Slug */
+            exercise_slug: string;
+            /** @default main */
+            section: components["schemas"]["WorkoutSection"];
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
+            /**
+             * Target Sets
+             * @default 3
+             */
+            target_sets: number;
+            /** Target Reps */
+            target_reps?: number | null;
+            /** Target Duration Seconds */
+            target_duration_seconds?: number | null;
+            /** Target Weight Kg */
+            target_weight_kg?: number | null;
+            /** Target Rest Seconds */
+            target_rest_seconds?: number | null;
+            /** Equipment Override */
+            equipment_override?: string | null;
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+        };
+        /**
+         * BackupSession
+         * @description Portable workout session snapshot.
+         */
+        BackupSession: {
+            /** Routine Name */
+            routine_name?: string | null;
+            /**
+             * Name
+             * @default
+             */
+            name: string;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Ended At */
+            ended_at?: string | null;
+            /**
+             * Paused Duration Seconds
+             * @default 0
+             */
+            paused_duration_seconds: number;
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+            /** External Source */
+            external_source?: string | null;
+            /** External Id */
+            external_id?: string | null;
+            /** Exercises */
+            exercises?: components["schemas"]["BackupSessionExercise"][];
+        };
+        /**
+         * BackupSessionExercise
+         * @description Portable session exercise entry referencing exercise by slug.
+         */
+        BackupSessionExercise: {
+            /** Exercise Slug */
+            exercise_slug: string;
+            /** @default main */
+            section: components["schemas"]["WorkoutSection"];
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+            /** Sets */
+            sets?: components["schemas"]["BackupSessionSet"][];
+        };
+        /**
+         * BackupSessionSet
+         * @description Portable workout set snapshot.
+         */
+        BackupSessionSet: {
+            /**
+             * Set Order
+             * @default 1
+             */
+            set_order: number;
+            /** Reps */
+            reps?: number | null;
+            /** Reps Other Side */
+            reps_other_side?: number | null;
+            /** Duration Seconds */
+            duration_seconds?: number | null;
+            /** Duration Other Side */
+            duration_other_side?: number | null;
+            /** Weight Kg */
+            weight_kg?: number | null;
+            /** Weight Other Side */
+            weight_other_side?: number | null;
+            /** Length M */
+            length_m?: number | null;
+            /** Band Assistance */
+            band_assistance?: string | null;
+            /** Tempo */
+            tempo?: string | null;
+            /** Rpe */
+            rpe?: number | null;
+            /**
+             * Is Eccentric
+             * @default false
+             */
+            is_eccentric: boolean;
+            /**
+             * Is Skipped
+             * @default false
+             */
+            is_skipped: boolean;
+            /** Completed At */
+            completed_at?: string | null;
+        };
         /**
          * CalistreeExerciseItemInput
          * @description Raw exercise entry inside a Calistree session.
@@ -954,6 +1251,87 @@ export interface components {
              * @enum {string}
              */
             database: "ok" | "error";
+        };
+        /**
+         * KinesisBackupImportReport
+         * @description Summary returned after previewing or applying a backup restore.
+         */
+        KinesisBackupImportReport: {
+            /** Dry Run */
+            dry_run: boolean;
+            /** Schema Version */
+            schema_version: number;
+            /** Equipment Profiles Created */
+            equipment_profiles_created: number;
+            /** Equipment Profiles Skipped */
+            equipment_profiles_skipped: number;
+            /** Exercises Created */
+            exercises_created: number;
+            /** Exercises Skipped */
+            exercises_skipped: number;
+            /** Media Created */
+            media_created: number;
+            /** Media Skipped */
+            media_skipped: number;
+            /** Relations Created */
+            relations_created: number;
+            /** Relations Skipped */
+            relations_skipped: number;
+            /** Routines Created */
+            routines_created: number;
+            /** Routines Skipped */
+            routines_skipped: number;
+            /** Sessions Created */
+            sessions_created: number;
+            /** Sessions Skipped */
+            sessions_skipped: number;
+            /** Sets Created */
+            sets_created: number;
+            /** Warnings */
+            warnings: string[];
+        };
+        /**
+         * KinesisBackupImportRequest
+         * @description Request body for restoring a Kinesis JSON backup.
+         */
+        KinesisBackupImportRequest: {
+            payload: components["schemas"]["KinesisBackupPayload"];
+            /**
+             * Dry Run
+             * @default false
+             */
+            dry_run: boolean;
+        };
+        /**
+         * KinesisBackupPayload
+         * @description Top-level schema-versioned Kinesis JSON backup document.
+         */
+        KinesisBackupPayload: {
+            /**
+             * Schema Version
+             * @default 1
+             */
+            schema_version: number;
+            /**
+             * App
+             * @default Kinesis
+             */
+            app: string;
+            /**
+             * Exported At
+             * Format: date-time
+             */
+            exported_at: string;
+            /** Equipment Profiles */
+            equipment_profiles?: components["schemas"]["BackupEquipmentProfile"][];
+            /** Exercises */
+            exercises?: components["schemas"]["BackupExercise"][];
+            /** Relations */
+            relations?: components["schemas"]["BackupRelation"][];
+            /** Routines */
+            routines?: components["schemas"]["BackupRoutine"][];
+            /** Sessions */
+            sessions?: components["schemas"]["BackupSession"][];
         };
         /**
          * LastPerformedResponse
@@ -2526,6 +2904,70 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CalistreeImportReport"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_backup_endpoint_api_v1_backup_export_get: {
+        parameters: {
+            query?: {
+                download?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KinesisBackupPayload"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    import_backup_endpoint_api_v1_backup_import_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["KinesisBackupImportRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KinesisBackupImportReport"];
                 };
             };
             /** @description Validation Error */

@@ -31,7 +31,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
   - *Acceptance:* Supports unilateral L/R, holds, duration, weight, length, band assistance, tempo, RPE, eccentric, and skipped sets; modifying a session never mutates its routine template.
 - [x] **T-011** Implement Calistree JSON Importer (CLI + API endpoint).
   - *Acceptance:* Dry-run preview with unmapped warnings; skips empty `recordedSets: []` by default; maps `repsOS`/`timeOS`/`weightOS`, `length`, `isEccentric`, `isSkipped`; alias/normalization map (e.g., `Weighted pullup` → `Pullup` keeping weight); creates `imported_placeholder` for unmapped UTF-8 names; idempotent on `(user_id, external_source, external_id)`; tested with small synthetic fixtures only.
-- [ ] **T-012** Implement schema-versioned full JSON Export & Import backup endpoints.
+- [x] **T-012** Implement schema-versioned full JSON Export & Import backup endpoints.
   - *Acceptance:* Round-trip export → fresh DB import preserves routines, custom/placeholder exercises, relations, sessions, and sets without duplication.
 
 ## M2 — MVP PWA Frontend
