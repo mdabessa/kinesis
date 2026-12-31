@@ -240,4 +240,108 @@ describe("App shell and Home flow", () => {
     fireEvent.click(screen.getByRole("button", { name: "Back to History" }));
     expect(screen.getByRole("heading", { name: "History" })).toBeInTheDocument();
   });
+
+  it("navigates from Home to Exercises, opens Exercise Detail, and returns with mini-bar docked", async () => {
+    const sampleExercise = {
+      id: 7,
+      slug: "archer-pushup",
+      name: "Archer Pushup",
+      aliases: ["Flexão arqueiro"],
+      movement_family: "push",
+      measurement_type: "reps_unilateral",
+      default_equipment: ["floor"],
+      difficulty: 6,
+      origin: "system",
+      owner_user_id: null,
+    };
+
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = input instanceof Request ? input.url : String(input);
+      if (url.includes("/api/v1/health")) {
+        return jsonResponse({ status: "ok", app: "Kinesis", version: "0.1.0", database: "ok" });
+      }
+      if (url.includes("/api/v1/routines")) {
+        return jsonResponse({ items: [], total: 0 });
+      }
+      if (url.includes("/api/v1/sessions") && url.includes("status=active")) {
+        return jsonResponse({
+          items: [
+            makeSessionSummary({
+              id: 55,
+              name: "Push Day",
+              ended_at: null,
+              active_duration_seconds: null,
+              is_completed: false,
+            }),
+          ],
+          total: 1,
+          limit: 1,
+          offset: 0,
+        });
+      }
+      if (url.includes("/api/v1/sessions")) {
+        return jsonResponse({ items: [], total: 0, limit: 30, offset: 0 });
+      }
+      if (url.includes("/api/v1/exercises/7/relations")) {
+        return jsonResponse({
+          exercise_id: 7,
+          regressions: [],
+          progressions: [],
+          variations: [],
+          prerequisites: [],
+        });
+      }
+      if (url.includes("/api/v1/exercises/7/history")) {
+        return jsonResponse({
+          exercise_id: 7,
+          exercise: sampleExercise,
+          entries: [],
+          total: 0,
+          best_reps: null,
+          best_duration_seconds: null,
+          best_weight_kg: null,
+        });
+      }
+      if (url.includes("/api/v1/exercises/7")) {
+        return jsonResponse({
+          ...sampleExercise,
+          description: "Unilateral push progression.",
+          form_cues: ["Keep straight arm locked"],
+          primary_muscles: ["chest"],
+          secondary_muscles: ["triceps"],
+          joints: ["shoulder"],
+          mastery_criteria: null,
+          media: [],
+          created_at: "2026-01-01T00:00:00Z",
+          updated_at: "2026-01-01T00:00:00Z",
+        });
+      }
+      if (url.includes("/api/v1/exercises")) {
+        return jsonResponse({ items: [sampleExercise], total: 1, limit: 200, offset: 0 });
+      }
+      return jsonResponse({}, 404);
+    });
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "Resume Push Day" })).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Exercises" }));
+    const row = await screen.findByText("Archer Pushup");
+    expect(screen.getByRole("button", { name: "Resume Push Day" })).toBeInTheDocument();
+
+    fireEvent.click(row);
+    await waitFor(() => {
+      expect(screen.getByText("Keep straight arm locked")).toBeInTheDocument();
+    });
+    expect(window.location.pathname).toBe("/exercises/7");
+    expect(screen.getByRole("button", { name: "Resume Push Day" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Back to Exercises" }));
+    expect(window.location.pathname).toBe("/exercises");
+    expect(screen.getByRole("heading", { name: "Exercises" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Resume Push Day" })).toBeInTheDocument();
+  });
 });

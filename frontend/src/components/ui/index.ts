@@ -9,5 +9,7 @@ export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from ".
 export { Card, type CardProps, type CardVariant } from "./Card";
 export { Chip, type ChipProps, type ChipVariant } from "./Chip";
 export { EmptyState, type EmptyStateProps } from "./EmptyState";
+export { ExerciseRow, type ExerciseRowProps } from "./ExerciseRow";
 export { MetricStrip, type MetricItem, type MetricStripProps } from "./MetricStrip";
+export { ProgressionStrip, type ProgressionStripProps } from "./ProgressionStrip";
 export { SectionHeader, type SectionHeaderProps } from "./SectionHeader";

@@ -8,6 +8,19 @@ export type SessionListResponse = components["schemas"]["SessionListResponse"];
 export type SessionSummary = components["schemas"]["SessionSummary"];
 export type SessionRead = components["schemas"]["SessionRead"];
 export type SessionCreate = components["schemas"]["SessionCreate"];
+export type ExerciseSummary = components["schemas"]["ExerciseSummary"];
+export type ExerciseRead = components["schemas"]["ExerciseRead"];
+export type ExerciseListResponse = components["schemas"]["ExerciseListResponse"];
+export type ExerciseCreate = components["schemas"]["ExerciseCreate"];
+export type ExerciseUpdate = components["schemas"]["ExerciseUpdate"];
+export type ExerciseMediaCreate = components["schemas"]["ExerciseMediaCreate"];
+export type ExerciseMediaRead = components["schemas"]["ExerciseMediaRead"];
+export type ExerciseRelationsResponse = components["schemas"]["ExerciseRelationsResponse"];
+export type ExerciseRelationItem = components["schemas"]["ExerciseRelationItem"];
+export type ExerciseHistoryResponse = components["schemas"]["ExerciseHistoryResponse"];
+export type MeasurementType = components["schemas"]["MeasurementType"];
+export type ExerciseOrigin = components["schemas"]["ExerciseOrigin"];
+export type MediaType = components["schemas"]["MediaType"];
 
 export function createApiClient(
   baseUrl: string = typeof window !== "undefined" ? window.location.origin : "",
@@ -17,6 +30,9 @@ export function createApiClient(
 
 function formatError(errorPayload: unknown, status: number): string {
   if (errorPayload && typeof errorPayload === "object") {
+    if ("detail" in errorPayload && typeof errorPayload.detail === "string") {
+      return errorPayload.detail;
+    }
     return JSON.stringify(errorPayload);
   }
   return `HTTP ${status}`;
@@ -85,4 +101,170 @@ export async function createSession(
   }
   const errPayload: unknown = result.error;
   throw new Error(`Failed to start session: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function fetchExercises(
+  params: {
+    q?: string | null;
+    movement_family?: string | null;
+    equipment?: string | null;
+    origin?: ExerciseOrigin | null;
+    measurement_type?: MeasurementType | null;
+    min_difficulty?: number | null;
+    max_difficulty?: number | null;
+    limit?: number;
+    offset?: number;
+  } = {},
+  client: Client<paths> = createApiClient(),
+): Promise<ExerciseListResponse> {
+  const result = await client.GET("/api/v1/exercises", {
+    params: { query: params },
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(`Failed to load exercises: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function fetchAllExercises(
+  client: Client<paths> = createApiClient(),
+): Promise<ExerciseSummary[]> {
+  const pageSize = 200;
+  const first = await fetchExercises({ limit: pageSize, offset: 0 }, client);
+  const all = [...first.items];
+  let offset = first.items.length;
+
+  while (offset < first.total && first.items.length > 0) {
+    const page = await fetchExercises({ limit: pageSize, offset }, client);
+    if (page.items.length === 0) break;
+    all.push(...page.items);
+    offset += page.items.length;
+  }
+
+  return all;
+}
+
+export async function fetchExercise(
+  exerciseId: number,
+  client: Client<paths> = createApiClient(),
+): Promise<ExerciseRead> {
+  const result = await client.GET("/api/v1/exercises/{exercise_id}", {
+    params: { path: { exercise_id: exerciseId } },
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(`Failed to load exercise: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function createExercise(
+  body: ExerciseCreate,
+  client: Client<paths> = createApiClient(),
+): Promise<ExerciseRead> {
+  const result = await client.POST("/api/v1/exercises", { body });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(`Failed to create exercise: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function updateExercise(
+  exerciseId: number,
+  body: ExerciseUpdate,
+  client: Client<paths> = createApiClient(),
+): Promise<ExerciseRead> {
+  const result = await client.PATCH("/api/v1/exercises/{exercise_id}", {
+    params: { path: { exercise_id: exerciseId } },
+    body,
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(`Failed to update exercise: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function deleteExercise(
+  exerciseId: number,
+  client: Client<paths> = createApiClient(),
+): Promise<void> {
+  const result = await client.DELETE("/api/v1/exercises/{exercise_id}", {
+    params: { path: { exercise_id: exerciseId } },
+  });
+  if (result.response.ok) {
+    return;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(`Failed to delete exercise: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function fetchExerciseRelations(
+  exerciseId: number,
+  client: Client<paths> = createApiClient(),
+): Promise<ExerciseRelationsResponse> {
+  const result = await client.GET("/api/v1/exercises/{exercise_id}/relations", {
+    params: { path: { exercise_id: exerciseId } },
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(
+    `Failed to load exercise relations: ${formatError(errPayload, result.response.status)}`,
+  );
+}
+
+export async function addExerciseMedia(
+  exerciseId: number,
+  body: ExerciseMediaCreate,
+  client: Client<paths> = createApiClient(),
+): Promise<ExerciseMediaRead> {
+  const result = await client.POST("/api/v1/exercises/{exercise_id}/media", {
+    params: { path: { exercise_id: exerciseId } },
+    body,
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(
+    `Failed to add reference link: ${formatError(errPayload, result.response.status)}`,
+  );
+}
+
+export async function deleteExerciseMedia(
+  exerciseId: number,
+  mediaId: number,
+  client: Client<paths> = createApiClient(),
+): Promise<void> {
+  const result = await client.DELETE("/api/v1/exercises/{exercise_id}/media/{media_id}", {
+    params: { path: { exercise_id: exerciseId, media_id: mediaId } },
+  });
+  if (result.response.ok) {
+    return;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(
+    `Failed to remove reference link: ${formatError(errPayload, result.response.status)}`,
+  );
+}
+
+export async function fetchExerciseHistory(
+  exerciseId: number,
+  params: { limit?: number } = {},
+  client: Client<paths> = createApiClient(),
+): Promise<ExerciseHistoryResponse> {
+  const result = await client.GET("/api/v1/exercises/{exercise_id}/history", {
+    params: { path: { exercise_id: exerciseId }, query: params },
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new Error(
+    `Failed to load exercise history: ${formatError(errPayload, result.response.status)}`,
+  );
 }

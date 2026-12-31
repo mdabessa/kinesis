@@ -7,7 +7,9 @@ import {
   BottomSheet,
   Button,
   Chip,
+  ExerciseRow,
   MetricStrip,
+  ProgressionStrip,
 } from "./index";
 
 describe("UI primitives", () => {
@@ -159,5 +161,62 @@ describe("UI primitives", () => {
     const wrapperWithMini = container.querySelector(".pb-36");
     expect(wrapperWithMini).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Resume Upper Pull" })).toBeInTheDocument();
+  });
+
+  it("renders ExerciseRow with UTF-8 alias subtitle and imported_placeholder badge", () => {
+    const onClick = vi.fn();
+    render(
+      <ExerciseRow
+        exercise={{
+          id: 9,
+          slug: "flexao-diamante",
+          name: "Diamond Pushup",
+          aliases: ["Flexão diamante"],
+          movement_family: "push",
+          measurement_type: "reps",
+          default_equipment: ["floor"],
+          difficulty: 4,
+          origin: "imported_placeholder",
+          owner_user_id: 1,
+        }}
+        onClick={onClick}
+      />,
+    );
+
+    const row = screen.getByRole("button", { name: /Diamond Pushup/ });
+    expect(row).toHaveTextContent("aka: Flexão diamante");
+    expect(row).toHaveTextContent("imported_placeholder");
+    expect(row).toHaveTextContent("Lv 4");
+    fireEvent.click(row);
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("renders ProgressionStrip with current step highlight and clickable neighbors", () => {
+    const onSelect = vi.fn();
+    const base = {
+      aliases: [],
+      movement_family: "push",
+      measurement_type: "reps" as const,
+      default_equipment: ["floor"],
+      origin: "system" as const,
+      owner_user_id: null,
+    };
+    render(
+      <ProgressionStrip
+        currentName="Diamond Pushup"
+        regressions={[{ ...base, id: 1, slug: "pushup", name: "Pushup", difficulty: 2 }]}
+        progressions={[{ ...base, id: 3, slug: "archer", name: "Archer Pushup", difficulty: 6 }]}
+        onSelectExercise={onSelect}
+      />,
+    );
+
+    const current = screen.getByText("Diamond Pushup");
+    expect(current).toHaveAttribute("aria-current", "step");
+
+    fireEvent.click(screen.getByRole("button", { name: "Pushup" }));
+    expect(onSelect).toHaveBeenCalledWith(1);
+
+    fireEvent.click(screen.getByRole("button", { name: "Archer Pushup" }));
+    expect(onSelect).toHaveBeenCalledWith(3);
   });
 });

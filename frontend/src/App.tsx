@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   createSession,
+  fetchAllExercises,
   fetchHealth,
   fetchRoutines,
   fetchSessions,
+  type ExerciseRead,
+  type ExerciseSummary,
   type HealthResponse,
   type RoutineSummary,
   type SessionRead,
@@ -11,11 +14,12 @@ import {
 } from "./api/client";
 import {
   DatabaseIcon,
-  ExercisesIcon,
   HistoryIcon,
   RoutinesIcon,
 } from "./components/Icons";
 import { AppShell, Button } from "./components/ui";
+import { ExerciseDetailView } from "./features/exercises/ExerciseDetailView";
+import { ExerciseLibraryView } from "./features/exercises/ExerciseLibraryView";
 import { HomeView } from "./features/home/HomeView";
 import { SectionPlaceholder } from "./features/placeholders/SectionPlaceholder";
 import { ActiveWorkoutShell } from "./features/player/ActiveWorkoutShell";
@@ -40,8 +44,28 @@ function toSessionSummary(detail: SessionRead): SessionSummary {
   };
 }
 
+function toExerciseSummary(detail: ExerciseRead): ExerciseSummary {
+  return {
+    id: detail.id,
+    slug: detail.slug,
+    name: detail.name,
+    aliases: detail.aliases,
+    movement_family: detail.movement_family,
+    measurement_type: detail.measurement_type,
+    default_equipment: detail.default_equipment,
+    difficulty: detail.difficulty,
+    origin: detail.origin,
+    owner_user_id: detail.owner_user_id,
+  };
+}
+
+function sortExercises(items: ExerciseSummary[]): ExerciseSummary[] {
+  return [...items].sort((a, b) => a.name.localeCompare(b.name));
+}
+
 export function App() {
-  const { route, activeTab, navigate, minimizePlayer } = useAppRoute();
+  const { route, exerciseId, activeTab, navigate, navigateToExercise, minimizePlayer } =
+    useAppRoute();
   const isOnline = useOnlineStatus();
 
   const [health, setHealth] = useState<HealthResponse | null>(null);
@@ -53,6 +77,11 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [startingSession, setStartingSession] = useState(false);
   const [nowMs, setNowMs] = useState(() => Date.now());
+
+  const [exercises, setExercises] = useState<ExerciseSummary[]>([]);
+  const [exercisesLoaded, setExercisesLoaded] = useState(false);
+  const [exercisesLoading, setExercisesLoading] = useState(false);
+  const [exercisesError, setExercisesError] = useState<string | null>(null);
 
   const loadDashboard = useCallback(async () => {
     setLoading(true);
@@ -80,9 +109,29 @@ export function App() {
     }
   }, []);
 
+  const loadExercises = useCallback(async () => {
+    setExercisesLoading(true);
+    setExercisesError(null);
+    try {
+      const items = await fetchAllExercises();
+      setExercises(sortExercises(items));
+      setExercisesLoaded(true);
+    } catch (err) {
+      setExercisesError(err instanceof Error ? err.message : "Unable to load exercises");
+    } finally {
+      setExercisesLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     void loadDashboard();
   }, [loadDashboard]);
+
+  useEffect(() => {
+    if (route === "exercises" && !exercisesLoaded && !exercisesLoading) {
+      void loadExercises();
+    }
+  }, [route, exercisesLoaded, exercisesLoading, loadExercises]);
 
   useEffect(() => {
     if (!activeSession) return;
@@ -134,6 +183,28 @@ export function App() {
       setStartingSession(false);
     }
   }, [navigate]);
+
+  const handleExerciseCreated = useCallback((created: ExerciseRead) => {
+    setExercises((prev) => sortExercises([...prev, toExerciseSummary(created)]));
+    setExercisesLoaded(true);
+  }, []);
+
+  const handleExerciseUpdated = useCallback((updated: ExerciseRead) => {
+    const summary = toExerciseSummary(updated);
+    setExercises((prev) => {
+      const exists = prev.some((item) => item.id === summary.id);
+      if (!exists) return prev;
+      return sortExercises(prev.map((item) => (item.id === summary.id ? summary : item)));
+    });
+  }, []);
+
+  const handleExerciseDeleted = useCallback(
+    (deletedId: number) => {
+      setExercises((prev) => prev.filter((item) => item.id !== deletedId));
+      navigate("exercises");
+    },
+    [navigate],
+  );
 
   const elapsedSeconds = activeSession
     ? computeSessionElapsedSeconds(
@@ -187,12 +258,22 @@ export function App() {
           icon={<RoutinesIcon className="h-5 w-5" />}
         />
       ) : route === "exercises" ? (
-        <SectionPlaceholder
-          title="Exercises"
-          subtitle="Calisthenics catalog & progressions"
-          taskId="T-014"
-          description="Search UTF-8 names and aliases, filter by movement family or equipment, and browse progressions and custom exercises."
-          icon={<ExercisesIcon className="h-5 w-5" />}
+        <ExerciseLibraryView
+          exercises={exercises}
+          loading={exercisesLoading}
+          error={exercisesError}
+          onRetry={() => void loadExercises()}
+          onSelectExercise={navigateToExercise}
+          onExerciseCreated={handleExerciseCreated}
+        />
+      ) : route === "exercise_detail" && exerciseId !== null ? (
+        <ExerciseDetailView
+          exerciseId={exerciseId}
+          onBack={() => navigate("exercises")}
+          onSelectExercise={navigateToExercise}
+          onOpenHistory={() => navigate("history")}
+          onExerciseUpdated={handleExerciseUpdated}
+          onExerciseDeleted={handleExerciseDeleted}
         />
       ) : route === "history" ? (
         <SectionPlaceholder

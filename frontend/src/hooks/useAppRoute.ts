@@ -1,9 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 import type { TopLevelTab } from "../components/ui/BottomNav";
 
-export type AppRoute = TopLevelTab | "data" | "player";
+export type AppRoute = TopLevelTab | "exercise_detail" | "data" | "player";
 
-const ROUTE_PATHS: Record<AppRoute, string> = {
+interface ParsedLocation {
+  route: AppRoute;
+  exerciseId: number | null;
+}
+
+const ROUTE_PATHS: Record<Exclude<AppRoute, "exercise_detail">, string> = {
   home: "/",
   routines: "/routines",
   exercises: "/exercises",
@@ -12,54 +17,67 @@ const ROUTE_PATHS: Record<AppRoute, string> = {
   player: "/session",
 };
 
-function parseRouteFromPath(pathname: string): AppRoute {
+function parseLocation(pathname: string): ParsedLocation {
   const normalized = pathname.replace(/\/+$/, "") || "/";
+  const detailMatch = /^\/exercises\/(\d+)$/.exec(normalized);
+  if (detailMatch && detailMatch[1]) {
+    return { route: "exercise_detail", exerciseId: Number(detailMatch[1]) };
+  }
   switch (normalized) {
     case "/routines":
-      return "routines";
+      return { route: "routines", exerciseId: null };
     case "/exercises":
-      return "exercises";
+      return { route: "exercises", exerciseId: null };
     case "/history":
-      return "history";
+      return { route: "history", exerciseId: null };
     case "/data":
-      return "data";
+      return { route: "data", exerciseId: null };
     case "/session":
-      return "player";
+      return { route: "player", exerciseId: null };
     default:
-      return "home";
+      return { route: "home", exerciseId: null };
   }
 }
 
 export function routeToTab(route: AppRoute): TopLevelTab {
   if (route === "data") return "history";
+  if (route === "exercise_detail") return "exercises";
   if (route === "player") return "home";
   return route;
 }
 
 export function useAppRoute() {
-  const [route, setRoute] = useState<AppRoute>(() =>
-    typeof window !== "undefined" ? parseRouteFromPath(window.location.pathname) : "home",
+  const [location, setLocation] = useState<ParsedLocation>(() =>
+    typeof window !== "undefined"
+      ? parseLocation(window.location.pathname)
+      : { route: "home", exerciseId: null },
   );
   const [lastTab, setLastTab] = useState<TopLevelTab>(() => {
     const initial =
-      typeof window !== "undefined" ? parseRouteFromPath(window.location.pathname) : "home";
-    return routeToTab(initial);
+      typeof window !== "undefined"
+        ? parseLocation(window.location.pathname)
+        : { route: "home" as AppRoute, exerciseId: null };
+    return routeToTab(initial.route);
   });
 
   useEffect(() => {
     const handlePopState = () => {
-      const next = parseRouteFromPath(window.location.pathname);
-      setRoute(next);
-      if (next !== "player" && next !== "data") {
-        setLastTab(next);
+      const next = parseLocation(window.location.pathname);
+      setLocation(next);
+      if (next.route !== "player" && next.route !== "data" && next.route !== "exercise_detail") {
+        setLastTab(next.route);
+      } else if (next.route === "exercise_detail") {
+        setLastTab("exercises");
+      } else if (next.route === "data") {
+        setLastTab("history");
       }
     };
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
-  const navigate = useCallback((next: AppRoute) => {
-    setRoute(next);
+  const navigate = useCallback((next: Exclude<AppRoute, "exercise_detail">) => {
+    setLocation({ route: next, exerciseId: null });
     if (next !== "player" && next !== "data") {
       setLastTab(next);
     } else if (next === "data") {
@@ -71,8 +89,17 @@ export function useAppRoute() {
     }
   }, []);
 
+  const navigateToExercise = useCallback((exerciseId: number) => {
+    setLocation({ route: "exercise_detail", exerciseId });
+    setLastTab("exercises");
+    const targetPath = `/exercises/${exerciseId}`;
+    if (typeof window !== "undefined" && window.location.pathname !== targetPath) {
+      window.history.pushState({}, "", targetPath);
+    }
+  }, []);
+
   const minimizePlayer = useCallback(() => {
-    setRoute(lastTab);
+    setLocation({ route: lastTab, exerciseId: null });
     const targetPath = ROUTE_PATHS[lastTab];
     if (typeof window !== "undefined" && window.location.pathname !== targetPath) {
       window.history.pushState({}, "", targetPath);
@@ -80,9 +107,11 @@ export function useAppRoute() {
   }, [lastTab]);
 
   return {
-    route,
-    activeTab: route === "player" ? lastTab : routeToTab(route),
+    route: location.route,
+    exerciseId: location.exerciseId,
+    activeTab: location.route === "player" ? lastTab : routeToTab(location.route),
     navigate,
+    navigateToExercise,
     minimizePlayer,
   };
 }
