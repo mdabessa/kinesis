@@ -76,7 +76,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
 - [x] **T-026** Implement Exercise Mastery tracking & conservative rule-based Auto-Progression suggestions (respects RPE/form quality and multi-session thresholds for tendon/joint safety).
 - [x] **T-027** Build interactive Skill Tree / Progression DAG visualization per movement branch (*Locked → Working On → Mastered*).
 - [x] **T-028** Build Weekly Muscle & Joint Volume / Recovery view.
-- [ ] **T-029** Add Placeholder Exercise Merge/Cleanup workflow (re-link `imported_placeholder` history to canonical exercises cleanly).
+- [x] **T-029** Add Placeholder Exercise Merge/Cleanup workflow (re-link `imported_placeholder` history to canonical exercises cleanly).
 
 ## M5 — Media & Public Web Readiness
 

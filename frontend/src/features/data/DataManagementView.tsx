@@ -5,6 +5,7 @@ import {
   importKinesisBackup,
   type CalistreeExportPayload,
   type CalistreeImportReport,
+  type ExerciseMergeReport,
   type ExerciseSummary,
   type KinesisBackupImportReport,
   type KinesisBackupPayload,
@@ -17,6 +18,7 @@ import {
   downloadJsonFile,
   readJsonFile,
 } from "../../utils/fileHelpers";
+import { PlaceholderMergeSheet } from "../exercises/PlaceholderMergeSheet";
 import { ExercisePickerSheet } from "../routines/ExercisePickerSheet";
 
 export interface DataManagementViewProps {
@@ -71,6 +73,19 @@ export function DataManagementView({
   const [backupReport, setBackupReport] = useState<KinesisBackupImportReport | null>(null);
   const [backupBusy, setBackupBusy] = useState(false);
   const [backupError, setBackupError] = useState<string | null>(null);
+
+  // Placeholder merge/cleanup state
+  const [mergeSource, setMergeSource] = useState<ExerciseSummary | null>(null);
+  const [mergeMessage, setMergeMessage] = useState<string | null>(null);
+  const placeholders = exercises.filter((ex) => ex.origin === "imported_placeholder");
+
+  const handlePlaceholderMerged = async (report: ExerciseMergeReport) => {
+    setMergeMessage(
+      `Merged "${report.source_exercise.name}" into "${report.target_exercise.name}" (${report.relinked_session_exercises} workouts re-linked).`,
+    );
+    setMergeSource(null);
+    await onDataMutated();
+  };
 
   const handleCalistreeFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -399,6 +414,55 @@ export function DataManagementView({
         )}
       </Card>
 
+      <SectionHeader title="Placeholder Cleanup" count={placeholders.length} />
+      <Card variant="default" className="flex flex-col gap-gutter-sm">
+        {mergeMessage && (
+          <div
+            role="status"
+            className="rounded-md border border-dark-primary/40 bg-dark-primary-container/40 px-gutter-md py-gutter-sm text-body-md text-dark-on-primary-container"
+          >
+            {mergeMessage}
+          </div>
+        )}
+
+        {placeholders.length === 0 ? (
+          <p className="text-body-md text-dark-on-surface-variant">
+            No imported placeholders remaining — your catalog is clean.
+          </p>
+        ) : (
+          <div className="flex flex-col gap-gutter-xs">
+            <p className="text-body-md text-dark-on-surface-variant">
+              Merge imported placeholders into canonical exercises to unify workout history and
+              auto-map future imports via aliases.
+            </p>
+            {placeholders.map((placeholder) => (
+              <div
+                key={placeholder.id}
+                className="flex items-center justify-between gap-gutter-sm rounded-md border border-dark-outline-variant bg-dark-surface-container-low px-gutter-md py-gutter-xs"
+              >
+                <div className="min-w-0">
+                  <div className="truncate font-headline text-title-md text-dark-on-surface">
+                    {placeholder.name}
+                  </div>
+                  <div className="font-mono text-mono-sm text-dark-on-surface-variant">
+                    {formatMeasurementType(placeholder.measurement_type)}
+                  </div>
+                </div>
+                <Button
+                  variant="secondary"
+                  size="md"
+                  aria-label={`Merge ${placeholder.name}`}
+                  onClick={() => setMergeSource(placeholder)}
+                  className="shrink-0"
+                >
+                  Merge
+                </Button>
+              </div>
+            ))}
+          </div>
+        )}
+      </Card>
+
       <SectionHeader title="Kinesis Backup & Restore" />
       <Card variant="default" className="flex flex-col gap-gutter-md">
         <p className="text-body-md text-dark-on-surface-variant">
@@ -543,6 +607,14 @@ export function DataManagementView({
           setExerciseMapping((prev) => ({ ...prev, [mappingTargetName]: target.slug }));
           setMappingTargetName(null);
         }}
+      />
+
+      <PlaceholderMergeSheet
+        open={mergeSource !== null}
+        source={mergeSource}
+        exercises={exercises}
+        onClose={() => setMergeSource(null)}
+        onMerged={handlePlaceholderMerged}
       />
     </div>
   );

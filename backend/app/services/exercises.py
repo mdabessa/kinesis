@@ -9,10 +9,14 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.models.enums import ExerciseOrigin, MeasurementType, RelationType
 from app.models.exercise import Exercise, ExerciseMedia, ExerciseRelation
+from app.models.routine import RoutineExercise
 from app.models.user import User
+from app.models.workout import SessionExercise
 from app.schemas.exercise import (
     ExerciseCreate,
     ExerciseMediaCreate,
+    ExerciseMergeReport,
+    ExerciseMergeRequest,
     ExerciseRelationCreate,
     ExerciseRelationItem,
     ExerciseRelationsResponse,
@@ -423,3 +427,164 @@ def delete_exercise_relation(
         )
     db.delete(edge)
     db.commit()
+
+
+def merge_placeholder_exercise(
+    db: Session,
+    user: User,
+    source_exercise_id: int,
+    payload: ExerciseMergeRequest,
+) -> ExerciseMergeReport:
+    """Merge an imported_placeholder exercise into a canonical exercise cleanly."""
+    source = get_exercise(db, user, source_exercise_id)
+    if source.owner_user_id != user.id:
+        raise ExerciseForbiddenError("Cannot merge an exercise not owned by the current user")
+    if source.origin != ExerciseOrigin.IMPORTED_PLACEHOLDER.value:
+        raise ExerciseValidationError("Only imported_placeholder exercises can be merged")
+    if payload.target_exercise_id == source.id:
+        raise ExerciseValidationError("Cannot merge an exercise into itself")
+
+    target = get_exercise(db, user, payload.target_exercise_id)
+    if target.origin == ExerciseOrigin.IMPORTED_PLACEHOLDER.value:
+        raise ExerciseValidationError(
+            "Target exercise must be a canonical system or custom exercise, not another placeholder"
+        )
+
+    session_rows = list(
+        db.scalars(
+            select(SessionExercise).where(SessionExercise.exercise_id == source.id)
+        ).all()
+    )
+    routine_rows = list(
+        db.scalars(
+            select(RoutineExercise).where(RoutineExercise.exercise_id == source.id)
+        ).all()
+    )
+    source_media_rows = list(
+        db.scalars(
+            select(ExerciseMedia).where(ExerciseMedia.exercise_id == source.id)
+        ).all()
+    )
+    existing_target_media = {(m.media_type, m.url_or_path) for m in target.media}
+    media_to_move: list[ExerciseMedia] = []
+    media_to_drop: list[ExerciseMedia] = []
+    seen_media = set(existing_target_media)
+    for item in source_media_rows:
+        key = (item.media_type, item.url_or_path)
+        if key in seen_media:
+            media_to_drop.append(item)
+        else:
+            seen_media.add(key)
+            media_to_move.append(item)
+
+    source_relations = list(
+        db.scalars(
+            select(ExerciseRelation).where(
+                or_(
+                    ExerciseRelation.from_exercise_id == source.id,
+                    ExerciseRelation.to_exercise_id == source.id,
+                )
+            )
+        ).all()
+    )
+    target_relations = list(
+        db.scalars(
+            select(ExerciseRelation).where(
+                or_(
+                    ExerciseRelation.from_exercise_id == target.id,
+                    ExerciseRelation.to_exercise_id == target.id,
+                )
+            )
+        ).all()
+    )
+    seen_edges: set[tuple[int, int, str]] = {
+        (r.from_exercise_id, r.to_exercise_id, r.relation_type) for r in target_relations
+    }
+    relations_to_relink: list[tuple[ExerciseRelation, int, int]] = []
+    relations_to_drop: list[ExerciseRelation] = []
+    for rel in source_relations:
+        new_from = target.id if rel.from_exercise_id == source.id else rel.from_exercise_id
+        new_to = target.id if rel.to_exercise_id == source.id else rel.to_exercise_id
+        edge_key = (new_from, new_to, rel.relation_type)
+        if new_from == new_to or edge_key in seen_edges:
+            relations_to_drop.append(rel)
+        else:
+            seen_edges.add(edge_key)
+            relations_to_relink.append((rel, new_from, new_to))
+
+    aliases_added: list[str] = []
+    if payload.add_alias:
+        existing_names = {
+            target.name.casefold(),
+            *(alias.casefold() for alias in target.aliases_json),
+        }
+        for candidate in (source.name, *source.aliases_json):
+            cleaned = candidate.strip()
+            if not cleaned:
+                continue
+            folded = cleaned.casefold()
+            if folded not in existing_names:
+                existing_names.add(folded)
+                aliases_added.append(cleaned)
+
+    source_summary = exercise_to_summary(source)
+
+    if payload.dry_run:
+        return ExerciseMergeReport(
+            dry_run=True,
+            source_exercise=source_summary,
+            target_exercise=exercise_to_summary(target),
+            relinked_session_exercises=len(session_rows),
+            relinked_routine_exercises=len(routine_rows),
+            moved_media=len(media_to_move),
+            relinked_relations=len(relations_to_relink),
+            dropped_duplicate_relations=len(relations_to_drop),
+            aliases_added=aliases_added,
+            deleted_source=False,
+        )
+
+    # Re-link/drop child rows and flush BEFORE deleting source so ORM delete-orphan
+    # cascades never delete media or relations that were just moved to target.
+    for se in session_rows:
+        se.exercise_id = target.id
+    for re_row in routine_rows:
+        re_row.exercise_id = target.id
+    for media_item in media_to_move:
+        media_item.exercise_id = target.id
+    for media_dup in media_to_drop:
+        db.delete(media_dup)
+    for rel_drop in relations_to_drop:
+        db.delete(rel_drop)
+    db.flush()
+
+    for rel, new_from, new_to in relations_to_relink:
+        rel.from_exercise_id = new_from
+        rel.to_exercise_id = new_to
+    db.flush()
+
+    if aliases_added:
+        target.aliases_json = [*target.aliases_json, *aliases_added]
+
+    db.expire(source, ["media", "outgoing_relations", "incoming_relations"])
+    db.delete(source)
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise ExerciseConflictError(
+            "Failed to merge placeholder due to a constraint conflict"
+        ) from exc
+
+    db.refresh(target)
+    return ExerciseMergeReport(
+        dry_run=False,
+        source_exercise=source_summary,
+        target_exercise=exercise_to_summary(target),
+        relinked_session_exercises=len(session_rows),
+        relinked_routine_exercises=len(routine_rows),
+        moved_media=len(media_to_move),
+        relinked_relations=len(relations_to_relink),
+        dropped_duplicate_relations=len(relations_to_drop),
+        aliases_added=aliases_added,
+        deleted_source=True,
+    )

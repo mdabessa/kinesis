@@ -131,6 +131,29 @@ class ExerciseRelationsResponse(BaseModel):
     prerequisites: list[ExerciseRelationItem]
 
 
+class ExerciseMergeRequest(BaseModel):
+    """Payload to merge an imported_placeholder exercise into a canonical target."""
+
+    target_exercise_id: int
+    add_alias: bool = True
+    dry_run: bool = False
+
+
+class ExerciseMergeReport(BaseModel):
+    """Preview or commit summary for merging a placeholder exercise."""
+
+    dry_run: bool
+    source_exercise: ExerciseSummary
+    target_exercise: ExerciseSummary
+    relinked_session_exercises: int
+    relinked_routine_exercises: int
+    moved_media: int
+    relinked_relations: int
+    dropped_duplicate_relations: int
+    aliases_added: list[str]
+    deleted_source: bool
+
+
 def exercise_to_summary(ex: Exercise) -> ExerciseSummary:
     """Convert an ORM Exercise into an ExerciseSummary schema."""
     return ExerciseSummary(

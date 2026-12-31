@@ -14,6 +14,8 @@ from app.schemas.exercise import (
     ExerciseListResponse,
     ExerciseMediaCreate,
     ExerciseMediaRead,
+    ExerciseMergeReport,
+    ExerciseMergeRequest,
     ExerciseRead,
     ExerciseRelationCreate,
     ExerciseRelationItem,
@@ -226,3 +228,25 @@ def delete_exercise_media_endpoint(
     except exercise_service.ExerciseNotFoundError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.post("/{exercise_id}/merge", response_model=ExerciseMergeReport)
+def merge_placeholder_exercise_endpoint(
+    exercise_id: int,
+    payload: ExerciseMergeRequest,
+    db: DbSession,
+    user: CurrentUser,
+) -> ExerciseMergeReport:
+    """Merge an imported_placeholder exercise into a canonical exercise."""
+    try:
+        return exercise_service.merge_placeholder_exercise(db, user, exercise_id, payload)
+    except exercise_service.ExerciseNotFoundError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    except exercise_service.ExerciseForbiddenError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
+    except exercise_service.ExerciseValidationError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
+        ) from exc
+    except exercise_service.ExerciseConflictError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc

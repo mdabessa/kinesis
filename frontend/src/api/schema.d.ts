@@ -212,6 +212,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/exercises/{exercise_id}/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Merge Placeholder Exercise Endpoint
+         * @description Merge an imported_placeholder exercise into a canonical exercise.
+         */
+        post: operations["merge_placeholder_exercise_endpoint_api_v1_exercises__exercise_id__merge_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/mastery": {
         parameters: {
             query?: never;
@@ -1294,6 +1314,48 @@ export interface components {
             sort_order: number;
             /** Id */
             id: number;
+        };
+        /**
+         * ExerciseMergeReport
+         * @description Preview or commit summary for merging a placeholder exercise.
+         */
+        ExerciseMergeReport: {
+            /** Dry Run */
+            dry_run: boolean;
+            source_exercise: components["schemas"]["ExerciseSummary"];
+            target_exercise: components["schemas"]["ExerciseSummary"];
+            /** Relinked Session Exercises */
+            relinked_session_exercises: number;
+            /** Relinked Routine Exercises */
+            relinked_routine_exercises: number;
+            /** Moved Media */
+            moved_media: number;
+            /** Relinked Relations */
+            relinked_relations: number;
+            /** Dropped Duplicate Relations */
+            dropped_duplicate_relations: number;
+            /** Aliases Added */
+            aliases_added: string[];
+            /** Deleted Source */
+            deleted_source: boolean;
+        };
+        /**
+         * ExerciseMergeRequest
+         * @description Payload to merge an imported_placeholder exercise into a canonical target.
+         */
+        ExerciseMergeRequest: {
+            /** Target Exercise Id */
+            target_exercise_id: number;
+            /**
+             * Add Alias
+             * @default true
+             */
+            add_alias: boolean;
+            /**
+             * Dry Run
+             * @default false
+             */
+            dry_run: boolean;
         };
         /**
          * ExerciseOrigin
@@ -2769,6 +2831,41 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    merge_placeholder_exercise_endpoint_api_v1_exercises__exercise_id__merge_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exercise_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExerciseMergeRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExerciseMergeReport"];
+                };
             };
             /** @description Validation Error */
             422: {

@@ -35,6 +35,8 @@ export type ExerciseCreate = components["schemas"]["ExerciseCreate"];
 export type ExerciseUpdate = components["schemas"]["ExerciseUpdate"];
 export type ExerciseMediaCreate = components["schemas"]["ExerciseMediaCreate"];
 export type ExerciseMediaRead = components["schemas"]["ExerciseMediaRead"];
+export type ExerciseMergeRequest = components["schemas"]["ExerciseMergeRequest"];
+export type ExerciseMergeReport = components["schemas"]["ExerciseMergeReport"];
 export type ExerciseRelationsResponse = components["schemas"]["ExerciseRelationsResponse"];
 export type ExerciseRelationItem = components["schemas"]["ExerciseRelationItem"];
 export type ExerciseHistoryResponse = components["schemas"]["ExerciseHistoryResponse"];
@@ -693,6 +695,25 @@ export async function deleteExerciseMedia(
   const errPayload: unknown = result.error;
   throw new Error(
     `Failed to remove reference link: ${formatError(errPayload, result.response.status)}`,
+  );
+}
+
+export async function mergePlaceholderExercise(
+  exerciseId: number,
+  body: ExerciseMergeRequest,
+  client: Client<paths> = createApiClient(),
+): Promise<ExerciseMergeReport> {
+  const result = await client.POST("/api/v1/exercises/{exercise_id}/merge", {
+    params: { path: { exercise_id: exerciseId } },
+    body,
+  });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new ApiError(
+    `Failed to merge placeholder: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
   );
 }
 

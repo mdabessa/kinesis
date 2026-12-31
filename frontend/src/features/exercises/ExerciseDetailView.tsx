@@ -9,9 +9,11 @@ import {
   fetchExerciseRelations,
   type ExerciseHistoryResponse,
   type ExerciseMasteryItem,
+  type ExerciseMergeReport,
   type ExerciseRead,
   type ExerciseRelationItem,
   type ExerciseRelationsResponse,
+  type ExerciseSummary,
 } from "../../api/client";
 import {
   ArrowLeftIcon,
@@ -40,27 +42,32 @@ import {
 } from "../../utils/exerciseLabels";
 import { MasteryCard } from "../mastery/MasteryCard";
 import { CustomExerciseSheet } from "./CustomExerciseSheet";
+import { PlaceholderMergeSheet } from "./PlaceholderMergeSheet";
 
 export interface ExerciseDetailViewProps {
   exerciseId: number;
   activeProfileId?: number | null;
+  allExercises?: readonly ExerciseSummary[];
   onBack: () => void;
   onSelectExercise: (id: number) => void;
   onOpenSkillTree?: (family?: string | null) => void;
   onOpenHistory: () => void;
   onExerciseUpdated: (updated: ExerciseRead) => void;
   onExerciseDeleted: (deletedId: number) => void;
+  onExerciseMerged?: (report: ExerciseMergeReport) => Promise<void> | void;
 }
 
 export function ExerciseDetailView({
   exerciseId,
   activeProfileId = null,
+  allExercises,
   onBack,
   onSelectExercise,
   onOpenSkillTree,
   onOpenHistory,
   onExerciseUpdated,
   onExerciseDeleted,
+  onExerciseMerged,
 }: ExerciseDetailViewProps) {
   const [exercise, setExercise] = useState<ExerciseRead | null>(null);
   const [relations, setRelations] = useState<ExerciseRelationsResponse | null>(null);
@@ -70,6 +77,7 @@ export function ExerciseDetailView({
   const [error, setError] = useState<string | null>(null);
 
   const [editOpen, setEditOpen] = useState(false);
+  const [mergeOpen, setMergeOpen] = useState(false);
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -342,6 +350,31 @@ export function ExerciseDetailView({
           </div>
         )}
       </header>
+
+      {exercise.origin === "imported_placeholder" && allExercises && onExerciseMerged && (
+        <Card
+          variant="low"
+          className="mb-gutter-md flex flex-col gap-gutter-sm border-dark-tertiary/50"
+        >
+          <div>
+            <div className="font-label text-label-sm uppercase tracking-wider text-dark-tertiary">
+              Imported Placeholder
+            </div>
+            <p className="mt-0.5 text-body-md text-dark-on-surface">
+              Re-link this exercise&apos;s workout history, routines, and links into a canonical
+              movement and remove the placeholder cleanly.
+            </p>
+          </div>
+          <Button
+            variant="secondary"
+            size="md"
+            fullWidth
+            onClick={() => setMergeOpen(true)}
+          >
+            Merge into Canonical
+          </Button>
+        </Card>
+      )}
 
       <Card variant="default" className="flex flex-col gap-gutter-sm">
         <div className="flex flex-wrap items-center gap-gutter-xs">
@@ -685,6 +718,16 @@ export function ExerciseDetailView({
           onExerciseUpdated(updated);
         }}
       />
+
+      {allExercises && onExerciseMerged && (
+        <PlaceholderMergeSheet
+          open={mergeOpen}
+          source={exercise}
+          exercises={allExercises}
+          onClose={() => setMergeOpen(false)}
+          onMerged={onExerciseMerged}
+        />
+      )}
 
       <BottomSheet
         open={deleteConfirmOpen}

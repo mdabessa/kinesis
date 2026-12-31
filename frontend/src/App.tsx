@@ -14,6 +14,7 @@ import {
   updateRoutine,
   type EquipmentProfileRead,
   type ExerciseMasteryItem,
+  type ExerciseMergeReport,
   type ExerciseRead,
   type ExerciseSummary,
   type HealthResponse,
@@ -623,6 +624,14 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
     [navigate],
   );
 
+  const handleExerciseMerged = useCallback(
+    async (report: ExerciseMergeReport) => {
+      await handleDataMutated();
+      navigateToExercise(report.target_exercise.id);
+    },
+    [handleDataMutated, navigateToExercise],
+  );
+
   const handleProfileSaved = useCallback((saved: EquipmentProfileRead) => {
     setEquipmentProfiles((prev) => {
       const normalized = saved.is_default
@@ -869,12 +878,14 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
         <ExerciseDetailView
           exerciseId={exerciseId}
           activeProfileId={activeProfileId}
+          allExercises={exercises}
           onBack={() => navigate("exercises")}
           onSelectExercise={navigateToExercise}
           onOpenSkillTree={(family) => navigateToSkillTree(family)}
           onOpenHistory={() => handleOpenExerciseHistory(exerciseId)}
           onExerciseUpdated={handleExerciseUpdated}
           onExerciseDeleted={handleExerciseDeleted}
+          onExerciseMerged={handleExerciseMerged}
         />
       ) : route === "history" ? (
         <HistoryView
