@@ -4,11 +4,33 @@ services:
     ports:
       - "${KINESIS_PORT:-8000}:8000"
     environment:
-      KINESIS_ENV: development
+      KINESIS_ENV: ${KINESIS_ENV:-production}
       KINESIS_DATABASE_URL: sqlite:////data/kinesis.db
       KINESIS_STATIC_DIR: /app/static
+      KINESIS_SEED_CATALOG_PATH: /app/data/seed_catalog.json
+      KINESIS_AUTO_MIGRATE: "true"
+      KINESIS_AUTO_SEED: "true"
     volumes:
       - kinesis_data:/data
+    mem_limit: 256m
+    mem_reservation: 64m
+    pids_limit: 64
+    init: true
+    stop_grace_period: 15s
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import json, urllib.request; r = urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3); d = json.loads(r.read()); assert r.status == 200 and d.get('database') == 'ok'",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
     restart: unless-stopped
 
 volumes:

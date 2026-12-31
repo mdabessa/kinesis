@@ -1,6 +1,7 @@
 """Validation schemas and idempotent seeding for the calisthenics exercise catalog."""
 
 import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated
@@ -16,6 +17,16 @@ from app.models.enums import ExerciseOrigin, MeasurementType, RelationType
 from app.models.exercise import Exercise, ExerciseRelation
 
 DEFAULT_CATALOG_PATH = Path(__file__).resolve().parents[2] / "data" / "seed_catalog.json"
+
+
+def resolve_default_catalog_path() -> Path:
+    """Resolve the seed catalog JSON path from env var, package layout, or cwd."""
+    env_path = os.environ.get("KINESIS_SEED_CATALOG_PATH", "").strip()
+    if env_path:
+        return Path(env_path)
+    if DEFAULT_CATALOG_PATH.is_file():
+        return DEFAULT_CATALOG_PATH
+    return Path.cwd() / "data" / "seed_catalog.json"
 
 SlugStr = Annotated[str, Field(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$", min_length=1, max_length=160)]
 
@@ -97,9 +108,10 @@ class SeedResult:
     relations_existing: int
 
 
-def load_seed_catalog(path: Path = DEFAULT_CATALOG_PATH) -> SeedCatalog:
+def load_seed_catalog(path: Path | None = None) -> SeedCatalog:
     """Load and validate a seed catalog JSON file using UTF-8 encoding."""
-    raw = json.loads(path.read_text(encoding="utf-8"))
+    target = path if path is not None else resolve_default_catalog_path()
+    raw = json.loads(target.read_text(encoding="utf-8"))
     return SeedCatalog.model_validate(raw)
 
 
@@ -206,17 +218,18 @@ def seed_catalog_in_session(
 
 def seed_database(
     database_url: str | None = None,
-    catalog_path: Path = DEFAULT_CATALOG_PATH,
+    catalog_path: Path | None = None,
 ) -> SeedResult:
     """Ensure the default user and seed the curated catalog into the target database."""
     cfg = get_settings()
     url = database_url or cfg.database_url
+    target_catalog = catalog_path if catalog_path is not None else resolve_default_catalog_path()
     engine = create_db_engine(url)
     session_factory = create_session_factory(engine)
     try:
         with session_factory() as db:
             ensure_default_user(db, cfg)
-            return seed_catalog_in_session(db, catalog_path=catalog_path)
+            return seed_catalog_in_session(db, catalog_path=target_catalog)
     finally:
         engine.dispose()
 

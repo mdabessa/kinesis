@@ -61,7 +61,7 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
 
 ## M3 — Containerization & Oracle Cloud Deployment
 
-- [ ] **T-021** Tune production single-container image (1 Uvicorn worker, SQLite WAL persistent volume, container memory limit & healthcheck for 500 MB RAM).
+- [x] **T-021** Tune production single-container image (1 Uvicorn worker, SQLite WAL persistent volume, container memory limit & healthcheck for 500 MB RAM).
   - *Acceptance:* Runs smoothly within ~70–120 MB RSS; DB persists across container restarts.
 - [ ] **T-022** Add GitHub Actions CI workflow (run full backend + frontend tests, coverage report, build & push multi-arch/VPS-matching Docker image to GHCR).
   - *Acceptance:* Image builds in CI — never on the 500 MB VPS.

@@ -13,8 +13,10 @@ from app.db.seed_user import ensure_default_user
 from app.db.session import create_db_engine, create_session_factory
 from app.models import Exercise, ExerciseOrigin, ExerciseRelation, RelationType
 from app.services.seed_catalog import (
+    DEFAULT_CATALOG_PATH,
     SeedCatalog,
     load_seed_catalog,
+    resolve_default_catalog_path,
     seed_catalog_in_session,
     seed_database,
 )
@@ -199,3 +201,14 @@ def test_seed_catalog_validation_rejects_invalid_graphs() -> None:
                 ],
             }
         )
+
+
+def test_resolve_default_catalog_path_env_override(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.delenv("KINESIS_SEED_CATALOG_PATH", raising=False)
+    assert resolve_default_catalog_path() == DEFAULT_CATALOG_PATH
+
+    override = tmp_path / "custom_seed.json"
+    monkeypatch.setenv("KINESIS_SEED_CATALOG_PATH", str(override))
+    assert resolve_default_catalog_path() == override

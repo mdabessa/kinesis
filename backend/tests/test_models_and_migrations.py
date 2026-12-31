@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
-from sqlalchemy import inspect, select
+from sqlalchemy import inspect, select, text
 from sqlalchemy.exc import IntegrityError
 
 from alembic import command
@@ -341,5 +341,22 @@ def test_full_domain_roundtrip_and_routine_delete_preserves_history(tmp_path: Pa
             assert saved_set.weight_kg == pytest.approx(12.0)
             assert saved_set.length_m == pytest.approx(0.47)
             assert saved_set.is_eccentric is True
+    finally:
+        engine.dispose()
+
+
+def test_file_sqlite_pragmas_tuned_for_production(tmp_path: Path) -> None:
+    db_url = f"sqlite:///{tmp_path / 'pragmas.db'}"
+    engine = create_db_engine(db_url)
+    try:
+        with engine.connect() as conn:
+            journal_mode = conn.execute(text("PRAGMA journal_mode;")).scalar_one()
+            foreign_keys = conn.execute(text("PRAGMA foreign_keys;")).scalar_one()
+            busy_timeout = conn.execute(text("PRAGMA busy_timeout;")).scalar_one()
+            cache_size = conn.execute(text("PRAGMA cache_size;")).scalar_one()
+        assert str(journal_mode).lower() == "wal"
+        assert foreign_keys == 1
+        assert busy_timeout == 5000
+        assert cache_size == -4000
     finally:
         engine.dispose()

@@ -45,6 +45,9 @@ def create_db_engine(database_url: str) -> Engine:
             cursor.execute("PRAGMA foreign_keys=ON;")
             if not is_memory:
                 cursor.execute("PRAGMA journal_mode=WAL;")
+                cursor.execute("PRAGMA synchronous=NORMAL;")
+                cursor.execute("PRAGMA busy_timeout=5000;")
+                cursor.execute("PRAGMA cache_size=-4000;")
             cursor.close()
 
     return engine

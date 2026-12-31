@@ -31,14 +31,17 @@ def test_serves_index_and_static_assets(tmp_path: Path) -> None:
         root = client.get("/")
         assert root.status_code == 200
         assert "<title>Kinesis</title>" in root.text
+        assert root.headers["cache-control"] == "no-cache"
 
         asset = client.get("/assets/app.js")
         assert asset.status_code == 200
         assert "console.log('kinesis');" in asset.text
+        assert asset.headers["cache-control"] == "public, max-age=31536000, immutable"
 
         manifest = client.get("/manifest.webmanifest")
         assert manifest.status_code == 200
         assert manifest.json() == {"name": "Kinesis"}
+        assert manifest.headers["cache-control"] == "no-cache"
 
 
 def test_spa_fallback_for_client_routes(tmp_path: Path) -> None:
@@ -50,6 +53,7 @@ def test_spa_fallback_for_client_routes(tmp_path: Path) -> None:
         resp = client.get("/routines/1")
         assert resp.status_code == 200
         assert "<title>Kinesis</title>" in resp.text
+        assert resp.headers["cache-control"] == "no-cache"
 
 
 def test_api_routes_not_hijacked_by_spa(tmp_path: Path) -> None:

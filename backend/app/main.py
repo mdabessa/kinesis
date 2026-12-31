@@ -30,10 +30,15 @@ def _mount_static_spa(application: FastAPI, static_dir: str | None) -> None:
         if full_path:
             candidate = (static_root / full_path).resolve()
             if candidate.is_relative_to(static_root) and candidate.is_file():
-                return FileResponse(candidate)
+                cache_control = (
+                    "public, max-age=31536000, immutable"
+                    if full_path.startswith("assets/")
+                    else "no-cache"
+                )
+                return FileResponse(candidate, headers={"Cache-Control": cache_control})
 
         if index_file.is_file():
-            return FileResponse(index_file)
+            return FileResponse(index_file, headers={"Cache-Control": "no-cache"})
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not Found")
 
 
