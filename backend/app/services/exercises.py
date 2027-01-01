@@ -261,18 +261,18 @@ def add_exercise_media(
     payload: ExerciseMediaCreate,
     *,
     public_mode: bool = False,
+    multi_user: bool = False,
 ) -> ExerciseMedia:
     """Attach a media asset or personal reference link to a visible exercise."""
     exercise = get_exercise(db, user, exercise_id)
-    if public_mode:
-        if exercise.owner_user_id != user.id:
-            raise ExerciseForbiddenError(
-                "Cannot modify media on system exercises in public mode"
-            )
-        if not payload.publishable or payload.media_type == MediaType.YOUTUBE_REF:
-            raise ExerciseForbiddenError(
-                "Non-publishable personal media is disabled in public mode"
-            )
+    if (public_mode or multi_user) and exercise.owner_user_id != user.id:
+        raise ExerciseForbiddenError(
+            "Cannot modify media on system exercises in public or multi-user mode"
+        )
+    if public_mode and (not payload.publishable or payload.media_type == MediaType.YOUTUBE_REF):
+        raise ExerciseForbiddenError(
+            "Non-publishable personal media is disabled in public mode"
+        )
     media = ExerciseMedia(
         exercise_id=exercise_id,
         media_type=payload.media_type.value,
@@ -295,12 +295,13 @@ def delete_exercise_media(
     media_id: int,
     *,
     public_mode: bool = False,
+    multi_user: bool = False,
 ) -> None:
     """Remove a media item attached to a visible exercise."""
     exercise = get_exercise(db, user, exercise_id)
-    if public_mode and exercise.owner_user_id != user.id:
+    if (public_mode or multi_user) and exercise.owner_user_id != user.id:
         raise ExerciseForbiddenError(
-            "Cannot modify media on system exercises in public mode"
+            "Cannot modify media on system exercises in public or multi-user mode"
         )
     media = db.scalar(
         select(ExerciseMedia).where(
@@ -446,9 +447,15 @@ def create_exercise_relation(
     user: User,
     from_exercise_id: int,
     payload: ExerciseRelationCreate,
+    *,
+    multi_user: bool = False,
 ) -> ExerciseRelationItem:
     """Create a directed exercise edge (and inverse regression for progressions)."""
-    get_exercise(db, user, from_exercise_id)
+    source = get_exercise(db, user, from_exercise_id)
+    if multi_user and source.owner_user_id != user.id:
+        raise ExerciseForbiddenError(
+            "Cannot modify relations on system exercises in multi-user mode"
+        )
     target = get_exercise(db, user, payload.to_exercise_id)
 
     if from_exercise_id == payload.to_exercise_id:
@@ -502,9 +509,15 @@ def delete_exercise_relation(
     user: User,
     from_exercise_id: int,
     relation_id: int,
+    *,
+    multi_user: bool = False,
 ) -> None:
     """Delete a directed relation originating from the specified exercise."""
-    get_exercise(db, user, from_exercise_id)
+    source = get_exercise(db, user, from_exercise_id)
+    if multi_user and source.owner_user_id != user.id:
+        raise ExerciseForbiddenError(
+            "Cannot modify relations on system exercises in multi-user mode"
+        )
     edge = db.scalar(
         select(ExerciseRelation).where(
             ExerciseRelation.id == relation_id,

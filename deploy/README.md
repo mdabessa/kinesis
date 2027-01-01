@@ -247,3 +247,36 @@ aws ec2 delete-launch-template --region us-east-2 --launch-template-name kinesis
 aws ec2 delete-security-group --region us-east-2 --group-id <SG_ID>
 aws ssm delete-parameter --region us-east-2 --name /kinesis/cloudflare-tunnel-token
 ```
+
+---
+
+## 10. Multi-User Auth & PostgreSQL Migration Path
+
+When moving from a personal single-user instance to a shared/public web deployment:
+
+### Multi-User Auth Modes (`KINESIS_AUTH_MODE`)
+
+| Mode | Header / Token | Typical Setup |
+| :--- | :--- | :--- |
+| `single_user` (default) | None (uses pre-seeded user) | Personal deployment behind Cloudflare Access |
+| `cloudflare_access` | `Cf-Access-Authenticated-User-Email` (+ optional `Cf-Access-Jwt-Assertion`) | Multiple users via Cloudflare Access; set `KINESIS_CF_ACCESS_TEAM_DOMAIN` and `KINESIS_CF_ACCESS_AUD` to verify JWT claims |
+| `oidc_proxy` | `X-Auth-Request-Email` / `X-Auth-Request-User` (configurable) | Behind `oauth2-proxy`, Authelia, or Authentik |
+| `oidc` | `Authorization: Bearer <token>` (or optional cookie) validated against `KINESIS_OIDC_USERINFO_URL` | Direct OAuth/OIDC SPA or API integration |
+
+Set `KINESIS_ALLOWED_EMAILS=alice@example.com,bob@example.com` to restrict access to specific accounts; leave empty to allow any verified identity provisioned by your identity provider.
+
+### Zero-Data-Loss SQLite → PostgreSQL Migration
+
+1. **Export portable JSON backup** from your running SQLite instance (**History → Data / Import → Export Backup** or `GET /api/v1/backup/export`).
+2. **Install Postgres driver** (optional dependency group):
+   ```bash
+   pip install "kinesis-backend[postgres]"
+   ```
+3. **Run Alembic migrations against PostgreSQL** (`postgres://` URLs are normalized to `postgresql+psycopg://` automatically, and percent-encoded passwords are handled safely):
+   ```bash
+   export KINESIS_DATABASE_URL="postgresql+psycopg://kinesis:<password>@<host>:5432/kinesis"
+   cd backend && alembic upgrade head
+   python -m app.services.seed_catalog
+   ```
+4. **Restore each user's JSON backup** via `POST /api/v1/backup/import` (or **Data Management** UI) — dry-run preview first, then commit idempotently.
+5. **Switch `KINESIS_DATABASE_URL`** in production and verify `GET /api/v1/health` returns `database: "ok"`.

@@ -3,12 +3,12 @@
 from logging.config import fileConfig
 
 from alembic import context
-from sqlalchemy import engine_from_config, pool
+from sqlalchemy import create_engine, pool
 
 from app import models  # noqa: F401
 from app.core.config import get_settings
 from app.db.base import Base
-from app.db.session import ensure_sqlite_parent_dir
+from app.db.session import ensure_sqlite_parent_dir, normalize_database_url
 
 config = context.config
 
@@ -20,9 +20,8 @@ target_metadata = Base.metadata
 
 def _get_database_url() -> str:
     configured = config.get_main_option("sqlalchemy.url")
-    if configured:
-        return configured
-    return get_settings().database_url
+    raw_url = configured or get_settings().database_url
+    return normalize_database_url(raw_url)
 
 
 def run_migrations_offline() -> None:
@@ -45,13 +44,10 @@ def run_migrations_online() -> None:
     """Run migrations in 'online' mode."""
     url = _get_database_url()
     ensure_sqlite_parent_dir(url)
-    config.set_main_option("sqlalchemy.url", url)
 
-    connectable = engine_from_config(
-        config.get_section(config.config_ini_section, {}),
-        prefix="sqlalchemy.",
-        poolclass=pool.NullPool,
-    )
+    # Construct engine directly so percent-encoded PostgreSQL passwords never hit
+    # ConfigParser interpolation in config.set_main_option("sqlalchemy.url", ...).
+    connectable = create_engine(url, poolclass=pool.NullPool)
 
     with connectable.connect() as connection:
         context.configure(

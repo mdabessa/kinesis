@@ -4,6 +4,8 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+from app.models.enums import AuthMode
+
 
 class HealthResponse(BaseModel):
     """Service and database health status payload."""
@@ -13,3 +15,4 @@ class HealthResponse(BaseModel):
     version: str
     database: Literal["ok", "error"]
     public_mode: bool = False
+    auth_mode: AuthMode = AuthMode.SINGLE_USER

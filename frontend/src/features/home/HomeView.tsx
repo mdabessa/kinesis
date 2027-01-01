@@ -3,6 +3,7 @@ import {
   type ProgressionSuggestion,
   type RoutineSummary,
   type SessionSummary,
+  type UserProfileRead,
 } from "../../api/client";
 import { ChevronRightIcon, PlayIcon, PlusIcon, RoutinesIcon } from "../../components/Icons";
 import {
@@ -29,6 +30,7 @@ export interface HomeViewProps {
   completedSessions: readonly SessionSummary[];
   activeSession: SessionSummary | null;
   health: HealthResponse | null;
+  currentUser?: UserProfileRead | null;
   loading: boolean;
   error: string | null;
   startingSession: boolean;
@@ -48,6 +50,7 @@ export function HomeView({
   completedSessions,
   activeSession,
   health,
+  currentUser = null,
   loading,
   error,
   startingSession,
@@ -104,9 +107,16 @@ export function HomeView({
               {weekLabel}
             </Chip>
           </div>
-          <p className="mt-0.5 text-body-md text-dark-on-surface-variant">
-            {scheduledToday ? "Scheduled for today" : "Calisthenics tracker"}
-          </p>
+          <div className="mt-0.5 flex flex-wrap items-center gap-gutter-xs">
+            <p className="text-body-md text-dark-on-surface-variant">
+              {scheduledToday ? "Scheduled for today" : "Calisthenics tracker"}
+            </p>
+            {currentUser?.multi_user && (
+              <Chip variant="default" data-testid="home-user-chip">
+                {currentUser.display_name}
+              </Chip>
+            )}
+          </div>
         </div>
 
         <div

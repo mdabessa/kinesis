@@ -1,14 +1,17 @@
-import { useState, type ChangeEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import {
   exportKinesisBackup,
   importCalistree,
   importKinesisBackup,
+  updateCurrentUser,
+  type AuthMode,
   type CalistreeExportPayload,
   type CalistreeImportReport,
   type ExerciseMergeReport,
   type ExerciseSummary,
   type KinesisBackupImportReport,
   type KinesisBackupPayload,
+  type UserProfileRead,
 } from "../../api/client";
 import { DownloadIcon, UploadIcon } from "../../components/Icons";
 import { Button, Card, Chip, MetricStrip, SectionHeader } from "../../components/ui";
@@ -25,8 +28,23 @@ import { ExercisePickerSheet } from "../routines/ExercisePickerSheet";
 export interface DataManagementViewProps {
   exercises: readonly ExerciseSummary[];
   publicMode?: boolean;
+  currentUser?: UserProfileRead | null;
+  onUserUpdated?: (user: UserProfileRead) => void;
   onBack: () => void;
   onDataMutated: () => Promise<void>;
+}
+
+function formatAuthModeLabel(mode: AuthMode): string {
+  switch (mode) {
+    case "cloudflare_access":
+      return "Cloudflare Access";
+    case "oidc_proxy":
+      return "OIDC Proxy";
+    case "oidc":
+      return "OIDC";
+    case "single_user":
+      return "Single User";
+  }
 }
 
 function isCalistreePayload(value: unknown): value is CalistreeExportPayload {
@@ -52,9 +70,41 @@ function isBackupPayload(value: unknown): value is KinesisBackupPayload {
 export function DataManagementView({
   exercises,
   publicMode = false,
+  currentUser = null,
+  onUserUpdated,
   onBack,
   onDataMutated,
 }: DataManagementViewProps) {
+  // Account profile state
+  const [displayNameDraft, setDisplayNameDraft] = useState(currentUser?.display_name ?? "");
+  const [profileBusy, setProfileBusy] = useState(false);
+  const [profileMessage, setProfileMessage] = useState<string | null>(null);
+  const [profileError, setProfileError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setDisplayNameDraft(currentUser?.display_name ?? "");
+  }, [currentUser?.display_name]);
+
+  const handleSaveProfile = async (event: FormEvent) => {
+    event.preventDefault();
+    const cleaned = displayNameDraft.trim();
+    if (!cleaned) {
+      setProfileError("Display name is required.");
+      return;
+    }
+    setProfileBusy(true);
+    setProfileError(null);
+    setProfileMessage(null);
+    try {
+      const updated = await updateCurrentUser({ display_name: cleaned });
+      onUserUpdated?.(updated);
+      setProfileMessage("Display name saved.");
+    } catch (err) {
+      setProfileError(err instanceof Error ? err.message : "Failed to update display name.");
+    } finally {
+      setProfileBusy(false);
+    }
+  };
   // Calistree import state
   const [calistreeFileName, setCalistreeFileName] = useState<string | null>(null);
   const [calistreePayload, setCalistreePayload] = useState<CalistreeExportPayload | null>(null);
@@ -221,7 +271,63 @@ export function DataManagementView({
         </Button>
       </header>
 
-      <SectionHeader title="Calistree JSON Import" className="mt-0" />
+      {currentUser && (
+        <>
+          <SectionHeader title="Account" className="mt-0" />
+          <Card variant="default" className="mb-gutter-md flex flex-col gap-gutter-sm">
+            <div className="flex flex-wrap items-center justify-between gap-gutter-xs">
+              <div className="min-w-0">
+                <div className="font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">
+                  Signed in as
+                </div>
+                <div className="break-all text-body-md text-dark-on-surface">
+                  {currentUser.email}
+                </div>
+              </div>
+              <Chip variant={currentUser.multi_user ? "primary" : "secondary"}>
+                {formatAuthModeLabel(currentUser.auth_mode)}
+              </Chip>
+            </div>
+
+            <form
+              onSubmit={(e) => void handleSaveProfile(e)}
+              className="flex flex-col gap-gutter-sm border-t border-dark-outline-variant/60 pt-gutter-sm"
+            >
+              <label className="flex flex-col gap-1">
+                <span className="font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">
+                  Display Name
+                </span>
+                <input
+                  type="text"
+                  value={displayNameDraft}
+                  onChange={(e) => setDisplayNameDraft(e.target.value)}
+                  maxLength={120}
+                  required
+                  className="min-h-11 rounded-md border border-dark-outline-variant bg-dark-surface-container-lowest px-gutter-md text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:outline-none"
+                />
+              </label>
+
+              {profileError && (
+                <div
+                  role="alert"
+                  className="rounded-md border border-dark-error/40 bg-dark-error-container px-gutter-md py-gutter-sm text-body-md text-dark-on-error-container"
+                >
+                  {profileError}
+                </div>
+              )}
+              {profileMessage && (
+                <p className="text-label-sm text-dark-primary">{profileMessage}</p>
+              )}
+
+              <Button type="submit" variant="secondary" size="md" disabled={profileBusy}>
+                {profileBusy ? "Saving..." : "Save Name"}
+              </Button>
+            </form>
+          </Card>
+        </>
+      )}
+
+      <SectionHeader title="Calistree JSON Import" className={currentUser ? undefined : "mt-0"} />
       <Card variant="default" className="flex flex-col gap-gutter-md">
         <p className="text-body-md text-dark-on-surface-variant">
           Upload a Calistree session export to preview mapped exercises, review unmapped

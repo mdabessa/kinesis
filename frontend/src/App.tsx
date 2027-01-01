@@ -4,6 +4,7 @@ import {
   createSession,
   duplicateRoutine,
   fetchAllExercises,
+  fetchCurrentUser,
   fetchEquipmentProfiles,
   fetchHealth,
   fetchMasteryOverview,
@@ -23,8 +24,9 @@ import {
   type RoutineSummary,
   type SessionRead,
   type SessionSummary,
+  type UserProfileRead,
 } from "./api/client";
-import { AppShell } from "./components/ui";
+import { AppShell, Button, Card } from "./components/ui";
 import { DataManagementView } from "./features/data/DataManagementView";
 import { EquipmentProfilesSheet } from "./features/equipment/EquipmentProfilesSheet";
 import { ExerciseDetailView } from "./features/exercises/ExerciseDetailView";
@@ -145,6 +147,8 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
   const isOnline = useOnlineStatus();
 
   const [health, setHealth] = useState<HealthResponse | null>(null);
+  const [currentUser, setCurrentUser] = useState<UserProfileRead | null>(null);
+  const [authError, setAuthError] = useState<{ status: 401 | 403; message: string } | null>(null);
   const [routines, setRoutines] = useState<RoutineSummary[]>([]);
   const [includeArchivedRoutines, setIncludeArchivedRoutines] = useState(false);
   const [completedSessions, setCompletedSessions] = useState<SessionSummary[]>([]);
@@ -218,15 +222,20 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
     async (withArchived: boolean = includeArchivedRoutines) => {
       setLoading(true);
       setError(null);
+      setAuthError(null);
       try {
-        const [healthRes, routinesRes, completedRes, activeRes, profilesRes] = await Promise.all([
-          fetchHealth(),
+        const healthRes = await fetchHealth();
+        setHealth(healthRes);
+
+        const multiUser = Boolean(healthRes.auth_mode && healthRes.auth_mode !== "single_user");
+        const [routinesRes, completedRes, activeRes, profilesRes, userRes] = await Promise.all([
           fetchRoutines({ include_archived: withArchived }),
           fetchSessions({ status: "completed", limit: 30 }),
           fetchSessions({ status: "active", limit: 1 }),
           fetchEquipmentProfiles().catch(() => ({ items: [] as EquipmentProfileRead[], total: 0 })),
+          multiUser ? fetchCurrentUser() : Promise.resolve(null),
         ]);
-        setHealth(healthRes);
+        setCurrentUser(userRes);
         setRoutines(routinesRes.items);
         setCompletedSessions(completedRes.items);
         setCompletedSessionsTotal(completedRes.total);
@@ -256,7 +265,11 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
         }
         setNowMs(Date.now());
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Unable to reach API");
+        if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
+          setAuthError({ status: err.status, message: err.message });
+        } else {
+          setError(err instanceof Error ? err.message : "Unable to reach API");
+        }
       } finally {
         setLoading(false);
       }
@@ -801,6 +814,28 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
   const activeRoutines = routines.filter((r) => !r.is_archived);
   const publicMode = Boolean(health?.public_mode);
 
+  if (authError) {
+    const isUnauthorized = authError.status === 401;
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-dark-surface px-gutter-md text-dark-on-surface">
+        <Card variant="default" className="flex w-full max-w-md flex-col gap-gutter-md text-center">
+          <h1 className="font-display text-headline-lg text-dark-on-surface">
+            {isUnauthorized ? "Sign in required" : "Access denied"}
+          </h1>
+          <p className="text-body-md text-dark-on-surface-variant">{authError.message}</p>
+          <Button
+            variant="primary"
+            size="lg"
+            fullWidth
+            onClick={() => window.location.reload()}
+          >
+            Reload / Sign In
+          </Button>
+        </Card>
+      </main>
+    );
+  }
+
   return (
     <AppShell
       activeTab={activeTab}
@@ -919,6 +954,8 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
         <DataManagementView
           exercises={exercises}
           publicMode={publicMode}
+          currentUser={currentUser}
+          onUserUpdated={setCurrentUser}
           onBack={() => navigate("history")}
           onDataMutated={handleDataMutated}
         />
@@ -928,6 +965,7 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
           completedSessions={completedSessions}
           activeSession={activeSession}
           health={health}
+          currentUser={currentUser}
           loading={loading}
           error={error}
           startingSession={startingSession}

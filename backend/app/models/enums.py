@@ -46,3 +46,12 @@ class WorkoutSection(StrEnum):
     WARMUP = "warmup"
     MAIN = "main"
     COOLDOWN = "cooldown"
+
+
+class AuthMode(StrEnum):
+    """Authentication strategy for resolving the active user."""
+
+    SINGLE_USER = "single_user"
+    CLOUDFLARE_ACCESS = "cloudflare_access"
+    OIDC_PROXY = "oidc_proxy"
+    OIDC = "oidc"

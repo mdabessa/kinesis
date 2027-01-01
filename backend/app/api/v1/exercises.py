@@ -187,14 +187,23 @@ def get_exercise_relations_endpoint(
 def create_exercise_relation_endpoint(
     exercise_id: int,
     payload: ExerciseRelationCreate,
+    request: Request,
     db: DbSession,
     user: CurrentUser,
 ) -> ExerciseRelationItem:
     """Create a relation edge from this exercise to another."""
     try:
-        return exercise_service.create_exercise_relation(db, user, exercise_id, payload)
+        return exercise_service.create_exercise_relation(
+            db,
+            user,
+            exercise_id,
+            payload,
+            multi_user=bool(request.app.state.settings.is_multi_user),
+        )
     except exercise_service.ExerciseNotFoundError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    except exercise_service.ExerciseForbiddenError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
     except exercise_service.ExerciseValidationError as exc:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)
@@ -210,14 +219,23 @@ def create_exercise_relation_endpoint(
 def delete_exercise_relation_endpoint(
     exercise_id: int,
     relation_id: int,
+    request: Request,
     db: DbSession,
     user: CurrentUser,
 ) -> Response:
     """Delete a relation edge originating from this exercise."""
     try:
-        exercise_service.delete_exercise_relation(db, user, exercise_id, relation_id)
+        exercise_service.delete_exercise_relation(
+            db,
+            user,
+            exercise_id,
+            relation_id,
+            multi_user=bool(request.app.state.settings.is_multi_user),
+        )
     except exercise_service.ExerciseNotFoundError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    except exercise_service.ExerciseForbiddenError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
@@ -241,6 +259,7 @@ def add_exercise_media_endpoint(
             exercise_id,
             payload,
             public_mode=bool(request.app.state.settings.public_mode),
+            multi_user=bool(request.app.state.settings.is_multi_user),
         )
     except exercise_service.ExerciseNotFoundError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
@@ -268,6 +287,7 @@ def delete_exercise_media_endpoint(
             exercise_id,
             media_id,
             public_mode=bool(request.app.state.settings.public_mode),
+            multi_user=bool(request.app.state.settings.is_multi_user),
         )
     except exercise_service.ExerciseNotFoundError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc

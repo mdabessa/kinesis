@@ -322,17 +322,30 @@ def import_user_backup(
         slug: {(m.media_type, m.url_or_path) for m in ex.media}
         for slug, ex in existing_exercises.items()
     }
+    used_global_slugs: set[str] = set(db.scalars(select(Exercise.slug)).all())
+    slug_map: dict[str, str] = {}
     available_slugs: set[str] = set(existing_exercises.keys())
 
     for b_ex in payload.exercises:
         ex_obj = existing_exercises.get(b_ex.slug)
+        target_slug = b_ex.slug
         if ex_obj is None:
+            if b_ex.origin != ExerciseOrigin.SYSTEM and b_ex.slug in used_global_slugs:
+                suffix = 2
+                while f"{b_ex.slug}-{suffix}" in used_global_slugs:
+                    suffix += 1
+                target_slug = f"{b_ex.slug}-{suffix}"
+                slug_map[b_ex.slug] = target_slug
+                warnings.append(
+                    f"Renamed exercise slug '{b_ex.slug}' to '{target_slug}' to avoid collision"
+                )
+            used_global_slugs.add(target_slug)
             exercises_created += 1
-            available_slugs.add(b_ex.slug)
-            existing_media_keys.setdefault(b_ex.slug, set())
+            available_slugs.add(target_slug)
+            existing_media_keys.setdefault(target_slug, set())
             if not dry_run:
                 ex_obj = Exercise(
-                    slug=b_ex.slug,
+                    slug=target_slug,
                     name=b_ex.name,
                     aliases_json=b_ex.aliases,
                     movement_family=b_ex.movement_family,
@@ -352,11 +365,11 @@ def import_user_backup(
                 )
                 db.add(ex_obj)
                 db.flush()
-                existing_exercises[b_ex.slug] = ex_obj
+                existing_exercises[target_slug] = ex_obj
         else:
             exercises_skipped += 1
 
-        media_set = existing_media_keys.setdefault(b_ex.slug, set())
+        media_set = existing_media_keys.setdefault(target_slug, set())
         for m in b_ex.media:
             if public_mode and (
                 not m.publishable
@@ -366,7 +379,7 @@ def import_user_backup(
             ):
                 media_skipped += 1
                 warnings.append(
-                    f"Skipped non-publishable media for '{b_ex.slug}' in public mode"
+                    f"Skipped non-publishable media for '{target_slug}' in public mode"
                 )
                 continue
             m_key = (m.media_type.value, m.url_or_path)
@@ -400,16 +413,18 @@ def import_user_backup(
     relations_created = 0
     relations_skipped = 0
     for b_rel in payload.relations:
-        if b_rel.from_slug == b_rel.to_slug:
-            warnings.append(f"Relation skipped (self-loop): '{b_rel.from_slug}'")
+        from_slug = slug_map.get(b_rel.from_slug, b_rel.from_slug)
+        to_slug = slug_map.get(b_rel.to_slug, b_rel.to_slug)
+        if from_slug == to_slug:
+            warnings.append(f"Relation skipped (self-loop): '{from_slug}'")
             continue
-        if b_rel.from_slug not in available_slugs or b_rel.to_slug not in available_slugs:
+        if from_slug not in available_slugs or to_slug not in available_slugs:
             warnings.append(
                 f"Relation skipped (missing exercise slug): "
-                f"'{b_rel.from_slug}' -> '{b_rel.to_slug}'"
+                f"'{from_slug}' -> '{to_slug}'"
             )
             continue
-        r_key = (b_rel.from_slug, b_rel.to_slug, b_rel.relation_type.value)
+        r_key = (from_slug, to_slug, b_rel.relation_type.value)
         if r_key in existing_rel_keys:
             relations_skipped += 1
             continue
@@ -418,8 +433,8 @@ def import_user_backup(
         if not dry_run:
             db.add(
                 ExerciseRelation(
-                    from_exercise_id=existing_exercises[b_rel.from_slug].id,
-                    to_exercise_id=existing_exercises[b_rel.to_slug].id,
+                    from_exercise_id=existing_exercises[from_slug].id,
+                    to_exercise_id=existing_exercises[to_slug].id,
                     relation_type=b_rel.relation_type.value,
                 )
             )
@@ -442,12 +457,13 @@ def import_user_backup(
 
         valid_items = []
         for r_item in b_routine.exercises:
-            if r_item.exercise_slug not in available_slugs:
+            resolved_slug = slug_map.get(r_item.exercise_slug, r_item.exercise_slug)
+            if resolved_slug not in available_slugs:
                 warnings.append(
-                    f"Routine '{b_routine.name}': missing exercise slug '{r_item.exercise_slug}'"
+                    f"Routine '{b_routine.name}': missing exercise slug '{resolved_slug}'"
                 )
                 continue
-            valid_items.append(r_item)
+            valid_items.append((resolved_slug, r_item))
 
         if not dry_run:
             routine_obj = Routine(
@@ -457,10 +473,10 @@ def import_user_backup(
                 scheduled_weekdays_json=b_routine.scheduled_weekdays,
                 is_archived=b_routine.is_archived,
             )
-            for r_item in valid_items:
+            for resolved_slug, r_item in valid_items:
                 routine_obj.exercises.append(
                     RoutineExercise(
-                        exercise_id=existing_exercises[r_item.exercise_slug].id,
+                        exercise_id=existing_exercises[resolved_slug].id,
                         section=r_item.section.value,
                         sort_order=r_item.sort_order,
                         target_sets=r_item.target_sets,
@@ -505,12 +521,13 @@ def import_user_backup(
         sessions_created += 1
         valid_se = []
         for b_se in b_sess.exercises:
-            if b_se.exercise_slug not in available_slugs:
+            resolved_slug = slug_map.get(b_se.exercise_slug, b_se.exercise_slug)
+            if resolved_slug not in available_slugs:
                 warnings.append(
-                    f"Session '{b_sess.name}': missing exercise slug '{b_se.exercise_slug}'"
+                    f"Session '{b_sess.name}': missing exercise slug '{resolved_slug}'"
                 )
                 continue
-            valid_se.append(b_se)
+            valid_se.append((resolved_slug, b_se))
             sets_created += len(b_se.sets)
 
         if not dry_run:
@@ -530,9 +547,9 @@ def import_user_backup(
                 external_source=b_sess.external_source,
                 external_id=b_sess.external_id,
             )
-            for b_se in valid_se:
+            for resolved_slug, b_se in valid_se:
                 se_obj = SessionExercise(
-                    exercise_id=existing_exercises[b_se.exercise_slug].id,
+                    exercise_id=existing_exercises[resolved_slug].id,
                     routine_exercise_id=None,
                     section=b_se.section.value,
                     sort_order=b_se.sort_order,

@@ -21,6 +21,7 @@ def health_check(request: Request) -> HealthResponse | JSONResponse:
         version=settings.app_version,
         database="ok" if db_ok else "error",
         public_mode=settings.public_mode,
+        auth_mode=settings.auth_mode,
     )
     if not db_ok:
         return JSONResponse(

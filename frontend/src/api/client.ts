@@ -2,6 +2,9 @@ import createClient, { type Client } from "openapi-fetch";
 import type { components, paths } from "./schema";
 
 export type HealthResponse = components["schemas"]["HealthResponse"];
+export type AuthMode = components["schemas"]["AuthMode"];
+export type UserProfileRead = components["schemas"]["UserProfileRead"];
+export type UserProfileUpdate = components["schemas"]["UserProfileUpdate"];
 export type EquipmentProfileRead = components["schemas"]["EquipmentProfileRead"];
 export type EquipmentProfileCreate = components["schemas"]["EquipmentProfileCreate"];
 export type EquipmentProfileUpdate = components["schemas"]["EquipmentProfileUpdate"];
@@ -103,6 +106,35 @@ export async function fetchHealth(
   const errPayload: unknown = result.error;
   throw new ApiError(
     `Health check failed: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
+}
+
+export async function fetchCurrentUser(
+  client: Client<paths> = createApiClient(),
+): Promise<UserProfileRead> {
+  const result = await client.GET("/api/v1/auth/me");
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new ApiError(
+    `Failed to load user profile: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
+}
+
+export async function updateCurrentUser(
+  body: UserProfileUpdate,
+  client: Client<paths> = createApiClient(),
+): Promise<UserProfileRead> {
+  const result = await client.PATCH("/api/v1/auth/me", { body });
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new ApiError(
+    `Failed to update user profile: ${formatError(errPayload, result.response.status)}`,
     result.response.status,
   );
 }

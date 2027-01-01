@@ -11,14 +11,21 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
 
+def normalize_database_url(database_url: str) -> str:
+    """Normalize legacy postgres:// DSNs to SQLAlchemy's psycopg v3 dialect."""
+    if database_url.startswith("postgres://"):
+        return "postgresql+psycopg://" + database_url[len("postgres://") :]
+    return database_url
+
+
 def _is_sqlite_memory_url(database_url: str) -> bool:
-    url = make_url(database_url)
+    url = make_url(normalize_database_url(database_url))
     return url.get_backend_name() == "sqlite" and (url.database in (None, "", ":memory:"))
 
 
 def ensure_sqlite_parent_dir(database_url: str) -> None:
     """Create parent directory for file-backed SQLite databases if missing."""
-    url = make_url(database_url)
+    url = make_url(normalize_database_url(database_url))
     if url.get_backend_name() != "sqlite":
         return
     if not url.database or url.database == ":memory:":
@@ -27,15 +34,20 @@ def ensure_sqlite_parent_dir(database_url: str) -> None:
 
 
 def create_db_engine(database_url: str) -> Engine:
-    """Create a configured SQLAlchemy engine with SQLite WAL and FK PRAGMAs."""
-    url = make_url(database_url)
+    """Create a configured SQLAlchemy engine for SQLite (WAL + FK) or PostgreSQL."""
+    normalized_url = normalize_database_url(database_url)
+    url = make_url(normalized_url)
     is_sqlite = url.get_backend_name() == "sqlite"
-    is_memory = _is_sqlite_memory_url(database_url)
+    is_memory = _is_sqlite_memory_url(normalized_url)
 
-    ensure_sqlite_parent_dir(database_url)
+    ensure_sqlite_parent_dir(normalized_url)
 
-    connect_args: dict[str, Any] = {"check_same_thread": False} if is_sqlite else {}
-    engine = create_engine(database_url, connect_args=connect_args, future=True)
+    engine_kwargs: dict[str, Any] = {"future": True}
+    if is_sqlite:
+        engine_kwargs["connect_args"] = {"check_same_thread": False}
+    else:
+        engine_kwargs["pool_pre_ping"] = True
+    engine = create_engine(normalized_url, **engine_kwargs)
 
     if is_sqlite:
 
