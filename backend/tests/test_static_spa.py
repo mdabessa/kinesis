@@ -60,10 +60,11 @@ def test_spa_fallback_for_client_routes(tmp_path: Path) -> None:
         Settings(database_url=f"sqlite:///{tmp_path / 't.db'}", static_dir=str(static_dir))
     )
     with TestClient(app) as client:
-        resp = client.get("/routines/1")
-        assert resp.status_code == 200
-        assert "<title>Kinesis</title>" in resp.text
-        assert resp.headers["cache-control"] == "no-cache"
+        for route in ("/routines/1", "/welcome", "/legal/disclaimer", "/legal/privacy"):
+            resp = client.get(route)
+            assert resp.status_code == 200
+            assert "<title>Kinesis</title>" in resp.text
+            assert resp.headers["cache-control"] == "no-cache"
 
 
 def test_api_routes_not_hijacked_by_spa(tmp_path: Path) -> None:

@@ -83,4 +83,4 @@ Track progress using task IDs (`T-XXX`). Reference the task ID in branch names a
 - [x] **T-030** Add minimalist offline SVG/Lottie pose illustrations for core calisthenics movements + public-domain static fallbacks.
 - [x] **T-031** Enforce `publishable` media filtering & license/attribution display for public mode.
 - [x] **T-032** Add multi-user auth support (Cloudflare Access email header or OAuth/OIDC) and verify PostgreSQL migration path.
-- [ ] **T-033** Add health/injury liability disclaimer, privacy policy, and public landing/onboarding flow.
+- [x] **T-033** Add health/injury liability disclaimer, privacy policy, and public landing/onboarding flow.

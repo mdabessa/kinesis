@@ -10,6 +10,9 @@ export type AppRoute =
   | "routine_detail"
   | "session_detail"
   | "data"
+  | "welcome"
+  | "disclaimer"
+  | "privacy"
   | "player";
 
 interface ParsedLocation {
@@ -30,6 +33,9 @@ const ROUTE_PATHS: Record<
   recovery: "/recovery",
   history: "/history",
   data: "/data",
+  welcome: "/welcome",
+  disclaimer: "/legal/disclaimer",
+  privacy: "/legal/privacy",
   player: "/session",
 };
 
@@ -80,6 +86,12 @@ function parseLocation(pathname: string): ParsedLocation {
       return { route: "history", exerciseId: null, routineId: null, sessionId: null };
     case "/data":
       return { route: "data", exerciseId: null, routineId: null, sessionId: null };
+    case "/welcome":
+      return { route: "welcome", exerciseId: null, routineId: null, sessionId: null };
+    case "/legal/disclaimer":
+      return { route: "disclaimer", exerciseId: null, routineId: null, sessionId: null };
+    case "/legal/privacy":
+      return { route: "privacy", exerciseId: null, routineId: null, sessionId: null };
     case "/session":
       return { route: "player", exerciseId: null, routineId: null, sessionId: null };
     default:
@@ -91,7 +103,9 @@ export function routeToTab(route: AppRoute): TopLevelTab {
   if (route === "data" || route === "session_detail" || route === "recovery") return "history";
   if (route === "exercise_detail" || route === "skill_tree") return "exercises";
   if (route === "routine_new" || route === "routine_detail") return "routines";
-  if (route === "player") return "home";
+  if (route === "player" || route === "welcome" || route === "disclaimer" || route === "privacy") {
+    return "home";
+  }
   return route;
 }
 

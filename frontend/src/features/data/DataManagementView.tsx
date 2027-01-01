@@ -30,6 +30,9 @@ export interface DataManagementViewProps {
   publicMode?: boolean;
   currentUser?: UserProfileRead | null;
   onUserUpdated?: (user: UserProfileRead) => void;
+  onOpenDisclaimer?: () => void;
+  onOpenPrivacy?: () => void;
+  onOpenWelcome?: () => void;
   onBack: () => void;
   onDataMutated: () => Promise<void>;
 }
@@ -72,6 +75,9 @@ export function DataManagementView({
   publicMode = false,
   currentUser = null,
   onUserUpdated,
+  onOpenDisclaimer,
+  onOpenPrivacy,
+  onOpenWelcome,
   onBack,
   onDataMutated,
 }: DataManagementViewProps) {
@@ -726,6 +732,29 @@ export function DataManagementView({
           View Licenses & Credits
         </Button>
       </Card>
+
+      {(onOpenDisclaimer || onOpenPrivacy || onOpenWelcome) && (
+        <>
+          <SectionHeader title="Legal & Onboarding" />
+          <Card variant="default" className="mb-gutter-md flex flex-col gap-gutter-sm">
+            {onOpenDisclaimer && (
+              <Button variant="secondary" size="md" fullWidth onClick={onOpenDisclaimer}>
+                Health &amp; Injury Disclaimer
+              </Button>
+            )}
+            {onOpenPrivacy && (
+              <Button variant="secondary" size="md" fullWidth onClick={onOpenPrivacy}>
+                Privacy Policy
+              </Button>
+            )}
+            {onOpenWelcome && (
+              <Button variant="ghost" size="md" fullWidth onClick={onOpenWelcome}>
+                Welcome &amp; Onboarding
+              </Button>
+            )}
+          </Card>
+        </>
+      )}
 
       <ExercisePickerSheet
         open={mappingTargetName !== null}

@@ -43,6 +43,8 @@ export interface HomeViewProps {
   onOpenHistory: () => void;
   onOpenRecovery?: () => void;
   onOpenExercise?: (id: number) => void;
+  onOpenDisclaimer?: () => void;
+  onOpenPrivacy?: () => void;
 }
 
 export function HomeView({
@@ -63,6 +65,8 @@ export function HomeView({
   onOpenHistory,
   onOpenRecovery,
   onOpenExercise,
+  onOpenDisclaimer,
+  onOpenPrivacy,
 }: HomeViewProps) {
   const now = new Date();
   const todayWeekday = toBackendWeekday(now);
@@ -321,11 +325,31 @@ export function HomeView({
         </Card>
       )}
 
-      <footer className="mt-section flex items-center justify-between border-t border-dark-outline-variant/60 pt-gutter-md font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+      <footer className="mt-section flex flex-wrap items-center justify-between gap-gutter-xs border-t border-dark-outline-variant/60 pt-gutter-md font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
         <span>
           {health ? `API ${health.status} · v${health.version}` : error ? "API unreachable" : "Connecting..."}
         </span>
-        <span>PWA</span>
+        <div className="flex items-center gap-gutter-sm">
+          {onOpenDisclaimer && (
+            <button
+              type="button"
+              onClick={onOpenDisclaimer}
+              className="font-label text-label-sm text-dark-on-surface-variant hover:text-dark-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary"
+            >
+              Disclaimer
+            </button>
+          )}
+          {onOpenPrivacy && (
+            <button
+              type="button"
+              onClick={onOpenPrivacy}
+              className="font-label text-label-sm text-dark-on-surface-variant hover:text-dark-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary"
+            >
+              Privacy
+            </button>
+          )}
+          <span>PWA</span>
+        </div>
       </footer>
     </div>
   );

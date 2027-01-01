@@ -34,12 +34,15 @@ import { ExerciseLibraryView } from "./features/exercises/ExerciseLibraryView";
 import { HistoryView } from "./features/history/HistoryView";
 import { SessionDetailView } from "./features/history/SessionDetailView";
 import { HomeView } from "./features/home/HomeView";
+import { HealthDisclaimerView } from "./features/legal/HealthDisclaimerView";
+import { PrivacyPolicyView } from "./features/legal/PrivacyPolicyView";
+import { PublicLandingOnboardingView } from "./features/legal/PublicLandingOnboardingView";
 import { SkillTreeView } from "./features/mastery/SkillTreeView";
 import { ActiveWorkoutPlayer } from "./features/player/ActiveWorkoutPlayer";
 import { RecoveryView } from "./features/recovery/RecoveryView";
 import { RoutineEditorView } from "./features/routines/RoutineEditorView";
 import { RoutinesListView } from "./features/routines/RoutinesListView";
-import { useAppRoute } from "./hooks/useAppRoute";
+import { useAppRoute, type AppRoute } from "./hooks/useAppRoute";
 import { useOnlineStatus } from "./hooks/useOnlineStatus";
 import { useWakeLock } from "./hooks/useWakeLock";
 import { useWallClockCountdown } from "./hooks/useWallClockTimers";
@@ -50,6 +53,12 @@ import {
   type OfflineStore,
   type QueuedCompletedSession,
 } from "./storage/offlineDb";
+import {
+  hasAcceptedCurrentDisclaimer,
+  loadOnboardingState,
+  markDisclaimerAccepted,
+  type OnboardingState,
+} from "./storage/onboardingState";
 import {
   buildCompletedSummaryFromDraft,
   buildOfflineSessionCreatePayload,
@@ -149,6 +158,12 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [currentUser, setCurrentUser] = useState<UserProfileRead | null>(null);
   const [authError, setAuthError] = useState<{ status: 401 | 403; message: string } | null>(null);
+  const [onboardingState, setOnboardingState] = useState<OnboardingState>(() =>
+    loadOnboardingState(),
+  );
+  const legalReturnRouteRef = useRef<
+    Exclude<AppRoute, "exercise_detail" | "routine_new" | "routine_detail" | "session_detail">
+  >("home");
   const [routines, setRoutines] = useState<RoutineSummary[]>([]);
   const [includeArchivedRoutines, setIncludeArchivedRoutines] = useState(false);
   const [completedSessions, setCompletedSessions] = useState<SessionSummary[]>([]);
@@ -813,8 +828,91 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
 
   const activeRoutines = routines.filter((r) => !r.is_archived);
   const publicMode = Boolean(health?.public_mode);
+  const disclaimerAccepted = hasAcceptedCurrentDisclaimer(onboardingState);
+
+  const captureLegalReturnRoute = () => {
+    if (
+      route !== "disclaimer" &&
+      route !== "privacy" &&
+      route !== "exercise_detail" &&
+      route !== "routine_new" &&
+      route !== "routine_detail" &&
+      route !== "session_detail"
+    ) {
+      legalReturnRouteRef.current = route;
+    }
+  };
+
+  const openDisclaimer = () => {
+    captureLegalReturnRoute();
+    navigate("disclaimer");
+  };
+
+  const openPrivacy = () => {
+    captureLegalReturnRoute();
+    navigate("privacy");
+  };
+
+  const returnFromLegal = () => {
+    navigate(legalReturnRouteRef.current);
+  };
+
+  const handleAcknowledgeDisclaimer = () => {
+    const next = markDisclaimerAccepted(onboardingState.selectedPresetName);
+    setOnboardingState(next);
+  };
+
+  const handleOnboardingComplete = ({
+    createdProfile,
+    presetName = null,
+  }: {
+    createdProfile?: EquipmentProfileRead | null;
+    presetName?: string | null;
+  }) => {
+    const next = markDisclaimerAccepted(presetName);
+    setOnboardingState(next);
+    if (createdProfile) {
+      handleProfileSaved(createdProfile);
+      setActiveProfileId(createdProfile.id);
+    }
+    navigate("home");
+  };
+
+  if (route === "disclaimer") {
+    return (
+      <HealthDisclaimerView
+        accepted={disclaimerAccepted}
+        acceptedAt={onboardingState.disclaimerAcceptedAt}
+        onAcknowledge={handleAcknowledgeDisclaimer}
+        onOpenPrivacy={openPrivacy}
+        onBack={returnFromLegal}
+      />
+    );
+  }
+
+  if (route === "privacy") {
+    return (
+      <PrivacyPolicyView
+        publicMode={publicMode}
+        onOpenDisclaimer={openDisclaimer}
+        onBack={returnFromLegal}
+      />
+    );
+  }
 
   if (authError) {
+    if (authError.status === 401 && publicMode) {
+      return (
+        <PublicLandingOnboardingView
+          publicMode
+          unauthenticated
+          onOpenDisclaimer={openDisclaimer}
+          onOpenPrivacy={openPrivacy}
+          onSignIn={() => window.location.reload()}
+          onComplete={() => window.location.reload()}
+        />
+      );
+    }
     const isUnauthorized = authError.status === 401;
     return (
       <main className="flex min-h-screen items-center justify-center bg-dark-surface px-gutter-md text-dark-on-surface">
@@ -831,8 +929,37 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
           >
             Reload / Sign In
           </Button>
+          <div className="flex items-center justify-center gap-gutter-md pt-1">
+            <button
+              type="button"
+              onClick={openDisclaimer}
+              className="font-label text-label-sm text-dark-on-surface-variant hover:text-dark-primary hover:underline"
+            >
+              Health Disclaimer
+            </button>
+            <button
+              type="button"
+              onClick={openPrivacy}
+              className="font-label text-label-sm text-dark-on-surface-variant hover:text-dark-primary hover:underline"
+            >
+              Privacy Policy
+            </button>
+          </div>
         </Card>
       </main>
+    );
+  }
+
+  if (route === "welcome" || (publicMode && !loading && !disclaimerAccepted)) {
+    return (
+      <PublicLandingOnboardingView
+        publicMode={publicMode}
+        alreadyCompleted={disclaimerAccepted}
+        existingProfileNames={equipmentProfiles.map((p) => p.name)}
+        onOpenDisclaimer={openDisclaimer}
+        onOpenPrivacy={openPrivacy}
+        onComplete={handleOnboardingComplete}
+      />
     );
   }
 
@@ -956,6 +1083,9 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
           publicMode={publicMode}
           currentUser={currentUser}
           onUserUpdated={setCurrentUser}
+          onOpenDisclaimer={openDisclaimer}
+          onOpenPrivacy={openPrivacy}
+          onOpenWelcome={() => navigate("welcome")}
           onBack={() => navigate("history")}
           onDataMutated={handleDataMutated}
         />
@@ -978,6 +1108,8 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
           onOpenHistory={() => navigate("history")}
           onOpenRecovery={() => navigate("recovery")}
           onOpenExercise={navigateToExercise}
+          onOpenDisclaimer={openDisclaimer}
+          onOpenPrivacy={openPrivacy}
         />
       )}
 
