@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="Parallel Bar Dip Pose">
+  <title>Parallel Bar Dip Pose</title>
+  <desc>Vertical dip on parallel bars from straight-arm support to deep shoulder extension.</desc>
+  <metadata>License: CC0-1.0 Public Domain Dedication | Attribution: Kinesis Minimalist Pose Illustration</metadata>
+  <style>
+    .phase-a { animation: kinesisPhaseA 2.8s ease-in-out infinite; }
+    .phase-b { animation: kinesisPhaseB 2.8s ease-in-out infinite; }
+    .motion-guide { stroke-dasharray: 4 3; opacity: 0.72; }
+    @keyframes kinesisPhaseA {
+      0%, 38%, 100% { opacity: 1; }
+      50%, 88% { opacity: 0.18; }
+    }
+    @keyframes kinesisPhaseB {
+      0%, 38%, 100% { opacity: 0.18; }
+      50%, 88% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .phase-a { animation: none; opacity: 0.24; }
+      .phase-b { animation: none; opacity: 1; }
+    }
+  </style>
+  <rect width="320" height="180" fill="#111317"/>
+  <line x1="20" y1="45" x2="300" y2="45" stroke="#1F2329" stroke-width="1"/>
+  <line x1="20" y1="90" x2="300" y2="90" stroke="#1F2329" stroke-width="1"/>
+  <line x1="20" y1="135" x2="300" y2="135" stroke="#1F2329" stroke-width="1"/>
+  <line x1="20" y1="154" x2="300" y2="154" stroke="#333A45" stroke-width="2" stroke-linecap="round"/>
+  <line x1="108" y1="92" x2="212" y2="92" stroke="#7A8699" stroke-width="3.5" stroke-linecap="round"/><line x1="118" y1="92" x2="118" y2="154" stroke="#333A45" stroke-width="2.5"/><line x1="202" y1="92" x2="202" y2="154" stroke="#333A45" stroke-width="2.5"/>
+  <path class="motion-guide" d="M 186 48 L 186 80" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round"/>
+  <g class="phase-a">
+    <line x1="160.0" y1="50.0" x2="156.0" y2="92.0" stroke="#F1F5F9" stroke-width="6.5" stroke-linecap="round"/>
+    <polyline points="156.0,92.0 156.0,118.0 150.0,140.0" fill="none" stroke="#F1F5F9" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="160.0,50.0 160.0,71.0 160.0,91.0" fill="none" stroke="#F1F5F9" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="162.0" cy="34.0" r="8.2" fill="#F1F5F9"/>
+    <circle cx="160.0" cy="50.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+    <circle cx="160.0" cy="91.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+  </g> <g class="phase-b">
+    <line x1="166.0" y1="78.0" x2="146.0" y2="114.0" stroke="#F1F5F9" stroke-width="6.5" stroke-linecap="round"/>
+    <polyline points="146.0,114.0 146.0,134.0 138.0,148.0" fill="none" stroke="#F1F5F9" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="166.0,78.0 144.0,86.0 160.0,91.0" fill="none" stroke="#F1F5F9" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="174.0" cy="62.0" r="8.2" fill="#F1F5F9"/>
+    <circle cx="166.0" cy="78.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+    <circle cx="144.0" cy="86.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+  </g>
+</svg>

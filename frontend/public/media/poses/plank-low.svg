@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="Forearm Plank Hold Pose">
+  <title>Forearm Plank Hold Pose</title>
+  <desc>Isometric elbow plank maintaining straight line from head to heels.</desc>
+  <metadata>License: CC0-1.0 Public Domain Dedication | Attribution: Kinesis Minimalist Pose Illustration</metadata>
+  <style>
+    .hold-pulse { transform-box: fill-box; transform-origin: center; animation: kinesisHoldPulse 2.4s ease-in-out infinite; }
+    @keyframes kinesisHoldPulse {
+      0%, 100% { opacity: 0.25; transform: scale(0.88); }
+      50% { opacity: 0.85; transform: scale(1.18); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hold-pulse { animation: none; opacity: 0.5; transform: none; }
+    }
+  </style>
+  <rect width="320" height="180" fill="#111317"/>
+  <line x1="20" y1="45" x2="300" y2="45" stroke="#1F2329" stroke-width="1"/>
+  <line x1="20" y1="90" x2="300" y2="90" stroke="#1F2329" stroke-width="1"/>
+  <line x1="20" y1="135" x2="300" y2="135" stroke="#1F2329" stroke-width="1"/>
+  <line x1="20" y1="154" x2="300" y2="154" stroke="#333A45" stroke-width="2" stroke-linecap="round"/>
+  <line x1="80.0" y1="152.0" x2="236.0" y2="118.0" stroke="#7BD0FF" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.55"/>
+  <g class="pose-hold">
+    <line x1="216.0" y1="122.0" x2="148.0" y2="128.0" stroke="#F1F5F9" stroke-width="6.5" stroke-linecap="round"/>
+    <polyline points="148.0,128.0 114.0,140.0 80.0,152.0" fill="none" stroke="#F1F5F9" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="216.0,122.0 212.0,150.0 234.0,150.0" fill="none" stroke="#F1F5F9" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="234.0" cy="118.0" r="8.2" fill="#F1F5F9"/>
+    <circle class="hold-pulse" cx="216.0" cy="122.0" r="7.5" fill="none" stroke="#22D3EE" stroke-width="1.6"/>
+    <circle cx="216.0" cy="122.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+    <circle class="hold-pulse" cx="148.0" cy="128.0" r="7.5" fill="none" stroke="#22D3EE" stroke-width="1.6"/>
+    <circle cx="148.0" cy="128.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+  </g>
+</svg>

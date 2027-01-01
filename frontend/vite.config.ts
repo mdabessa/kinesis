@@ -7,7 +7,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["icon.svg"],
+      includeAssets: ["icon.svg", "media/poses/*.svg", "media/fallbacks/*.svg"],
       manifest: {
         name: "Kinesis",
         short_name: "Kinesis",

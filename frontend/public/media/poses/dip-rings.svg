@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="Ring Dip Pose">
+  <title>Ring Dip Pose</title>
+  <desc>Unstable gymnastic ring dip stabilizing shoulders at support and bottom.</desc>
+  <metadata>License: CC0-1.0 Public Domain Dedication | Attribution: Kinesis Minimalist Pose Illustration</metadata>
+  <style>
+    .phase-a { animation: kinesisPhaseA 2.8s ease-in-out infinite; }
+    .phase-b { animation: kinesisPhaseB 2.8s ease-in-out infinite; }
+    .motion-guide { stroke-dasharray: 4 3; opacity: 0.72; }
+    @keyframes kinesisPhaseA {
+      0%, 38%, 100% { opacity: 1; }
+      50%, 88% { opacity: 0.18; }
+    }
+    @keyframes kinesisPhaseB {
+      0%, 38%, 100% { opacity: 0.18; }
+      50%, 88% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .phase-a { animation: none; opacity: 0.24; }
+      .phase-b { animation: none; opacity: 1; }
+    }
+  </style>
+  <rect width="320" height="180" fill="#111317"/>
+  <line x1="20" y1="45" x2="300" y2="45" stroke="#1F2329" stroke-width="1"/>
+  <line x1="20" y1="90" x2="300" y2="90" stroke="#1F2329" stroke-width="1"/>
+  <line x1="20" y1="135" x2="300" y2="135" stroke="#1F2329" stroke-width="1"/>
+  <line x1="132" y1="12" x2="132" y2="82" stroke="#333A45" stroke-width="2"/><line x1="188" y1="12" x2="188" y2="82" stroke="#333A45" stroke-width="2"/><circle cx="132" cy="90" r="8" fill="none" stroke="#7A8699" stroke-width="2.5"/><circle cx="188" cy="90" r="8" fill="none" stroke="#7A8699" stroke-width="2.5"/>
+  <path class="motion-guide" d="M 160 22 L 160 44" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round"/>
+  <g class="phase-a">
+    <polyline points="165.0,92.0 166.0,122.0 168.0,148.0" fill="none" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="170.0,50.0 182.0,70.0 188.0,90.0" fill="none" stroke="#94A3B8" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="160.0" y1="50.0" x2="160.0" y2="92.0" stroke="#F1F5F9" stroke-width="6.5" stroke-linecap="round"/>
+    <polyline points="155.0,92.0 154.0,122.0 152.0,148.0" fill="none" stroke="#F1F5F9" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="150.0,50.0 138.0,70.0 132.0,90.0" fill="none" stroke="#F1F5F9" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="160.0" cy="34.0" r="8.2" fill="#F1F5F9"/>
+    <circle cx="150.0" cy="50.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+    <circle cx="170.0" cy="50.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+  </g> <g class="phase-b">
+    <polyline points="165.0,116.0 168.0,136.0 172.0,152.0" fill="none" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="170.0,78.0 190.0,72.0 188.0,90.0" fill="none" stroke="#94A3B8" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="160.0" y1="78.0" x2="160.0" y2="116.0" stroke="#F1F5F9" stroke-width="6.5" stroke-linecap="round"/>
+    <polyline points="155.0,116.0 152.0,136.0 148.0,152.0" fill="none" stroke="#F1F5F9" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="150.0,78.0 130.0,72.0 132.0,90.0" fill="none" stroke="#F1F5F9" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="160.0" cy="62.0" r="8.2" fill="#F1F5F9"/>
+    <circle cx="130.0" cy="72.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+    <circle cx="190.0" cy="72.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+  </g>
+</svg>

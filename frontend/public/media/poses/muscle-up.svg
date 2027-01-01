@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="Bar Muscle-Up Pose">
+  <title>Bar Muscle-Up Pose</title>
+  <desc>Explosive pull transitioning over the bar into straight-arm support.</desc>
+  <metadata>License: CC0-1.0 Public Domain Dedication | Attribution: Kinesis Minimalist Pose Illustration</metadata>
+  <style>
+    .phase-a { animation: kinesisPhaseA 2.8s ease-in-out infinite; }
+    .phase-b { animation: kinesisPhaseB 2.8s ease-in-out infinite; }
+    .motion-guide { stroke-dasharray: 4 3; opacity: 0.72; }
+    @keyframes kinesisPhaseA {
+      0%, 38%, 100% { opacity: 1; }
+      50%, 88% { opacity: 0.18; }
+    }
+    @keyframes kinesisPhaseB {
+      0%, 38%, 100% { opacity: 0.18; }
+      50%, 88% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .phase-a { animation: none; opacity: 0.24; }
+      .phase-b { animation: none; opacity: 1; }
+    }
+  </style>
+  <rect width="320" height="180" fill="#111317"/>
+  <line x1="20" y1="45" x2="300" y2="45" stroke="#1F2329" stroke-width="1"/>
+  <line x1="20" y1="90" x2="300" y2="90" stroke="#1F2329" stroke-width="1"/>
+  <line x1="20" y1="135" x2="300" y2="135" stroke="#1F2329" stroke-width="1"/>
+  <line x1="20" y1="154" x2="300" y2="154" stroke="#333A45" stroke-width="2" stroke-linecap="round"/>
+  <line x1="88" y1="86" x2="222" y2="86" stroke="#7A8699" stroke-width="3.5" stroke-linecap="round"/><line x1="96" y1="86" x2="96" y2="154" stroke="#333A45" stroke-width="2.5"/><line x1="214" y1="86" x2="214" y2="154" stroke="#333A45" stroke-width="2.5"/>
+  <path class="motion-guide" d="M 176 118 Q 196 84 176 40" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round"/>
+  <g class="phase-a">
+    <line x1="156.0" y1="120.0" x2="146.0" y2="148.0" stroke="#F1F5F9" stroke-width="6.5" stroke-linecap="round"/>
+    <polyline points="146.0,148.0 126.0,152.0 108.0,154.0" fill="none" stroke="#F1F5F9" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="156.0,120.0 156.0,102.0 156.0,86.0" fill="none" stroke="#F1F5F9" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="156.0" cy="108.0" r="8.2" fill="#F1F5F9"/>
+    <circle cx="156.0" cy="120.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+    <circle cx="156.0" cy="86.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+  </g> <g class="phase-b">
+    <line x1="158.0" y1="42.0" x2="152.0" y2="84.0" stroke="#F1F5F9" stroke-width="6.5" stroke-linecap="round"/>
+    <polyline points="152.0,84.0 154.0,116.0 152.0,146.0" fill="none" stroke="#F1F5F9" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="158.0,42.0 156.0,64.0 156.0,85.0" fill="none" stroke="#F1F5F9" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="162.0" cy="26.0" r="8.2" fill="#F1F5F9"/>
+    <circle cx="158.0" cy="42.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+    <circle cx="156.0" cy="85.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+  </g>
+</svg>

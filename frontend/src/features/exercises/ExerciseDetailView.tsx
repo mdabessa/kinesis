@@ -42,6 +42,7 @@ import {
 } from "../../utils/exerciseLabels";
 import { MasteryCard } from "../mastery/MasteryCard";
 import { CustomExerciseSheet } from "./CustomExerciseSheet";
+import { ExerciseMediaViewer } from "./ExerciseMediaViewer";
 import { PlaceholderMergeSheet } from "./PlaceholderMergeSheet";
 
 export interface ExerciseDetailViewProps {
@@ -440,42 +441,11 @@ export function ExerciseDetailView({
       />
 
       <Card variant="default" className="flex flex-col gap-gutter-md">
-        {visualMedia.length > 0 ? (
-          <div className="flex flex-col gap-gutter-sm">
-            {visualMedia.map((item) => (
-              <div
-                key={item.id}
-                className="flex flex-col gap-1 rounded-md border border-dark-outline-variant bg-dark-surface-container-low p-gutter-md"
-              >
-                {item.media_type === "static_image" && isSafeHttpUrl(item.url_or_path) ? (
-                  <img
-                    src={item.url_or_path}
-                    alt={item.attribution || exercise.name}
-                    className="max-h-48 w-full rounded-sm object-contain"
-                  />
-                ) : (
-                  <span className="font-mono text-mono-sm text-dark-on-surface">
-                    {item.url_or_path}
-                  </span>
-                )}
-                {(item.license || item.attribution) && (
-                  <span className="text-label-sm text-dark-on-surface-variant">
-                    {[item.license, item.attribution].filter(Boolean).join(" · ")}
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="flex flex-col items-center justify-center rounded-md border border-dashed border-dark-outline-variant bg-dark-surface-container-low px-gutter-lg py-gutter-lg text-center">
-            <span className="font-label text-label-md text-dark-on-surface-variant">
-              Visual demo slot
-            </span>
-            <span className="mt-0.5 text-label-sm text-dark-outline">
-              Offline SVG/public-domain pose illustrations arrive in T-030.
-            </span>
-          </div>
-        )}
+        <ExerciseMediaViewer
+          exerciseName={exercise.name}
+          movementFamily={exercise.movement_family}
+          visualMedia={visualMedia}
+        />
 
         {refError && (
           <div

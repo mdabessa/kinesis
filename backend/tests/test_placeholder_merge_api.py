@@ -184,13 +184,19 @@ def test_placeholder_merge_dry_run_commit_and_future_alias_match(
     updated_routine = seeded_client.get(f"/api/v1/routines/{routine_id}").json()
     assert updated_routine["exercises"][0]["exercise_id"] == chinup_id
 
-    # Unique media moved and duplicate dropped
+    # Unique personal media moved, duplicate dropped, and seeded pose/fallback media preserved
     chinup_detail = seeded_client.get(f"/api/v1/exercises/{chinup_id}").json()
-    urls = {m["url_or_path"] for m in chinup_detail["media"]}
-    assert urls == {
+    personal_urls = {
+        m["url_or_path"] for m in chinup_detail["media"] if m["media_type"] == "youtube_ref"
+    }
+    assert personal_urls == {
         "https://youtube.com/watch?v=unique-demo",
         "https://youtube.com/watch?v=dup-demo",
     }
+    seeded_types = {
+        m["media_type"] for m in chinup_detail["media"] if m["publishable"] is True
+    }
+    assert {"svg_animation", "static_image"}.issubset(seeded_types)
 
     # Re-importing the same UTF-8 name now maps automatically via alias (0 new placeholders)
     reimport = seeded_client.post(

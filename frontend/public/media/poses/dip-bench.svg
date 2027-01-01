@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="Bench Dip Pose">
+  <title>Bench Dip Pose</title>
+  <desc>Triceps dip with hands behind on a bench and straight legs forward.</desc>
+  <metadata>License: CC0-1.0 Public Domain Dedication | Attribution: Kinesis Minimalist Pose Illustration</metadata>
+  <style>
+    .phase-a { animation: kinesisPhaseA 2.8s ease-in-out infinite; }
+    .phase-b { animation: kinesisPhaseB 2.8s ease-in-out infinite; }
+    .motion-guide { stroke-dasharray: 4 3; opacity: 0.72; }
+    @keyframes kinesisPhaseA {
+      0%, 38%, 100% { opacity: 1; }
+      50%, 88% { opacity: 0.18; }
+    }
+    @keyframes kinesisPhaseB {
+      0%, 38%, 100% { opacity: 0.18; }
+      50%, 88% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .phase-a { animation: none; opacity: 0.24; }
+      .phase-b { animation: none; opacity: 1; }
+    }
+  </style>
+  <rect width="320" height="180" fill="#111317"/>
+  <line x1="20" y1="45" x2="300" y2="45" stroke="#1F2329" stroke-width="1"/>
+  <line x1="20" y1="90" x2="300" y2="90" stroke="#1F2329" stroke-width="1"/>
+  <line x1="20" y1="135" x2="300" y2="135" stroke="#1F2329" stroke-width="1"/>
+  <line x1="20" y1="154" x2="300" y2="154" stroke="#333A45" stroke-width="2" stroke-linecap="round"/>
+  <rect x="206" y="114" width="66" height="10" rx="3" fill="#1F2329" stroke="#7A8699" stroke-width="2"/><line x1="216" y1="124" x2="216" y2="154" stroke="#7A8699" stroke-width="2.5" stroke-linecap="round"/><line x1="262" y1="124" x2="262" y2="154" stroke="#7A8699" stroke-width="2.5" stroke-linecap="round"/>
+  <path class="motion-guide" d="M 168 78 L 168 106" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round"/>
+  <g class="phase-a">
+    <line x1="192.0" y1="78.0" x2="182.0" y2="118.0" stroke="#F1F5F9" stroke-width="6.5" stroke-linecap="round"/>
+    <polyline points="182.0,118.0 138.0,135.0 96.0,152.0" fill="none" stroke="#F1F5F9" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="192.0,78.0 204.0,96.0 212.0,113.0" fill="none" stroke="#F1F5F9" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="186.0" cy="62.0" r="8.2" fill="#F1F5F9"/>
+    <circle cx="192.0" cy="78.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+    <circle cx="204.0" cy="96.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+  </g> <g class="phase-b">
+    <line x1="190.0" y1="102.0" x2="180.0" y2="138.0" stroke="#F1F5F9" stroke-width="6.5" stroke-linecap="round"/>
+    <polyline points="180.0,138.0 138.0,145.0 96.0,152.0" fill="none" stroke="#F1F5F9" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="190.0,102.0 214.0,96.0 212.0,113.0" fill="none" stroke="#F1F5F9" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="184.0" cy="86.0" r="8.2" fill="#F1F5F9"/>
+    <circle cx="190.0" cy="102.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+    <circle cx="214.0" cy="96.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+  </g>
+</svg>

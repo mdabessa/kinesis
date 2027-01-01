@@ -209,8 +209,13 @@ def test_full_roundtrip_export_to_fresh_db_and_idempotent_reimport(tmp_path: Pat
 
         dst_pushup_id = _ex_id(dst, "pushup")
         dst_pushup = dst.get(f"/api/v1/exercises/{dst_pushup_id}").json()
-        assert len(dst_pushup["media"]) == 1
-        assert dst_pushup["media"][0]["publishable"] is False
+        personal_refs = [m for m in dst_pushup["media"] if m["publishable"] is False]
+        seeded_visuals = [m for m in dst_pushup["media"] if m["publishable"] is True]
+        assert len(personal_refs) == 1
+        assert personal_refs[0]["url_or_path"] == "https://example.invalid/pushup"
+        assert len(seeded_visuals) == 2
+        # Backup stays lean: only user-owned exercises + system exercises with user-added media
+        assert len(backup_payload["exercises"]) == 4
 
         # Second import is 100% idempotent
         second = dst.post(

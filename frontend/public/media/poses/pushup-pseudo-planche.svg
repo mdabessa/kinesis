@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="Pseudo Planche Push-up Pose">
+  <title>Pseudo Planche Push-up Pose</title>
+  <desc>Forward-leaning push-up with shoulders protracted well past the wrists.</desc>
+  <metadata>License: CC0-1.0 Public Domain Dedication | Attribution: Kinesis Minimalist Pose Illustration</metadata>
+  <style>
+    .phase-a { animation: kinesisPhaseA 2.8s ease-in-out infinite; }
+    .phase-b { animation: kinesisPhaseB 2.8s ease-in-out infinite; }
+    .motion-guide { stroke-dasharray: 4 3; opacity: 0.72; }
+    @keyframes kinesisPhaseA {
+      0%, 38%, 100% { opacity: 1; }
+      50%, 88% { opacity: 0.18; }
+    }
+    @keyframes kinesisPhaseB {
+      0%, 38%, 100% { opacity: 0.18; }
+      50%, 88% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .phase-a { animation: none; opacity: 0.24; }
+      .phase-b { animation: none; opacity: 1; }
+    }
+  </style>
+  <rect width="320" height="180" fill="#111317"/>
+  <line x1="20" y1="45" x2="300" y2="45" stroke="#1F2329" stroke-width="1"/>
+  <line x1="20" y1="90" x2="300" y2="90" stroke="#1F2329" stroke-width="1"/>
+  <line x1="20" y1="135" x2="300" y2="135" stroke="#1F2329" stroke-width="1"/>
+  <line x1="20" y1="154" x2="300" y2="154" stroke="#333A45" stroke-width="2" stroke-linecap="round"/>
+  <line x1="188.0" y1="72.0" x2="188.0" y2="154.0" stroke="#7BD0FF" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.55"/> <path class="motion-guide" d="M 248 100 L 252 126" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round"/>
+  <g class="phase-a">
+    <line x1="224.0" y1="102.0" x2="152.0" y2="124.0" stroke="#F1F5F9" stroke-width="6.5" stroke-linecap="round"/>
+    <polyline points="152.0,124.0 116.0,138.0 82.0,152.0" fill="none" stroke="#F1F5F9" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="224.0,102.0 206.0,127.0 188.0,152.0" fill="none" stroke="#F1F5F9" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="242.0" cy="92.0" r="8.2" fill="#F1F5F9"/>
+    <circle cx="224.0" cy="102.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+    <circle cx="188.0" cy="152.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+  </g> <g class="phase-b">
+    <line x1="230.0" y1="136.0" x2="154.0" y2="142.0" stroke="#F1F5F9" stroke-width="6.5" stroke-linecap="round"/>
+    <polyline points="154.0,142.0 118.0,147.0 82.0,152.0" fill="none" stroke="#F1F5F9" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="230.0,136.0 202.0,142.0 188.0,152.0" fill="none" stroke="#F1F5F9" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="248.0" cy="128.0" r="8.2" fill="#F1F5F9"/>
+    <circle cx="230.0" cy="136.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+    <circle cx="188.0" cy="152.0" r="3.2" fill="#22D3EE" stroke="#111317" stroke-width="1.2"/>
+  </g>
+</svg>

@@ -35,7 +35,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-wall.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "incline-pushup",
@@ -71,7 +89,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-incline.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "half-pushup",
@@ -107,7 +143,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-floor.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "pushup-eccentric",
@@ -144,7 +198,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 8
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-floor.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "pushup",
@@ -182,7 +254,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-floor.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "wide-pushup",
@@ -219,7 +309,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-floor.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "diamond-pushup",
@@ -256,7 +364,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-floor.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "decline-pushup",
@@ -294,7 +420,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-decline.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "decline-wide-pushup",
@@ -331,7 +475,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-decline.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "decline-diamond-pushup",
@@ -368,7 +530,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-decline.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "archer-pushup",
@@ -404,7 +584,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 8
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-archer.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "pseudo-planche-pushup",
@@ -440,7 +638,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 8
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-pseudo-planche.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "half-one-arm-pushup",
@@ -477,7 +693,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 5
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-archer.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "one-arm-pushup",
@@ -515,7 +749,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 5
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-archer.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "clap-pushup",
@@ -552,7 +804,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 6
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-floor.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "hindu-pushup",
@@ -590,7 +860,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-hindu.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "wall-triceps-pushup",
@@ -624,7 +912,25 @@
       "mastery_criteria": {
         "sets": 2,
         "reps": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-wall.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "wall-fingertip-pushup",
@@ -660,7 +966,25 @@
       "mastery_criteria": {
         "sets": 2,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-wall.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "incline-fingertip-pushup",
@@ -696,7 +1020,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-incline.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "long-sphinx-pushup",
@@ -731,7 +1073,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 8
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-hindu.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "straight-legs-bench-dip",
@@ -767,7 +1127,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/dip-bench.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "dip",
@@ -804,7 +1182,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/dip-parallel.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "single-bar-dip",
@@ -841,7 +1237,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/dip-bar.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "l-sit-dip",
@@ -878,7 +1292,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 8
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/dip-parallel.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "ring-dip",
@@ -914,7 +1346,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 8
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/dip-rings.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "pike-pushup",
@@ -950,7 +1400,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-pike.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "deep-pike-pushup",
@@ -986,7 +1454,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 8
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-pike.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "decline-pike-pushup",
@@ -1024,7 +1510,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 8
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-pike.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "decline-deep-pike-pushup",
@@ -1061,7 +1565,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 8
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pushup-pike.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "wall-headstand-pushup",
@@ -1097,7 +1619,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 6
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/handstand-pushup.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "wall-handstand-pushup",
@@ -1134,7 +1674,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 5
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/handstand-pushup.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/push.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "dead-hang",
@@ -1169,7 +1727,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 45
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/hang-bar.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/pull.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "active-hang",
@@ -1205,7 +1781,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/hang-bar.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/pull.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "scapular-pull",
@@ -1239,7 +1833,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/hang-bar.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/pull.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "jackknife-pullup",
@@ -1275,7 +1887,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pullup-bar.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/pull.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "pullup-eccentric",
@@ -1311,7 +1941,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 6
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pullup-bar.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/pull.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "chinup",
@@ -1349,7 +1997,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pullup-bar.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/pull.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "pullup",
@@ -1388,7 +2054,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pullup-bar.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/pull.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "wide-pullup",
@@ -1424,7 +2108,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 8
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pullup-bar.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/pull.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "behind-the-neck-pullup",
@@ -1460,7 +2162,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 8
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pullup-bar.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/pull.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "l-sit-pullup",
@@ -1496,7 +2216,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 6
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pullup-l-sit.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/pull.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "archer-pullup",
@@ -1532,7 +2270,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 5
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pullup-archer.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/pull.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "muscle-up",
@@ -1571,7 +2327,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 3
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/muscle-up.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/pull.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "l-sit-active-hang",
@@ -1606,7 +2380,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 20
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/hang-l-sit.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/pull.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "one-arm-hang",
@@ -1641,7 +2433,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/hang-bar.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/pull.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "incline-row",
@@ -1677,7 +2487,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/row-horizontal.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/pull.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "horizontal-row",
@@ -1714,7 +2542,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/row-horizontal.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/pull.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "supinated-grip-horizontal-row",
@@ -1752,7 +2598,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/row-horizontal.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/pull.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "tuck-front-lever-row",
@@ -1788,7 +2652,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 6
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/row-front-lever.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/pull.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "half-squat",
@@ -1821,7 +2703,25 @@
       "mastery_criteria": {
         "sets": 2,
         "reps": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/squat-bodyweight.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/legs.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "squat",
@@ -1858,7 +2758,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/squat-bodyweight.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/legs.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "deep-squat",
@@ -1896,7 +2814,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 20
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/squat-bodyweight.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/legs.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "half-archer-squat",
@@ -1932,7 +2868,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/squat-archer.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/legs.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "archer-squat",
@@ -1969,7 +2923,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 8
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/squat-archer.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/legs.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "pigeon-squat",
@@ -2001,7 +2973,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 8
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/squat-pistol.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/legs.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "pistol-squat",
@@ -2038,7 +3028,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 5
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/squat-pistol.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/legs.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "wall-lunge",
@@ -2071,7 +3079,25 @@
       "mastery_criteria": {
         "sets": 2,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/lunge-split.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/legs.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "assisted-incline-lunge",
@@ -2108,7 +3134,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/lunge-split.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/legs.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "bulgarian-split-squat",
@@ -2145,7 +3189,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/lunge-split.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/legs.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "single-leg-calf-raise",
@@ -2176,7 +3238,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/calf-raise.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/legs.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "assisted-sitting-leg-extensions",
@@ -2208,7 +3288,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/leg-extension-seated.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/legs.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "low-plank",
@@ -2244,7 +3342,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 60
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/plank-low.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "wall-plank",
@@ -2277,7 +3393,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 45
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/plank-low.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "hollow-body-hold",
@@ -2310,7 +3444,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/hollow-body.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "one-leg-supine-arch-body-hold",
@@ -2344,7 +3496,25 @@
       "mastery_criteria": {
         "sets": 2,
         "duration_seconds": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/arch-body.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "arch-body-hold",
@@ -2379,7 +3549,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/arch-body.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "sit-up",
@@ -2411,7 +3599,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 20
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/sit-up.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "twisting-sit-up",
@@ -2445,7 +3651,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 16
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/sit-up.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "cross-body-crunch",
@@ -2476,7 +3700,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/sit-up.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "double-crunch",
@@ -2507,7 +3749,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/sit-up.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "russian-twist",
@@ -2538,7 +3798,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/russian-twist.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "advanced-hanging-knee-raise",
@@ -2572,7 +3850,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/hanging-leg-raise.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "hanging-leg-raises",
@@ -2608,7 +3904,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/hanging-leg-raise.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "hanging-tuck-windshield-wiper",
@@ -2644,7 +3958,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 8
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/hanging-leg-raise.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "one-leg-sitting-pike-compression",
@@ -2676,7 +4008,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pike-compression.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "sitting-pike-compression",
@@ -2708,7 +4058,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pike-compression.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "lying-advanced-tuck-raise",
@@ -2740,7 +4108,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/dragon-flag.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "advanced-tuck-dragon-flag",
@@ -2774,7 +4160,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 8
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/dragon-flag.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "one-leg-dragon-flag",
@@ -2810,7 +4214,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 6
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/dragon-flag.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "dragon-flag",
@@ -2845,7 +4267,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 6
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/dragon-flag.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/core.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "tuck-l-sit-lift",
@@ -2882,7 +4322,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 20
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/l-sit.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/skills.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "parallettes-tuck-l-sit",
@@ -2918,7 +4376,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 20
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/l-sit.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/skills.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "parallettes-l-sit",
@@ -2955,7 +4431,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 20
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/l-sit.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/skills.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "floor-l-sit",
@@ -2992,7 +4486,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/l-sit.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/skills.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "v-sit",
@@ -3028,7 +4540,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/v-sit.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/skills.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "planche-lean",
@@ -3064,7 +4594,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 25
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/planche-lean.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/skills.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "frog-stand",
@@ -3101,7 +4649,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 20
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/frog-stand.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/skills.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "frog-elbow-lever",
@@ -3138,7 +4704,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/frog-stand.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/skills.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "tuck-planche",
@@ -3174,7 +4758,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/tuck-planche.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/skills.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "advanced-tuck-planche",
@@ -3212,7 +4814,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/tuck-planche.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/skills.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "straddle-planche",
@@ -3248,7 +4868,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/straddle-planche.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/skills.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "incline-wall-handstand",
@@ -3282,7 +4920,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/handstand-wall.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/skills.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "wall-t-handstand",
@@ -3316,7 +4972,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/handstand-wall.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/skills.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "chest-to-wall-handstand",
@@ -3353,7 +5027,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/handstand-wall.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/skills.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "freestanding-handstand",
@@ -3390,7 +5082,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 20
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/handstand-freestanding.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/skills.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "high-knees",
@@ -3424,7 +5134,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/running-in-place.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/cardio.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "butt-kicks",
@@ -3456,7 +5184,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/running-in-place.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/cardio.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "mountain-climber",
@@ -3490,7 +5236,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/mountain-climber.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/cardio.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "jumping-jack",
@@ -3526,7 +5290,25 @@
       "mastery_criteria": {
         "sets": 2,
         "reps": 50
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/jumping-jack.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/cardio.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "lateral-jumping-jack",
@@ -3560,7 +5342,25 @@
       "mastery_criteria": {
         "sets": 2,
         "reps": 60
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/jumping-jack.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/cardio.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "frontal-jumping-jack",
@@ -3593,7 +5393,25 @@
       "mastery_criteria": {
         "sets": 2,
         "reps": 40
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/jumping-jack.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/cardio.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "star-jump",
@@ -3628,7 +5446,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/jumping-jack.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/cardio.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "jump-rope-basic-skip",
@@ -3662,7 +5498,25 @@
       "mastery_criteria": {
         "sets": 3,
         "duration_seconds": 60
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/jump-rope.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/cardio.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "tuck-jump",
@@ -3697,7 +5551,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 10
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/plyo-jump.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/cardio.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "side-to-side-jump",
@@ -3730,7 +5602,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/plyo-jump.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/cardio.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "jumping-trunk-twists",
@@ -3762,7 +5652,25 @@
       "mastery_criteria": {
         "sets": 2,
         "reps": 40
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/plyo-jump.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/cardio.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "burpee",
@@ -3799,7 +5707,25 @@
       "mastery_criteria": {
         "sets": 3,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/burpee.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/cardio.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "wall-slide",
@@ -3831,7 +5757,25 @@
       "mastery_criteria": {
         "sets": 2,
         "reps": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/shoulder-mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "standing-triceps-stretch",
@@ -3863,7 +5807,25 @@
       "mastery_criteria": {
         "sets": 1,
         "duration_seconds": 40
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/shoulder-mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "prayer-stretch",
@@ -3895,7 +5857,25 @@
       "mastery_criteria": {
         "sets": 1,
         "duration_seconds": 60
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/prayer-stretch.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "hold-hands-behind-the-back",
@@ -3928,7 +5908,25 @@
       "mastery_criteria": {
         "sets": 1,
         "duration_seconds": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/shoulder-mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "arms-circles",
@@ -3958,7 +5956,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 20
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/shoulder-mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "twisting-arm-circles",
@@ -3990,7 +6006,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/shoulder-mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "opposite-arm-circles",
@@ -4020,7 +6054,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/shoulder-mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "arm-crossover",
@@ -4051,7 +6103,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 20
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/shoulder-mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "elbow-circles",
@@ -4080,7 +6150,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/shoulder-mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "standing-shoulder-elevation-depression",
@@ -4111,7 +6199,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/shoulder-mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "standing-shoulder-circles",
@@ -4142,7 +6248,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/shoulder-mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "standing-shoulder-retraction-protraction",
@@ -4173,7 +6297,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/shoulder-mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "standing-side-bend-arms-up",
@@ -4202,7 +6344,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/trunk-mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "knee-to-elbow-trunk-twists",
@@ -4234,7 +6394,25 @@
       "mastery_criteria": {
         "sets": 2,
         "reps": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/trunk-mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "trunk-rotation",
@@ -4263,7 +6441,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 20
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/trunk-mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "windmill",
@@ -4295,7 +6491,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/trunk-mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "hips-circles",
@@ -4327,7 +6541,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 15
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/trunk-mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "touch-sky-and-earth",
@@ -4360,7 +6592,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/trunk-mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "ostrich-walk",
@@ -4392,7 +6642,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pike-stretch.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "knee-to-wall",
@@ -4420,7 +6688,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/ankle-knee-mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "crazy-toy-soldier-front",
@@ -4449,7 +6735,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/leg-swing.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "crazy-toy-soldier-side",
@@ -4478,7 +6782,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/leg-swing.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "crazy-toy-soldier-back",
@@ -4507,7 +6829,25 @@
       "mastery_criteria": {
         "sets": 1,
         "reps": 12
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/leg-swing.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "wall-pike-stretch",
@@ -4539,7 +6879,25 @@
       "mastery_criteria": {
         "sets": 1,
         "duration_seconds": 45
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pike-stretch.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "sitting-pike-toe-pull",
@@ -4571,7 +6929,25 @@
       "mastery_criteria": {
         "sets": 1,
         "duration_seconds": 60
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/pike-stretch.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "sitting-straddle-stretch",
@@ -4603,7 +6979,25 @@
       "mastery_criteria": {
         "sets": 1,
         "duration_seconds": 60
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/straddle-stretch.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "hip-support-camel-pose",
@@ -4634,7 +7028,25 @@
       "mastery_criteria": {
         "sets": 1,
         "duration_seconds": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/backbend-bridge.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "camel-pose",
@@ -4668,7 +7080,25 @@
       "mastery_criteria": {
         "sets": 1,
         "duration_seconds": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/backbend-bridge.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "bow-pose",
@@ -4704,7 +7134,25 @@
       "mastery_criteria": {
         "sets": 1,
         "duration_seconds": 30
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/backbend-bridge.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     },
     {
       "slug": "supported-bridge",
@@ -4737,7 +7185,25 @@
       "mastery_criteria": {
         "sets": 1,
         "duration_seconds": 45
-      }
+      },
+      "media": [
+        {
+          "media_type": "svg_animation",
+          "url_or_path": "/media/poses/backbend-bridge.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Minimalist Pose Illustration",
+          "publishable": true,
+          "sort_order": 0
+        },
+        {
+          "media_type": "static_image",
+          "url_or_path": "/media/fallbacks/mobility.svg",
+          "license": "CC0-1.0",
+          "attribution": "Kinesis Public Domain Static Fallback",
+          "publishable": true,
+          "sort_order": 1
+        }
+      ]
     }
   ],
   "relations": [

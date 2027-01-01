@@ -13,8 +13,8 @@ from sqlalchemy.orm import Session
 from app.core.config import get_settings
 from app.db.seed_user import ensure_default_user
 from app.db.session import create_db_engine, create_session_factory
-from app.models.enums import ExerciseOrigin, MeasurementType, RelationType
-from app.models.exercise import Exercise, ExerciseRelation
+from app.models.enums import ExerciseOrigin, MeasurementType, MediaType, RelationType
+from app.models.exercise import Exercise, ExerciseMedia, ExerciseRelation
 
 DEFAULT_CATALOG_PATH = Path(__file__).resolve().parents[2] / "data" / "seed_catalog.json"
 
@@ -29,6 +29,19 @@ def resolve_default_catalog_path() -> Path:
     return Path.cwd() / "data" / "seed_catalog.json"
 
 SlugStr = Annotated[str, Field(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$", min_length=1, max_length=160)]
+
+
+class SeedMediaItem(BaseModel):
+    """Schema for a seeded media asset attached to a canonical exercise."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    media_type: MediaType
+    url_or_path: str = Field(min_length=1, max_length=500)
+    license: str = Field(min_length=1, max_length=120)
+    attribution: str = Field(min_length=1, max_length=255)
+    publishable: bool = True
+    sort_order: int = 0
 
 
 class SeedExerciseItem(BaseModel):
@@ -49,6 +62,7 @@ class SeedExerciseItem(BaseModel):
     joints: list[str] = Field(default_factory=list)
     difficulty: int = Field(ge=1, le=10)
     mastery_criteria: dict[str, int] | None = None
+    media: list[SeedMediaItem] = Field(default_factory=list)
 
 
 class SeedRelationItem(BaseModel):
@@ -106,6 +120,8 @@ class SeedResult:
     exercises_updated: int
     relations_created: int
     relations_existing: int
+    media_created: int = 0
+    media_existing: int = 0
 
 
 def load_seed_catalog(path: Path | None = None) -> SeedCatalog:
@@ -132,7 +148,7 @@ def seed_catalog_in_session(
     catalog: SeedCatalog | None = None,
     catalog_path: Path = DEFAULT_CATALOG_PATH,
 ) -> SeedResult:
-    """Idempotently upsert system exercises and relation edges in an open session."""
+    """Idempotently upsert system exercises, media, and relation edges in an open session."""
     loaded = catalog if catalog is not None else load_seed_catalog(catalog_path)
 
     existing_exercises = {
@@ -183,6 +199,38 @@ def seed_catalog_in_session(
 
     db.flush()
 
+    existing_media: dict[tuple[int, str, str], ExerciseMedia] = {
+        (m.exercise_id, m.media_type, m.url_or_path): m
+        for m in db.scalars(select(ExerciseMedia)).all()
+    }
+    media_created = 0
+    media_existing = 0
+
+    for item in loaded.exercises:
+        exercise_id = existing_exercises[item.slug].id
+        for media_item in item.media:
+            m_key = (exercise_id, media_item.media_type.value, media_item.url_or_path)
+            existing_row = existing_media.get(m_key)
+            if existing_row is not None:
+                existing_row.license = media_item.license
+                existing_row.attribution = media_item.attribution
+                existing_row.publishable = media_item.publishable
+                existing_row.sort_order = media_item.sort_order
+                media_existing += 1
+            else:
+                row = ExerciseMedia(
+                    exercise_id=exercise_id,
+                    media_type=media_item.media_type.value,
+                    url_or_path=media_item.url_or_path,
+                    license=media_item.license,
+                    attribution=media_item.attribution,
+                    publishable=media_item.publishable,
+                    sort_order=media_item.sort_order,
+                )
+                db.add(row)
+                existing_media[m_key] = row
+                media_created += 1
+
     existing_edges = {
         (rel.from_exercise_id, rel.to_exercise_id, rel.relation_type)
         for rel in db.scalars(select(ExerciseRelation)).all()
@@ -213,6 +261,8 @@ def seed_catalog_in_session(
         exercises_updated=updated,
         relations_created=rels_created,
         relations_existing=rels_existing,
+        media_created=media_created,
+        media_existing=media_existing,
     )
 
 
@@ -241,6 +291,8 @@ def main() -> None:  # pragma: no cover
         f"Seeded catalog: "
         f"{result.exercises_created} exercises created, "
         f"{result.exercises_updated} updated; "
+        f"{result.media_created} media created, "
+        f"{result.media_existing} existing; "
         f"{result.relations_created} relations created, "
         f"{result.relations_existing} existing."
     )

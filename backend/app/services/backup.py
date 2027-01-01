@@ -44,6 +44,14 @@ def _normalize_utc_key(dt: datetime) -> str:
     return normalized.isoformat()
 
 
+def _is_seeded_catalog_media(media: ExerciseMedia) -> bool:
+    """Return True for built-in publishable offline pose/fallback catalog assets."""
+    return media.publishable and (
+        media.url_or_path.startswith("/media/poses/")
+        or media.url_or_path.startswith("/media/fallbacks/")
+    )
+
+
 def export_user_backup(db: Session, user: User) -> KinesisBackupPayload:
     """Export all user-owned training data and custom/media exercises to portable JSON."""
     profiles = list(
@@ -64,10 +72,17 @@ def export_user_backup(db: Session, user: User) -> KinesisBackupPayload:
     )
     slug_by_id = {ex.id: ex.slug for ex in visible_exercises}
 
-    # Export all user-owned exercises plus any system exercises that carry attached media.
+    # Export all user-owned exercises plus any system exercises carrying user-added media
+    # (built-in seeded catalog pose/fallback SVGs are omitted to keep personal backups lean).
     exported_exercises: list[BackupExercise] = []
     for ex in visible_exercises:
-        if ex.owner_user_id == user.id or ex.media:
+        is_user_owned = ex.owner_user_id == user.id
+        media_to_export = (
+            list(ex.media)
+            if is_user_owned
+            else [m for m in ex.media if not _is_seeded_catalog_media(m)]
+        )
+        if is_user_owned or media_to_export:
             exported_exercises.append(
                 BackupExercise(
                     slug=ex.slug,
@@ -95,7 +110,9 @@ def export_user_backup(db: Session, user: User) -> KinesisBackupPayload:
                             publishable=m.publishable,
                             sort_order=m.sort_order,
                         )
-                        for m in sorted(ex.media, key=lambda item: (item.sort_order, item.id))
+                        for m in sorted(
+                            media_to_export, key=lambda item: (item.sort_order, item.id)
+                        )
                     ],
                 )
             )

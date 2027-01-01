@@ -12,12 +12,17 @@ def _make_static_dir(tmp_path: Path, *, with_index: bool = True) -> Path:
     static_dir = tmp_path / "static"
     assets_dir = static_dir / "assets"
     assets_dir.mkdir(parents=True)
+    media_dir = static_dir / "media" / "poses"
+    media_dir.mkdir(parents=True)
     if with_index:
         (static_dir / "index.html").write_text(
             "<!doctype html><html><head><title>Kinesis</title></head><body>app</body></html>",
             encoding="utf-8",
         )
     (assets_dir / "app.js").write_text("console.log('kinesis');", encoding="utf-8")
+    (media_dir / "pushup-floor.svg").write_text(
+        "<svg xmlns='http://www.w3.org/2000/svg'/>", encoding="utf-8"
+    )
     (static_dir / "manifest.webmanifest").write_text('{"name":"Kinesis"}', encoding="utf-8")
     return static_dir
 
@@ -37,6 +42,11 @@ def test_serves_index_and_static_assets(tmp_path: Path) -> None:
         assert asset.status_code == 200
         assert "console.log('kinesis');" in asset.text
         assert asset.headers["cache-control"] == "public, max-age=31536000, immutable"
+
+        media = client.get("/media/poses/pushup-floor.svg")
+        assert media.status_code == 200
+        assert "<svg" in media.text
+        assert media.headers["cache-control"] == "public, max-age=86400"
 
         manifest = client.get("/manifest.webmanifest")
         assert manifest.status_code == 200

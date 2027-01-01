@@ -30,11 +30,12 @@ def _mount_static_spa(application: FastAPI, static_dir: str | None) -> None:
         if full_path:
             candidate = (static_root / full_path).resolve()
             if candidate.is_relative_to(static_root) and candidate.is_file():
-                cache_control = (
-                    "public, max-age=31536000, immutable"
-                    if full_path.startswith("assets/")
-                    else "no-cache"
-                )
+                if full_path.startswith("assets/"):
+                    cache_control = "public, max-age=31536000, immutable"
+                elif full_path.startswith("media/"):
+                    cache_control = "public, max-age=86400"
+                else:
+                    cache_control = "no-cache"
                 return FileResponse(candidate, headers={"Cache-Control": cache_control})
 
         if index_file.is_file():
