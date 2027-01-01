@@ -2,7 +2,7 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
@@ -21,6 +21,7 @@ from app.schemas.exercise import (
     ExerciseRelationItem,
     ExerciseRelationsResponse,
     ExerciseUpdate,
+    MediaAttributionsResponse,
     exercise_to_read,
     exercise_to_summary,
     media_to_read,
@@ -29,9 +30,24 @@ from app.services import equipment as equipment_service
 from app.services import exercises as exercise_service
 
 router = APIRouter(prefix="/exercises", tags=["exercises"])
+media_router = APIRouter(prefix="/media", tags=["media"])
 
 DbSession = Annotated[Session, Depends(get_db)]
 CurrentUser = Annotated[User, Depends(get_current_user)]
+
+
+@media_router.get("/attributions", response_model=MediaAttributionsResponse)
+def list_media_attributions_endpoint(
+    request: Request,
+    db: DbSession,
+    user: CurrentUser,
+) -> MediaAttributionsResponse:
+    """Return aggregated license and attribution credits for publishable media."""
+    return exercise_service.list_media_attributions(
+        db,
+        user,
+        public_mode=bool(request.app.state.settings.public_mode),
+    )
 
 
 @router.get("", response_model=ExerciseListResponse)
@@ -78,35 +94,45 @@ def list_exercises_endpoint(
 @router.post("", response_model=ExerciseRead, status_code=status.HTTP_201_CREATED)
 def create_exercise_endpoint(
     payload: ExerciseCreate,
+    request: Request,
     db: DbSession,
     user: CurrentUser,
 ) -> ExerciseRead:
     """Create a custom user exercise."""
+    public_mode = bool(request.app.state.settings.public_mode)
     try:
-        exercise = exercise_service.create_custom_exercise(db, user, payload)
+        exercise = exercise_service.create_custom_exercise(
+            db, user, payload, public_mode=public_mode
+        )
+    except exercise_service.ExerciseForbiddenError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
     except exercise_service.ExerciseConflictError as exc:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
-    return exercise_to_read(exercise)
+    return exercise_to_read(exercise, publishable_only=public_mode)
 
 
 @router.get("/{exercise_id}", response_model=ExerciseRead)
 def get_exercise_endpoint(
     exercise_id: int,
+    request: Request,
     db: DbSession,
     user: CurrentUser,
+    publishable_only: bool = False,
 ) -> ExerciseRead:
     """Retrieve full details for a single exercise."""
     try:
         exercise = exercise_service.get_exercise(db, user, exercise_id)
     except exercise_service.ExerciseNotFoundError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
-    return exercise_to_read(exercise)
+    filter_publishable = bool(request.app.state.settings.public_mode or publishable_only)
+    return exercise_to_read(exercise, publishable_only=filter_publishable)
 
 
 @router.patch("/{exercise_id}", response_model=ExerciseRead)
 def update_exercise_endpoint(
     exercise_id: int,
     payload: ExerciseUpdate,
+    request: Request,
     db: DbSession,
     user: CurrentUser,
 ) -> ExerciseRead:
@@ -117,7 +143,9 @@ def update_exercise_endpoint(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     except exercise_service.ExerciseForbiddenError as exc:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
-    return exercise_to_read(exercise)
+    return exercise_to_read(
+        exercise, publishable_only=bool(request.app.state.settings.public_mode)
+    )
 
 
 @router.delete("/{exercise_id}", status_code=status.HTTP_204_NO_CONTENT)
@@ -201,14 +229,23 @@ def delete_exercise_relation_endpoint(
 def add_exercise_media_endpoint(
     exercise_id: int,
     payload: ExerciseMediaCreate,
+    request: Request,
     db: DbSession,
     user: CurrentUser,
 ) -> ExerciseMediaRead:
     """Attach a media asset or personal reference link to an exercise."""
     try:
-        media = exercise_service.add_exercise_media(db, user, exercise_id, payload)
+        media = exercise_service.add_exercise_media(
+            db,
+            user,
+            exercise_id,
+            payload,
+            public_mode=bool(request.app.state.settings.public_mode),
+        )
     except exercise_service.ExerciseNotFoundError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    except exercise_service.ExerciseForbiddenError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
     return media_to_read(media)
 
 
@@ -219,14 +256,23 @@ def add_exercise_media_endpoint(
 def delete_exercise_media_endpoint(
     exercise_id: int,
     media_id: int,
+    request: Request,
     db: DbSession,
     user: CurrentUser,
 ) -> Response:
     """Delete a media asset attached to an exercise."""
     try:
-        exercise_service.delete_exercise_media(db, user, exercise_id, media_id)
+        exercise_service.delete_exercise_media(
+            db,
+            user,
+            exercise_id,
+            media_id,
+            public_mode=bool(request.app.state.settings.public_mode),
+        )
     except exercise_service.ExerciseNotFoundError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+    except exercise_service.ExerciseForbiddenError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 

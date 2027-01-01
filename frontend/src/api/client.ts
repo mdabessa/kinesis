@@ -35,6 +35,8 @@ export type ExerciseCreate = components["schemas"]["ExerciseCreate"];
 export type ExerciseUpdate = components["schemas"]["ExerciseUpdate"];
 export type ExerciseMediaCreate = components["schemas"]["ExerciseMediaCreate"];
 export type ExerciseMediaRead = components["schemas"]["ExerciseMediaRead"];
+export type MediaAttributionItem = components["schemas"]["MediaAttributionItem"];
+export type MediaAttributionsResponse = components["schemas"]["MediaAttributionsResponse"];
 export type ExerciseMergeRequest = components["schemas"]["ExerciseMergeRequest"];
 export type ExerciseMergeReport = components["schemas"]["ExerciseMergeReport"];
 export type ExerciseRelationsResponse = components["schemas"]["ExerciseRelationsResponse"];
@@ -593,16 +595,34 @@ export async function fetchAllExercises(
 
 export async function fetchExercise(
   exerciseId: number,
+  params: { publishable_only?: boolean } = {},
   client: Client<paths> = createApiClient(),
 ): Promise<ExerciseRead> {
   const result = await client.GET("/api/v1/exercises/{exercise_id}", {
-    params: { path: { exercise_id: exerciseId } },
+    params: {
+      path: { exercise_id: exerciseId },
+      query: Object.keys(params).length > 0 ? params : undefined,
+    },
   });
   if (result.data) {
     return result.data;
   }
   const errPayload: unknown = result.error;
   throw new Error(`Failed to load exercise: ${formatError(errPayload, result.response.status)}`);
+}
+
+export async function fetchMediaAttributions(
+  client: Client<paths> = createApiClient(),
+): Promise<MediaAttributionsResponse> {
+  const result = await client.GET("/api/v1/media/attributions");
+  if (result.data) {
+    return result.data;
+  }
+  const errPayload: unknown = result.error;
+  throw new ApiError(
+    `Failed to load media attributions: ${formatError(errPayload, result.response.status)}`,
+    result.response.status,
+  );
 }
 
 export async function createExercise(

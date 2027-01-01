@@ -40,6 +40,7 @@ import {
   formatMovementFamily,
   isSafeHttpUrl,
 } from "../../utils/exerciseLabels";
+import { isPublishableMedia } from "../../utils/exerciseMedia";
 import { MasteryCard } from "../mastery/MasteryCard";
 import { CustomExerciseSheet } from "./CustomExerciseSheet";
 import { ExerciseMediaViewer } from "./ExerciseMediaViewer";
@@ -49,6 +50,7 @@ export interface ExerciseDetailViewProps {
   exerciseId: number;
   activeProfileId?: number | null;
   allExercises?: readonly ExerciseSummary[];
+  publicMode?: boolean;
   onBack: () => void;
   onSelectExercise: (id: number) => void;
   onOpenSkillTree?: (family?: string | null) => void;
@@ -62,6 +64,7 @@ export function ExerciseDetailView({
   exerciseId,
   activeProfileId = null,
   allExercises,
+  publicMode = false,
   onBack,
   onSelectExercise,
   onOpenSkillTree,
@@ -274,12 +277,10 @@ export function ExerciseDetailView({
   }
 
   const isOwned = exercise.owner_user_id !== null;
-  const visualMedia = exercise.media.filter(
-    (m) => m.media_type !== "youtube_ref" && m.publishable,
-  );
-  const personalRefs = exercise.media.filter(
-    (m) => m.media_type === "youtube_ref" || !m.publishable,
-  );
+  const visualMedia = exercise.media.filter((m) => isPublishableMedia(m));
+  const personalRefs = publicMode
+    ? []
+    : exercise.media.filter((m) => !isPublishableMedia(m));
 
   const regressions = relations?.regressions ?? [];
   const progressions = relations?.progressions ?? [];
@@ -424,19 +425,21 @@ export function ExerciseDetailView({
       </Card>
 
       <SectionHeader
-        title="Media & Personal References"
+        title={publicMode ? "Media & Attribution" : "Media & Personal References"}
         action={
-          <Button
-            variant="ghost"
-            size="md"
-            onClick={() => {
-              setRefError(null);
-              setShowRefForm((prev) => !prev);
-            }}
-          >
-            <PlusIcon className="h-4 w-4" />
-            Add link
-          </Button>
+          !publicMode ? (
+            <Button
+              variant="ghost"
+              size="md"
+              onClick={() => {
+                setRefError(null);
+                setShowRefForm((prev) => !prev);
+              }}
+            >
+              <PlusIcon className="h-4 w-4" />
+              Add link
+            </Button>
+          ) : undefined
         }
       />
 
@@ -445,9 +448,10 @@ export function ExerciseDetailView({
           exerciseName={exercise.name}
           movementFamily={exercise.movement_family}
           visualMedia={visualMedia}
+          publicMode={publicMode}
         />
 
-        {refError && (
+        {!publicMode && refError && (
           <div
             role="alert"
             className="rounded-md border border-dark-error/40 bg-dark-error-container px-gutter-md py-gutter-sm text-body-md text-dark-on-error-container"
@@ -456,7 +460,7 @@ export function ExerciseDetailView({
           </div>
         )}
 
-        {showRefForm && (
+        {!publicMode && showRefForm && (
           <form
             onSubmit={(e) => void handleAddReference(e)}
             className="flex flex-col gap-gutter-sm rounded-md border border-dark-outline-variant bg-dark-surface-container-low p-gutter-md"
@@ -682,6 +686,7 @@ export function ExerciseDetailView({
       <CustomExerciseSheet
         open={editOpen}
         initialExercise={exercise}
+        publicMode={publicMode}
         onClose={() => setEditOpen(false)}
         onSaved={(updated) => {
           setExercise(updated);

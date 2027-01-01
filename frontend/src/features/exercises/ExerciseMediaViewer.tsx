@@ -3,7 +3,9 @@ import type { ExerciseMediaRead } from "../../api/client";
 import { Chip } from "../../components/ui";
 import {
   buildStaticFallbackMedia,
+  formatLicenseLabel,
   formatMediaTypeLabel,
+  getLicenseUrl,
   isOfflineLocalMedia,
   isRenderableVisualMedia,
 } from "../../utils/exerciseMedia";
@@ -12,12 +14,14 @@ export interface ExerciseMediaViewerProps {
   exerciseName: string;
   movementFamily: string | null;
   visualMedia: readonly ExerciseMediaRead[];
+  publicMode?: boolean;
 }
 
 export function ExerciseMediaViewer({
   exerciseName,
   movementFamily,
   visualMedia,
+  publicMode = false,
 }: ExerciseMediaViewerProps) {
   const renderable = useMemo(
     () =>
@@ -55,7 +59,9 @@ export function ExerciseMediaViewer({
       ? "Static Fallback"
       : formatMediaTypeLabel(displayed.media_type);
 
-  const attributionLine = [displayed.license, displayed.attribution].filter(Boolean).join(" · ");
+  const licenseLabel = formatLicenseLabel(displayed.license);
+  const licenseUrl = getLicenseUrl(displayed.license);
+  const attributionText = displayed.attribution.trim();
 
   return (
     <div
@@ -119,15 +125,43 @@ export function ExerciseMediaViewer({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-gutter-xs px-0.5">
+      <div
+        className="flex flex-col gap-gutter-xs px-0.5"
+        data-testid="media-attribution"
+      >
         <div className="flex flex-wrap items-center gap-gutter-xs">
           <Chip variant={displayed.media_type === "svg_animation" ? "primary" : "secondary"}>
             {badgeLabel}
           </Chip>
           {isOffline && <Chip variant="default">Offline SVG</Chip>}
+          {publicMode && <Chip variant="secondary">Public-safe</Chip>}
         </div>
-        {attributionLine && (
-          <span className="text-label-sm text-dark-on-surface-variant">{attributionLine}</span>
+        {(licenseLabel || attributionText) && (
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-label-sm text-dark-on-surface-variant">
+            {licenseLabel && (
+              <span>
+                <span className="uppercase tracking-wider">License: </span>
+                {licenseUrl ? (
+                  <a
+                    href={licenseUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-dark-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary"
+                  >
+                    {licenseLabel}
+                  </a>
+                ) : (
+                  <span className="text-dark-on-surface">{licenseLabel}</span>
+                )}
+              </span>
+            )}
+            {attributionText && (
+              <span className="break-words">
+                <span className="uppercase tracking-wider">Attribution: </span>
+                <span className="text-dark-on-surface">{attributionText}</span>
+              </span>
+            )}
+          </div>
         )}
       </div>
     </div>

@@ -10,7 +10,9 @@ from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 from starlette.requests import Request
 
+from app.core.config import Settings
 from app.db.session import check_db_connection, create_db_engine, ensure_sqlite_parent_dir, get_db
+from app.main import create_app
 
 
 def test_health_ok(client: TestClient) -> None:
@@ -21,7 +23,17 @@ def test_health_ok(client: TestClient) -> None:
         "app": "Kinesis",
         "version": "0.1.0",
         "database": "ok",
+        "public_mode": False,
     }
+
+
+def test_health_reports_public_mode(tmp_path: Path) -> None:
+    db_url = f"sqlite:///{tmp_path / 'public_health.db'}"
+    app = create_app(Settings(env="test", database_url=db_url, public_mode=True))
+    with TestClient(app) as public_client:
+        response = public_client.get("/api/v1/health")
+    assert response.status_code == 200
+    assert response.json()["public_mode"] is True
 
 
 def test_sqlite_pragmas_enabled(app: FastAPI) -> None:
@@ -62,6 +74,7 @@ def test_health_degraded_when_db_unreachable(
         "app": "Kinesis",
         "version": "0.1.0",
         "database": "error",
+        "public_mode": False,
     }
 
 

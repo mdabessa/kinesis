@@ -7,7 +7,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
-from app.models.enums import ExerciseOrigin, MeasurementType, RelationType
+from app.models.enums import ExerciseOrigin, MeasurementType, MediaType, RelationType
 from app.models.exercise import Exercise, ExerciseMedia, ExerciseRelation
 from app.models.routine import RoutineExercise
 from app.models.user import User
@@ -21,7 +21,10 @@ from app.schemas.exercise import (
     ExerciseRelationItem,
     ExerciseRelationsResponse,
     ExerciseUpdate,
+    MediaAttributionItem,
+    MediaAttributionsResponse,
     exercise_to_summary,
+    is_media_publishable,
 )
 from app.services import equipment as equipment_service
 
@@ -141,8 +144,20 @@ def get_exercise(db: Session, user: User, exercise_id: int) -> Exercise:
     return exercise
 
 
-def create_custom_exercise(db: Session, user: User, payload: ExerciseCreate) -> Exercise:
+def create_custom_exercise(
+    db: Session,
+    user: User,
+    payload: ExerciseCreate,
+    *,
+    public_mode: bool = False,
+) -> Exercise:
     """Create a user-custom exercise (and optional media rows)."""
+    if public_mode and any(
+        not item.publishable or item.media_type == MediaType.YOUTUBE_REF
+        for item in payload.media
+    ):
+        raise ExerciseForbiddenError("Non-publishable personal media is disabled in public mode")
+
     if payload.slug is not None:
         existing = db.scalar(select(Exercise.id).where(Exercise.slug == payload.slug))
         if existing is not None:
@@ -244,9 +259,20 @@ def add_exercise_media(
     user: User,
     exercise_id: int,
     payload: ExerciseMediaCreate,
+    *,
+    public_mode: bool = False,
 ) -> ExerciseMedia:
     """Attach a media asset or personal reference link to a visible exercise."""
-    get_exercise(db, user, exercise_id)
+    exercise = get_exercise(db, user, exercise_id)
+    if public_mode:
+        if exercise.owner_user_id != user.id:
+            raise ExerciseForbiddenError(
+                "Cannot modify media on system exercises in public mode"
+            )
+        if not payload.publishable or payload.media_type == MediaType.YOUTUBE_REF:
+            raise ExerciseForbiddenError(
+                "Non-publishable personal media is disabled in public mode"
+            )
     media = ExerciseMedia(
         exercise_id=exercise_id,
         media_type=payload.media_type.value,
@@ -262,9 +288,20 @@ def add_exercise_media(
     return media
 
 
-def delete_exercise_media(db: Session, user: User, exercise_id: int, media_id: int) -> None:
+def delete_exercise_media(
+    db: Session,
+    user: User,
+    exercise_id: int,
+    media_id: int,
+    *,
+    public_mode: bool = False,
+) -> None:
     """Remove a media item attached to a visible exercise."""
-    get_exercise(db, user, exercise_id)
+    exercise = get_exercise(db, user, exercise_id)
+    if public_mode and exercise.owner_user_id != user.id:
+        raise ExerciseForbiddenError(
+            "Cannot modify media on system exercises in public mode"
+        )
     media = db.scalar(
         select(ExerciseMedia).where(
             ExerciseMedia.id == media_id,
@@ -275,6 +312,59 @@ def delete_exercise_media(db: Session, user: User, exercise_id: int, media_id: i
         raise ExerciseNotFoundError(f"Media {media_id} not found for exercise {exercise_id}")
     db.delete(media)
     db.commit()
+
+
+def list_media_attributions(
+    db: Session,
+    user: User,
+    *,
+    public_mode: bool = False,
+) -> MediaAttributionsResponse:
+    """Aggregate license and attribution credits for all visible publishable media."""
+    exercises = list(
+        db.scalars(
+            select(Exercise)
+            .options(selectinload(Exercise.media))
+            .where(_visible_to_user_filter(user))
+        ).all()
+    )
+    groups: dict[tuple[str, str], tuple[set[MediaType], int, set[int]]] = {}
+    total_assets = 0
+
+    for ex in exercises:
+        for media in ex.media:
+            if not is_media_publishable(media):
+                continue
+            key = (media.license.strip(), media.attribution.strip())
+            media_types, count, exercise_ids = groups.get(key, (set(), 0, set()))
+            media_types.add(MediaType(media.media_type))
+            exercise_ids.add(ex.id)
+            groups[key] = (media_types, count + 1, exercise_ids)
+            total_assets += 1
+
+    items = [
+        MediaAttributionItem(
+            license=license_name,
+            attribution=attribution,
+            media_types=sorted(media_types, key=lambda mt: mt.value),
+            asset_count=count,
+            exercise_count=len(exercise_ids),
+        )
+        for (license_name, attribution), (media_types, count, exercise_ids) in groups.items()
+    ]
+    items.sort(
+        key=lambda item: (
+            -item.asset_count,
+            item.license.casefold(),
+            item.attribution.casefold(),
+        )
+    )
+
+    return MediaAttributionsResponse(
+        public_mode=public_mode,
+        total_publishable_assets=total_assets,
+        items=items,
+    )
 
 
 def get_exercise_relations(

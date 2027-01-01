@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.models.enums import ExerciseOrigin, MeasurementType, MediaType, RelationType
 from app.models.exercise import Exercise, ExerciseMedia
@@ -18,13 +18,35 @@ class ExerciseMediaCreate(BaseModel):
     publishable: bool = False
     sort_order: int = 0
 
+    @model_validator(mode="after")
+    def _validate_publishable_metadata(self) -> "ExerciseMediaCreate":
+        self.url_or_path = self.url_or_path.strip()
+        self.license = self.license.strip()
+        self.attribution = self.attribution.strip()
+        if not self.url_or_path:
+            raise ValueError("url_or_path must not be blank")
+        if self.publishable:
+            if self.media_type == MediaType.YOUTUBE_REF:
+                raise ValueError("youtube_ref media cannot be marked publishable")
+            if not self.license:
+                raise ValueError("Publishable media requires a non-empty license")
+            if not self.attribution:
+                raise ValueError("Publishable media requires a non-empty attribution")
+        return self
 
-class ExerciseMediaRead(ExerciseMediaCreate):
+
+class ExerciseMediaRead(BaseModel):
     """Serialized media asset row."""
 
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+    media_type: MediaType
+    url_or_path: str
+    license: str
+    attribution: str
+    publishable: bool
+    sort_order: int
 
 
 class ExerciseCreate(BaseModel):
@@ -170,6 +192,34 @@ def exercise_to_summary(ex: Exercise) -> ExerciseSummary:
     )
 
 
+class MediaAttributionItem(BaseModel):
+    """Aggregated license and attribution credit for publishable media assets."""
+
+    license: str
+    attribution: str
+    media_types: list[MediaType]
+    asset_count: int
+    exercise_count: int
+
+
+class MediaAttributionsResponse(BaseModel):
+    """Summary of all publishable media licenses and attributions."""
+
+    public_mode: bool
+    total_publishable_assets: int
+    items: list[MediaAttributionItem]
+
+
+def is_media_publishable(media: ExerciseMedia) -> bool:
+    """Return True if a media row is safe to expose in public mode."""
+    return (
+        bool(media.publishable)
+        and media.media_type != MediaType.YOUTUBE_REF.value
+        and bool(media.license.strip())
+        and bool(media.attribution.strip())
+    )
+
+
 def media_to_read(media: ExerciseMedia) -> ExerciseMediaRead:
     """Convert an ORM ExerciseMedia row into an ExerciseMediaRead schema."""
     return ExerciseMediaRead(
@@ -183,8 +233,13 @@ def media_to_read(media: ExerciseMedia) -> ExerciseMediaRead:
     )
 
 
-def exercise_to_read(ex: Exercise) -> ExerciseRead:
+def exercise_to_read(ex: Exercise, *, publishable_only: bool = False) -> ExerciseRead:
     """Convert an ORM Exercise (with loaded media) into an ExerciseRead schema."""
+    media_rows = (
+        [m for m in ex.media if is_media_publishable(m)]
+        if publishable_only
+        else list(ex.media)
+    )
     return ExerciseRead(
         id=ex.id,
         slug=ex.slug,
@@ -202,7 +257,7 @@ def exercise_to_read(ex: Exercise) -> ExerciseRead:
         secondary_muscles=list(ex.secondary_muscles_json),
         joints=list(ex.joints_json),
         mastery_criteria=dict(ex.mastery_criteria_json) if ex.mastery_criteria_json else None,
-        media=[media_to_read(m) for m in ex.media],
+        media=[media_to_read(m) for m in media_rows],
         created_at=ex.created_at,
         updated_at=ex.updated_at,
     )

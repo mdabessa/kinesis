@@ -1,13 +1,17 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ExerciseMediaRead } from "../../api/client";
 import {
   buildStaticFallbackMedia,
+  formatLicenseLabel,
+  getLicenseUrl,
   getStaticFallbackPath,
   isOfflineLocalMedia,
+  isPublishableMedia,
   isSafeMediaSrc,
 } from "../../utils/exerciseMedia";
 import { ExerciseMediaViewer } from "./ExerciseMediaViewer";
+import { MediaAttributionsSheet } from "./MediaAttributionsSheet";
 
 const SEEDED_PUSH_MEDIA: ExerciseMediaRead[] = [
   {
@@ -63,6 +67,47 @@ describe("exerciseMedia utilities", () => {
     expect(isOfflineLocalMedia("/media/poses/pushup-floor.svg")).toBe(true);
     expect(isOfflineLocalMedia("https://example.com/pose.png")).toBe(false);
   });
+
+  it("checks publishable media criteria and formats license labels/URLs", () => {
+    expect(isPublishableMedia(SEEDED_PUSH_MEDIA[0]!)).toBe(true);
+    expect(
+      isPublishableMedia({
+        ...SEEDED_PUSH_MEDIA[0]!,
+        publishable: false,
+      }),
+    ).toBe(false);
+    expect(
+      isPublishableMedia({
+        ...SEEDED_PUSH_MEDIA[0]!,
+        media_type: "youtube_ref",
+        url_or_path: "https://youtube.com/watch?v=abc",
+      }),
+    ).toBe(false);
+    expect(
+      isPublishableMedia({
+        ...SEEDED_PUSH_MEDIA[0]!,
+        license: "   ",
+      }),
+    ).toBe(false);
+    expect(
+      isPublishableMedia({
+        ...SEEDED_PUSH_MEDIA[0]!,
+        attribution: "",
+      }),
+    ).toBe(false);
+
+    expect(formatLicenseLabel("CC0-1.0")).toBe("CC0 1.0 (Public Domain)");
+    expect(formatLicenseLabel("CC-BY-4.0")).toBe("CC BY 4.0");
+    expect(formatLicenseLabel("Custom License")).toBe("Custom License");
+
+    expect(getLicenseUrl("CC0-1.0")).toBe("https://creativecommons.org/publicdomain/zero/1.0/");
+    expect(getLicenseUrl("CC-BY-4.0")).toBe("https://creativecommons.org/licenses/by/4.0/");
+    expect(getLicenseUrl("Custom License")).toBeNull();
+  });
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
 });
 
 describe("ExerciseMediaViewer", () => {
@@ -78,7 +123,12 @@ describe("ExerciseMediaViewer", () => {
     const img = screen.getByRole("img", { name: "Pushup — Animated Pose" });
     expect(img).toHaveAttribute("src", "/media/poses/pushup-floor.svg");
     expect(screen.getByText("Offline SVG")).toBeInTheDocument();
-    expect(screen.getByText("CC0-1.0 · Kinesis Minimalist Pose Illustration")).toBeInTheDocument();
+    const attribution = screen.getByTestId("media-attribution");
+    expect(attribution).toHaveTextContent("Kinesis Minimalist Pose Illustration");
+    expect(screen.getByRole("link", { name: "CC0 1.0 (Public Domain)" })).toHaveAttribute(
+      "href",
+      "https://creativecommons.org/publicdomain/zero/1.0/",
+    );
 
     const animatedBtn = screen.getByRole("button", { name: "Animated Pose" });
     const staticBtn = screen.getByRole("button", { name: "Static Fallback" });
@@ -91,7 +141,49 @@ describe("ExerciseMediaViewer", () => {
       "/media/fallbacks/push.svg",
     );
     expect(staticBtn).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByText("CC0-1.0 · Kinesis Public Domain Static Fallback")).toBeInTheDocument();
+    expect(screen.getByTestId("media-attribution")).toHaveTextContent(
+      "Kinesis Public Domain Static Fallback",
+    );
+  });
+
+  it("filters out non-publishable and unattributed media and shows Public-safe badge in public mode", () => {
+    const mixed: ExerciseMediaRead[] = [
+      {
+        id: 1,
+        media_type: "static_image",
+        url_or_path: "https://example.invalid/non-publishable.png",
+        license: "CC0-1.0",
+        attribution: "Private",
+        publishable: false,
+        sort_order: 0,
+      },
+      {
+        id: 2,
+        media_type: "static_image",
+        url_or_path: "https://example.invalid/unattributed.png",
+        license: "CC-BY-4.0",
+        attribution: "   ",
+        publishable: true,
+        sort_order: 1,
+      },
+      SEEDED_PUSH_MEDIA[0]!,
+    ];
+
+    render(
+      <ExerciseMediaViewer
+        exerciseName="Pushup"
+        movementFamily="push"
+        visualMedia={mixed}
+        publicMode
+      />,
+    );
+
+    expect(screen.getByRole("img", { name: "Pushup — Animated Pose" })).toHaveAttribute(
+      "src",
+      "/media/poses/pushup-floor.svg",
+    );
+    expect(screen.getByText("Public-safe")).toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: "Illustration view mode" })).not.toBeInTheDocument();
   });
 
   it("falls back automatically to the offline static family SVG when a remote image errors", () => {
@@ -161,5 +253,56 @@ describe("ExerciseMediaViewer", () => {
     expect(
       screen.getByRole("img", { name: "Unsafe Media Exercise — Static Fallback" }),
     ).toHaveAttribute("src", "/media/fallbacks/general.svg");
+  });
+});
+
+describe("MediaAttributionsSheet", () => {
+  it("fetches attributions only when opened and renders license credits", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          public_mode: true,
+          total_publishable_assets: 12,
+          items: [
+            {
+              license: "CC0-1.0",
+              attribution: "Kinesis Minimalist Pose Illustration",
+              media_types: ["svg_animation"],
+              asset_count: 10,
+              exercise_count: 10,
+            },
+            {
+              license: "CC-BY-4.0",
+              attribution: "Community Contributor",
+              media_types: ["static_image"],
+              asset_count: 2,
+              exercise_count: 2,
+            },
+          ],
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      ),
+    );
+
+    const { rerender } = render(
+      <MediaAttributionsSheet open={false} publicMode onClose={vi.fn()} />,
+    );
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    rerender(<MediaAttributionsSheet open publicMode onClose={vi.fn()} />);
+
+    await waitFor(() => {
+      expect(screen.getByText("Kinesis Minimalist Pose Illustration")).toBeInTheDocument();
+    });
+    expect(screen.getByText("Public Mode · Publishable Media Only")).toBeInTheDocument();
+    expect(screen.getByText("12 publishable assets")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "CC0 1.0 (Public Domain)" })).toHaveAttribute(
+      "href",
+      "https://creativecommons.org/publicdomain/zero/1.0/",
+    );
+    expect(screen.getByRole("link", { name: "CC BY 4.0" })).toHaveAttribute(
+      "href",
+      "https://creativecommons.org/licenses/by/4.0/",
+    );
   });
 });

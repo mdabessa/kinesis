@@ -232,6 +232,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/media/attributions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Media Attributions Endpoint
+         * @description Return aggregated license and attribution credits for publishable media.
+         */
+        get: operations["list_media_attributions_endpoint_api_v1_media_attributions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/mastery": {
         parameters: {
             query?: never;
@@ -1289,31 +1309,19 @@ export interface components {
          * @description Serialized media asset row.
          */
         ExerciseMediaRead: {
+            /** Id */
+            id: number;
             media_type: components["schemas"]["MediaType"];
             /** Url Or Path */
             url_or_path: string;
-            /**
-             * License
-             * @default
-             */
+            /** License */
             license: string;
-            /**
-             * Attribution
-             * @default
-             */
+            /** Attribution */
             attribution: string;
-            /**
-             * Publishable
-             * @default false
-             */
+            /** Publishable */
             publishable: boolean;
-            /**
-             * Sort Order
-             * @default 0
-             */
+            /** Sort Order */
             sort_order: number;
-            /** Id */
-            id: number;
         };
         /**
          * ExerciseMergeReport
@@ -1527,6 +1535,11 @@ export interface components {
              * @enum {string}
              */
             database: "ok" | "error";
+            /**
+             * Public Mode
+             * @default false
+             */
+            public_mode: boolean;
         };
         /**
          * JointRecoveryItem
@@ -1700,6 +1713,34 @@ export interface components {
          * @enum {string}
          */
         MeasurementType: "reps" | "hold_seconds" | "duration_seconds" | "reps_unilateral" | "hold_unilateral";
+        /**
+         * MediaAttributionItem
+         * @description Aggregated license and attribution credit for publishable media assets.
+         */
+        MediaAttributionItem: {
+            /** License */
+            license: string;
+            /** Attribution */
+            attribution: string;
+            /** Media Types */
+            media_types: components["schemas"]["MediaType"][];
+            /** Asset Count */
+            asset_count: number;
+            /** Exercise Count */
+            exercise_count: number;
+        };
+        /**
+         * MediaAttributionsResponse
+         * @description Summary of all publishable media licenses and attributions.
+         */
+        MediaAttributionsResponse: {
+            /** Public Mode */
+            public_mode: boolean;
+            /** Total Publishable Assets */
+            total_publishable_assets: number;
+            /** Items */
+            items: components["schemas"]["MediaAttributionItem"][];
+        };
         /**
          * MediaType
          * @description Type of media attached to an exercise.
@@ -2589,7 +2630,9 @@ export interface operations {
     };
     get_exercise_endpoint_api_v1_exercises__exercise_id__get: {
         parameters: {
-            query?: never;
+            query?: {
+                publishable_only?: boolean;
+            };
             header?: never;
             path: {
                 exercise_id: number;
@@ -2874,6 +2917,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_media_attributions_endpoint_api_v1_media_attributions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MediaAttributionsResponse"];
                 };
             };
         };
@@ -3712,6 +3775,7 @@ export interface operations {
         parameters: {
             query?: {
                 download?: boolean;
+                publishable_only?: boolean;
             };
             header?: never;
             path?: never;

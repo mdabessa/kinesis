@@ -401,4 +401,75 @@ describe("ExerciseDetailView", () => {
       expect(onDeleted).toHaveBeenCalledWith(3);
     });
   });
+
+  it("hides personal reference links and Add link button in public mode", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = input instanceof Request ? input.url : String(input);
+      if (url.includes("/relations")) {
+        return jsonResponse({
+          exercise_id: 3,
+          regressions: [],
+          progressions: [],
+          variations: [],
+          prerequisites: [],
+        });
+      }
+      if (url.includes("/history")) {
+        return jsonResponse({
+          exercise_id: 3,
+          exercise: SAMPLE_EXERCISES[2],
+          entries: [],
+          total: 0,
+          best_reps: null,
+          best_duration_seconds: null,
+          best_weight_kg: null,
+        });
+      }
+      if (url.includes("/mastery")) {
+        return jsonResponse({ detail: "Not found" }, 404);
+      }
+      return jsonResponse(DETAIL_EXERCISE);
+    });
+
+    render(
+      <ExerciseDetailView
+        exerciseId={3}
+        publicMode
+        onBack={vi.fn()}
+        onSelectExercise={vi.fn()}
+        onOpenHistory={vi.fn()}
+        onExerciseUpdated={vi.fn()}
+        onExerciseDeleted={vi.fn()}
+      />,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: "Barra fixa supinada" })).toBeInTheDocument();
+    });
+
+    expect(screen.getByRole("heading", { name: "Media & Attribution" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Add link" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Personal ref · Not publishable")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Setup demo" })).not.toBeInTheDocument();
+  });
+
+  it("hides personal reference input in CustomExerciseSheet when publicMode is enabled", () => {
+    render(
+      <ExerciseLibraryView
+        exercises={SAMPLE_EXERCISES}
+        loading={false}
+        error={null}
+        publicMode
+        onRetry={vi.fn()}
+        onSelectExercise={vi.fn()}
+        onExerciseCreated={vi.fn()}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "New Custom" }));
+    const dialog = screen.getByRole("dialog", { name: "New Custom Exercise" });
+    expect(
+      within(dialog).queryByLabelText("Personal Reference Link (YouTube / URL)"),
+    ).not.toBeInTheDocument();
+  });
 });

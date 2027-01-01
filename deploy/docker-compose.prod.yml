@@ -17,6 +17,7 @@ services:
       KINESIS_FORWARDED_ALLOW_IPS: "*"
       KINESIS_DEFAULT_USER_EMAIL: ${KINESIS_DEFAULT_USER_EMAIL:-athlete@kinesis.local}
       KINESIS_DEFAULT_USER_NAME: ${KINESIS_DEFAULT_USER_NAME:-Athlete}
+      KINESIS_PUBLIC_MODE: ${KINESIS_PUBLIC_MODE:-false}
     volumes:
       - kinesis_data:/data
     networks:

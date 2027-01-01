@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     default_user_email: str = "athlete@kinesis.local"
     default_user_name: str = "Athlete"
+    public_mode: bool = False
 
 
 @lru_cache

@@ -18,11 +18,13 @@ import {
   downloadJsonFile,
   readJsonFile,
 } from "../../utils/fileHelpers";
+import { MediaAttributionsSheet } from "../exercises/MediaAttributionsSheet";
 import { PlaceholderMergeSheet } from "../exercises/PlaceholderMergeSheet";
 import { ExercisePickerSheet } from "../routines/ExercisePickerSheet";
 
 export interface DataManagementViewProps {
   exercises: readonly ExerciseSummary[];
+  publicMode?: boolean;
   onBack: () => void;
   onDataMutated: () => Promise<void>;
 }
@@ -49,6 +51,7 @@ function isBackupPayload(value: unknown): value is KinesisBackupPayload {
 
 export function DataManagementView({
   exercises,
+  publicMode = false,
   onBack,
   onDataMutated,
 }: DataManagementViewProps) {
@@ -77,6 +80,7 @@ export function DataManagementView({
   // Placeholder merge/cleanup state
   const [mergeSource, setMergeSource] = useState<ExerciseSummary | null>(null);
   const [mergeMessage, setMergeMessage] = useState<string | null>(null);
+  const [attributionsOpen, setAttributionsOpen] = useState(false);
   const placeholders = exercises.filter((ex) => ex.origin === "imported_placeholder");
 
   const handlePlaceholderMerged = async (report: ExerciseMergeReport) => {
@@ -597,6 +601,26 @@ export function DataManagementView({
         </div>
       </Card>
 
+      <SectionHeader title="Media Licenses & Attributions" />
+      <Card variant="default" className="mb-gutter-md flex flex-col gap-gutter-sm">
+        <div className="flex flex-wrap items-center justify-between gap-gutter-xs">
+          <p className="text-body-md text-dark-on-surface-variant">
+            Inspect license and attribution credits for all publishable exercise media.
+          </p>
+          <Chip variant={publicMode ? "primary" : "secondary"}>
+            {publicMode ? "Public Mode" : "Personal Mode"}
+          </Chip>
+        </div>
+        <Button
+          variant="secondary"
+          size="md"
+          fullWidth
+          onClick={() => setAttributionsOpen(true)}
+        >
+          View Licenses & Credits
+        </Button>
+      </Card>
+
       <ExercisePickerSheet
         open={mappingTargetName !== null}
         title={mappingTargetName ? `Map "${mappingTargetName}"` : "Map Exercise"}
@@ -615,6 +639,12 @@ export function DataManagementView({
         exercises={exercises}
         onClose={() => setMergeSource(null)}
         onMerged={handlePlaceholderMerged}
+      />
+
+      <MediaAttributionsSheet
+        open={attributionsOpen}
+        publicMode={publicMode}
+        onClose={() => setAttributionsOpen(false)}
       />
     </div>
   );

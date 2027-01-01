@@ -799,6 +799,7 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
     : null;
 
   const activeRoutines = routines.filter((r) => !r.is_archived);
+  const publicMode = Boolean(health?.public_mode);
 
   return (
     <AppShell
@@ -857,6 +858,7 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
           equipmentProfiles={equipmentProfiles}
           activeProfileId={activeProfileId}
           masteryByExerciseId={masteryByExerciseId}
+          publicMode={publicMode}
           onSelectProfile={setActiveProfileId}
           onManageProfiles={() => setProfilesSheetOpen(true)}
           onRetry={() => void loadExercises()}
@@ -879,6 +881,7 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
           exerciseId={exerciseId}
           activeProfileId={activeProfileId}
           allExercises={exercises}
+          publicMode={publicMode}
           onBack={() => navigate("exercises")}
           onSelectExercise={navigateToExercise}
           onOpenSkillTree={(family) => navigateToSkillTree(family)}
@@ -915,6 +918,7 @@ export function App({ offlineStore: injectedStore }: AppProps = {}) {
       ) : route === "data" ? (
         <DataManagementView
           exercises={exercises}
+          publicMode={publicMode}
           onBack={() => navigate("history")}
           onDataMutated={handleDataMutated}
         />

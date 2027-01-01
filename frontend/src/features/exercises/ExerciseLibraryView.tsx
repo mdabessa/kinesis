@@ -24,6 +24,7 @@ export interface ExerciseLibraryViewProps {
   equipmentProfiles?: readonly EquipmentProfileRead[];
   activeProfileId?: number | null;
   masteryByExerciseId?: ReadonlyMap<number, ExerciseMasteryItem>;
+  publicMode?: boolean;
   onSelectProfile?: (id: number | null) => void;
   onManageProfiles?: () => void;
   onRetry: () => void;
@@ -39,6 +40,7 @@ export function ExerciseLibraryView({
   equipmentProfiles = [],
   activeProfileId = null,
   masteryByExerciseId,
+  publicMode = false,
   onSelectProfile,
   onManageProfiles,
   onRetry,
@@ -356,6 +358,7 @@ export function ExerciseLibraryView({
 
       <CustomExerciseSheet
         open={createOpen}
+        publicMode={publicMode}
         onClose={() => setCreateOpen(false)}
         onSaved={onExerciseCreated}
       />

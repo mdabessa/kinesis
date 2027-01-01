@@ -71,6 +71,7 @@ def test_full_roundtrip_export_to_fresh_db_and_idempotent_reimport(tmp_path: Pat
                         "media_type": "svg_animation",
                         "url_or_path": "/media/flexao.svg",
                         "license": "original",
+                        "attribution": "Original author",
                         "publishable": True,
                     }
                 ],

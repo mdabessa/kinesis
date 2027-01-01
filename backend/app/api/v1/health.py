@@ -20,6 +20,7 @@ def health_check(request: Request) -> HealthResponse | JSONResponse:
         app=settings.app_name,
         version=settings.app_version,
         database="ok" if db_ok else "error",
+        public_mode=settings.public_mode,
     )
     if not db_ok:
         return JSONResponse(

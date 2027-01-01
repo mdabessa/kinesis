@@ -61,11 +61,64 @@ export function isOfflineLocalMedia(urlOrPath: string): boolean {
   return urlOrPath.trim().startsWith("/media/");
 }
 
-export function isRenderableVisualMedia(item: Pick<ExerciseMediaRead, "media_type" | "url_or_path">): boolean {
+export function isPublishableMedia(
+  item: Pick<
+    ExerciseMediaRead,
+    "media_type" | "url_or_path" | "license" | "attribution" | "publishable"
+  >,
+): boolean {
+  return (
+    Boolean(item.publishable) &&
+    item.media_type !== "youtube_ref" &&
+    item.license.trim().length > 0 &&
+    item.attribution.trim().length > 0 &&
+    isSafeMediaSrc(item.url_or_path)
+  );
+}
+
+export function isRenderableVisualMedia(
+  item: Pick<
+    ExerciseMediaRead,
+    "media_type" | "url_or_path" | "license" | "attribution" | "publishable"
+  >,
+): boolean {
   if (item.media_type !== "svg_animation" && item.media_type !== "static_image") {
     return false;
   }
-  return isSafeMediaSrc(item.url_or_path);
+  return isPublishableMedia(item);
+}
+
+export function formatLicenseLabel(license: string): string {
+  const trimmed = license.trim();
+  switch (trimmed) {
+    case "CC0-1.0":
+      return "CC0 1.0 (Public Domain)";
+    case "CC-BY-4.0":
+      return "CC BY 4.0";
+    case "CC-BY-SA-4.0":
+      return "CC BY-SA 4.0";
+    case "MIT":
+      return "MIT License";
+    case "Public Domain":
+      return "Public Domain";
+    default:
+      return trimmed;
+  }
+}
+
+export function getLicenseUrl(license: string): string | null {
+  switch (license.trim()) {
+    case "CC0-1.0":
+      return "https://creativecommons.org/publicdomain/zero/1.0/";
+    case "CC-BY-4.0":
+      return "https://creativecommons.org/licenses/by/4.0/";
+    case "CC-BY-SA-4.0":
+      return "https://creativecommons.org/licenses/by-sa/4.0/";
+    case "MIT":
+      return "https://opensource.org/license/mit";
+    default:
+      return null;
+  }
 }
 
 export function formatMediaTypeLabel(mediaType: MediaType): string {

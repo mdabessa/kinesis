@@ -17,6 +17,7 @@ import {
 export interface CustomExerciseSheetProps {
   open: boolean;
   initialExercise?: ExerciseRead | null;
+  publicMode?: boolean;
   onClose: () => void;
   onSaved: (exercise: ExerciseRead) => void;
 }
@@ -24,6 +25,7 @@ export interface CustomExerciseSheetProps {
 export function CustomExerciseSheet({
   open,
   initialExercise = null,
+  publicMode = false,
   onClose,
   onSaved,
 }: CustomExerciseSheetProps) {
@@ -82,8 +84,8 @@ export function CustomExerciseSheet({
       return;
     }
 
-    const trimmedRefUrl = referenceUrl.trim();
-    if (!isEditing && trimmedRefUrl && !isSafeHttpUrl(trimmedRefUrl)) {
+    const trimmedRefUrl = publicMode ? "" : referenceUrl.trim();
+    if (!isEditing && !publicMode && trimmedRefUrl && !isSafeHttpUrl(trimmedRefUrl)) {
       setError("Reference link must start with http:// or https://.");
       return;
     }
@@ -349,7 +351,7 @@ export function CustomExerciseSheet({
           />
         </label>
 
-        {!isEditing && (
+        {!isEditing && !publicMode && (
           <div className="flex flex-col gap-1">
             <label
               htmlFor="custom-exercise-ref-url"

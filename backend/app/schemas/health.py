@@ -12,3 +12,4 @@ class HealthResponse(BaseModel):
     app: str
     version: str
     database: Literal["ok", "error"]
+    public_mode: bool = False

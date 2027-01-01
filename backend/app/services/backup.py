@@ -32,6 +32,7 @@ from app.schemas.backup import (
     KinesisBackupImportRequest,
     KinesisBackupPayload,
 )
+from app.schemas.exercise import is_media_publishable
 from app.schemas.routine import SECTION_ORDER
 
 
@@ -52,7 +53,12 @@ def _is_seeded_catalog_media(media: ExerciseMedia) -> bool:
     )
 
 
-def export_user_backup(db: Session, user: User) -> KinesisBackupPayload:
+def export_user_backup(
+    db: Session,
+    user: User,
+    *,
+    publishable_only: bool = False,
+) -> KinesisBackupPayload:
     """Export all user-owned training data and custom/media exercises to portable JSON."""
     profiles = list(
         db.scalars(
@@ -82,6 +88,8 @@ def export_user_backup(db: Session, user: User) -> KinesisBackupPayload:
             if is_user_owned
             else [m for m in ex.media if not _is_seeded_catalog_media(m)]
         )
+        if publishable_only:
+            media_to_export = [m for m in media_to_export if is_media_publishable(m)]
         if is_user_owned or media_to_export:
             exported_exercises.append(
                 BackupExercise(
@@ -256,6 +264,8 @@ def import_user_backup(
     db: Session,
     user: User,
     request: KinesisBackupImportRequest,
+    *,
+    public_mode: bool = False,
 ) -> KinesisBackupImportReport:
     """Idempotently restore a Kinesis JSON backup (supports dry_run preview)."""
     payload = request.payload
@@ -348,6 +358,17 @@ def import_user_backup(
 
         media_set = existing_media_keys.setdefault(b_ex.slug, set())
         for m in b_ex.media:
+            if public_mode and (
+                not m.publishable
+                or m.media_type == MediaType.YOUTUBE_REF
+                or not m.license.strip()
+                or not m.attribution.strip()
+            ):
+                media_skipped += 1
+                warnings.append(
+                    f"Skipped non-publishable media for '{b_ex.slug}' in public mode"
+                )
+                continue
             m_key = (m.media_type.value, m.url_or_path)
             if m_key in media_set:
                 media_skipped += 1

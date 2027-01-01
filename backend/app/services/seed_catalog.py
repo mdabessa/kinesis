@@ -43,6 +43,23 @@ class SeedMediaItem(BaseModel):
     publishable: bool = True
     sort_order: int = 0
 
+    @model_validator(mode="after")
+    def _validate_seed_media_publishable(self) -> "SeedMediaItem":
+        self.url_or_path = self.url_or_path.strip()
+        self.license = self.license.strip()
+        self.attribution = self.attribution.strip()
+        if not self.url_or_path:
+            raise ValueError("Seed media url_or_path must not be blank")
+        if not self.publishable:
+            raise ValueError("Seed media must be publishable")
+        if self.media_type == MediaType.YOUTUBE_REF:
+            raise ValueError("Seed media cannot use youtube_ref")
+        if not self.license:
+            raise ValueError("Seed media requires a non-empty license")
+        if not self.attribution:
+            raise ValueError("Seed media requires a non-empty attribution")
+        return self
+
 
 class SeedExerciseItem(BaseModel):
     """Schema for a single canonical exercise in seed_catalog.json."""
